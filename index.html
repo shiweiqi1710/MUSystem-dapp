@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MU System</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"PingFang SC",sans-serif}
+body{background:#0f172a;color:#e5e7eb;padding:16px;font-size:15px}
+.wrap{max-width:860px;margin:0 auto}
+header{text-align:center;margin:10px 0 22px}
+h1{font-size:24px;margin-bottom:6px}
+.desc{color:#94a3b8;font-size:13px}
+.card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:16px;margin-bottom:14px}
+.card h3{font-size:14px;color:#94a3b8;font-weight:600;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.item{background:#020617;border-radius:8px;padding:12px;text-align:center}
+.item .l{color:#94a3b8;font-size:12px}
+.item .v{font-size:18px;font-weight:700;margin-top:4px;word-break:break-all}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{flex:1;min-width:120px;padding:12px;border:none;border-radius:8px;font-size:15px;cursor:pointer}
+.b1{background:#2563eb;color:#fff}
+.b2{background:#334155;color:#fff}
+.b3{background:#16a34a;color:#fff}
+.b4{background:#d97706;color:#fff}
+.alert{padding:12px;border-radius:8px;font-size:13px;margin-bottom:12px;line-height:1.7}
+.win{background:#14532d;border:1px solid #22c55e;color:#bbf7d0}
+.rst{background:#450a0a;border:1px solid #ef4444;color:#fecaca}
+pre{background:#020617;border-radius:8px;padding:10px;font-size:11px;color:#94a3b8;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto;margin-top:10px}
+footer{margin-top:24px;color:#64748b;font-size:12px;line-height:1.8;border-top:1px solid #1e293b;padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>MU System</h1>
+  <div class="desc">链上互助系统 · 合约状态可视化前端</div>
+</header>
+
+<div id="alertBox"></div>
+
+<div class="card">
+  <h3>全局池子状态 aboutCurrentPack()</h3>
+  <div class="stats">
+    <div class="item"><div class="l">当前池子</div><div class="v" id="packNum">-</div></div>
+    <div class="item"><div class="l">合约余额</div><div class="v" id="bal">-</div></div>
+    <div class="item"><div class="l">剩余 MUS</div><div class="v" id="musLeft">-</div></div>
+    <div class="item"><div class="l">本轮容量</div><div class="v" id="cap">-</div></div>
+    <div class="item"><div class="l">存款价</div><div class="v" id="sell">-</div></div>
+    <div class="item"><div class="l">提款价</div><div class="v" id="buy">-</div></div>
+  </div>
+  <div class="row">
+    <button class="btn b1" id="btnConnect">连接钱包</button>
+    <button class="btn b2" id="btnRefresh">刷新数据</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>我的账户 aboutUser()</h3>
+  <div class="stats">
+    <div class="item"><div class="l">钱包地址</div><div class="v" id="addr" style="font-size:13px">未连接</div></div>
+    <div class="item"><div class="l">MUS 余额</div><div class="v" id="myMus">-</div></div>
+    <div class="item"><div class="l">累计存入</div><div class="v" id="myDep">-</div></div>
+    <div class="item"><div class="l">累计取出</div><div class="v" id="myWit">-</div></div>
+    <div class="item"><div class="l">当前可提</div><div class="v" id="myAvail">-</div></div>
+    <div class="item"><div class="l">本轮已存</div><div class="v" id="myCp">-</div></div>
+  </div>
+  <div class="row">
+    <button class="btn b3" id="btnHelp">提供帮助</button>
+    <button class="btn b4" id="btnGet">得到帮助</button>
+  </div>
+  <pre id="log"></pre>
+</div>
+
+<footer>
+风险提示：本页面仅为以太坊合约公开数据展示前端，不运营资金、不承诺收益。所有存入、取出交易均由用户钱包直接与链上合约交互，参与风险由使用者自行承担。规则以链上合约代码为准。
+合约地址：0x9bDF81e6066D32764b7E75a1b5577237e06d9364
+</footer>
+</div>
+
+<script src="https://fastly.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const ADDR = "0x9bDF81e6066D32764b7E75a1b5577237e06d9364";
+const DEC = 14;
+const TOKENS_PER_PACK = 5000000000000000n;
+const RPCS = ["https://ethereum-rpc.publicnode.com","https://rpc.flashbots.net"];
+
+const ABI = [
+  {"inputs":[],"name":"aboutCurrentPack","outputs":[
+    {"name":"num","type":"uint256"},{"name":"bal","type":"uint256"},
+    {"name":"overallRefunded","type":"uint256"},{"name":"dsp","type":"uint256"},
+    {"name":"availableTokens","type":"uint256"},{"name":"availableTokensInPercentage","type":"uint256"},
+    {"name":"availableAmountToDepositInWei","type":"uint256"},{"name":"tokenPriceSellout","type":"uint256"},
+    {"name":"tokenPriceBuyout","type":"uint256"},{"name":"cycle","type":"uint256"},
+    {"name":"overallDeposits","type":"uint256"},{"name":"overallWithdrawals","type":"uint256"},
+    {"name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+  {"inputs":[],"name":"aboutUser","outputs":[
+    {"name":"UserFirstAmt","type":"uint256"},{"name":"remainsFromFirstRefunded","type":"uint256"},
+    {"name":"UserContinued","type":"uint256"},{"name":"userTotalAmtDeposit","type":"uint256"},
+    {"name":"userTotalAmtWithdrawal","type":"uint256"},{"name":"userAvailableAmount","type":"uint256"},
+    {"name":"userAvailableAmount1","type":"uint256"},{"name":"remainsFromDisparity","type":"uint256"},
+    {"name":"depCP","type":"uint256"},{"name":"witCP","type":"uint256"},
+    {"name":"userCycle","type":"uint256"},{"name":"wAmtToCurrentPack","type":"uint256"},
+    {"name":"userBuyFirstDate","type":"uint256"}],"stateMutability":"view","type":"function"},
+  {"inputs":[{"name":"o","type":"address"}],"name":"balanceOf","outputs":[{"name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+  {"inputs":[],"name":"deposit","outputs":[],"stateMutability":"payable","type":"function"},
+  {"inputs":[{"name":"a","type":"uint256"},{"name":"t","type":"uint256"},{"name":"d","type":"bool"}],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function"}
+];
+
+const $ = id => document.getElementById(id);
+let rp = null, rc = null, signer = null, wc = null, acct = "";
+
+async function getRead(){
+  if(rc) return rc;
+  for(const u of RPCS){
+    try{
+      const p = new ethers.JsonRpcProvider(u, 1, {staticNetwork:true});
+      const c = new ethers.Contract(ADDR, ABI, p);
+      await p.getBlockNumber();
+      rp = p; rc = c; return c;
+    }catch(e){}
+  }
+  throw new Error("RPC不可用");
+}
+
+const eth = w => Number(ethers.formatEther(w)).toLocaleString(undefined,{maximumFractionDigits:6});
+const mus = w => Number(ethers.formatUnits(w, DEC)).toLocaleString(undefined,{maximumFractionDigits:4});
+const priceMus = w => eth(w * (10n ** 14n));
+
+async function loadGlobal(){
+  try{
+    const c = await getRead();
+    const r = await c.aboutCurrentPack();
+    const sell = r[7], avail = r[4];
+    const capWei = TOKENS_PER_PACK * sell;
+    const leftMus = Number(ethers.formatUnits(avail, DEC));
+
+    $("packNum").textContent = "#" + r[0].toString();
+    $("bal").textContent = eth(r[1]) + " ETH";
+    $("musLeft").textContent = leftMus.toFixed(2);
+    $("cap").textContent = eth(capWei) + " ETH";
+    $("sell").textContent = priceMus(sell);
+    $("buy").textContent = priceMus(r[8]);
+
+    let html = "";
+    if(r[12]) html += '<div class="alert rst">系统处于重启等待模式（规则 14 天）。合约未公开起始时间戳，具体剩余时间需等新合约暴露该字段。</div>';
+    if(leftMus < 50) html += '<div class="alert win">本轮已进入末尾窗口期：剩余 MUS 少于 50，提款可获 1% ETH 奖励。任何人存入足够金额把剩余 MUS 买光，本轮立即关包结束窗口期。</div>';
+    $("alertBox").innerHTML = html;
+  }catch(e){
+    $("alertBox").innerHTML = '<div class="alert rst">读取失败：' + e.message + '</div>';
+  }
+}
+
+async function loadUser(){
+  if(!wc || !acct){ return; }
+  try{
+    const u = await wc.aboutUser();
+    const b = await wc.balanceOf(acct);
+    $("addr").textContent = acct.slice(0,6) + "…" + acct.slice(-4);
+    $("myMus").textContent = mus(b);
+    $("myDep").textContent = eth(u[3]);
+    $("myWit").textContent = eth(u[4]);
+    $("myAvail").textContent = eth(u[5]);
+    $("myCp").textContent = eth(u[8]);
+  }catch(e){
+    console.error(e);
+  }
+}
+
+function log(t){
+  const el = $("log");
+  el.textContent = t + "\n" + el.textContent;
+}
+
+$("btnConnect").onclick = async () => {
+  if(!window.ethereum){ alert("未检测到钱包，请先安装 MetaMask"); return; }
+  try{
+    const bp = new ethers.BrowserProvider(window.ethereum);
+    await bp.send("eth_requestAccounts", []);
+    signer = await bp.getSigner();
+    acct = await signer.getAddress();
+    wc = new ethers.Contract(ADDR, ABI, signer);
+    const net = await bp.getNetwork();
+    if(Number(net.chainId) !== 1) alert("请把钱包切换到以太坊主网");
+    await loadUser();
+  }catch(e){ alert("连接失败：" + e.message); }
+};
+
+$("btnRefresh").onclick = () => { loadGlobal(); loadUser(); };
+
+$("btnHelp").onclick = async () => {
+  if(!wc){ alert("请先连接钱包"); return; }
+  const v = prompt("输入要存入的 ETH 数量，例如 0.05");
+  if(!v || Number(v) <= 0) return;
+  try{
+    log("提交存入 " + v + " ETH …");
+    const tx = await wc.deposit({ value: ethers.parseEther(v) });
+    log("交易哈希：" + tx.hash + "\n等待确认…");
+    await tx.wait();
+    log("存入已确认。");
+    loadGlobal(); loadUser();
+  }catch(e){ log("失败：" + (e.shortMessage || e.message)); }
+};
+
+$("btnGet").onclick = async () => {
+  if(!wc){ alert("请先连接钱包"); return; }
+  const v = prompt("输入要取出的 ETH 数量，例如 0.01");
+  if(!v || Number(v) <= 0) return;
+  try{
+    log("提交取出 " + v + " ETH …");
+    const tx = await wc.withdraw(ethers.parseEther(v), 0n, false);
+    log("交易哈希：" + tx.hash + "\n等待确认…");
+    await tx.wait();
+    log("取出已确认。");
+    loadGlobal(); loadUser();
+  }catch(e){ log("失败：" + (e.shortMessage || e.message)); }
+};
+
+loadGlobal();
+</script>
+</body>
+</html>
