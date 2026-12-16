@@ -953,7 +953,7 @@ html[data-look=dense] #logList{max-height:59dvh}
       <div id="wTotals" hidden><div><span data-i18n="wDep"></span><b id="u_totalIn"></b></div><div><span data-i18n="wWit"></span><b id="u_totalOut"></b></div><small data-i18n="wLedger"></small></div><div class="detail-note" id="previewNote" data-i18n="starNote">主网查询预览 · 仅预检，禁用签名和交易提交。</div>
     </div>
 
-<div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助</button></div>
+<button class="calc-open" id="eqOpen" aria-haspopup="dialog" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer" data-i18n="eqOpen">▥　未来权益 · 柱状图计算器</button><div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助</button></div>
     <div id="txState" role="status" style="overflow-wrap:anywhere"></div><div class="sampleBar"><strong data-i18n="history">个人援助记录</strong><button class="renew" id="refreshRecords" type="button"></button></div><p id="sampleFlag" role="status"></p><div class="sum-wrap">
       <div class="sum-col">
         <div class="sum-head">
@@ -1143,7 +1143,14 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
   </div>
 </dialog>
 
-<dialog id="aid" aria-labelledby="aidTitle" aria-describedby="aidIntro">
+<dialog id="eqChart" aria-labelledby="eqTitle" style="width:min(92vw,440px);padding:18px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px">
+<form method="dialog" class="calc-row"><strong id="eqTitle"></strong><button class="leave" aria-label="关闭 / Close">×</button></form>
+<label class="calc-row"><span id="eqAmt"></span><input class="calc-inp" id="eqInput" value="1" inputmode="decimal" maxlength="25" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:8px"></label>
+<div class="calc-info" id="eqCash"></div>
+<div class="calc-bars" id="eqBars" style="height:142px;margin:10px 0"></div>
+<label class="calc-row"><span id="eqAt"></span><input id="eqSpan" type="range" min="0" max="5" value="3" style="width:60%;accent-color:var(--accent)"></label>
+<div style="text-align:center;padding:12px 0"><strong id="eqResult" style="font-size:21px"></strong><div id="eqFx" style="font-size:12px;margin-top:5px"></div></div>
+<div class="calc-info" id="eqNote"></div></dialog><dialog id="aid" aria-labelledby="aidTitle" aria-describedby="aidIntro">
 <div class="ah"><h2 id="aidTitle"></h2><span class="chip" id="aidBadge"></span><button type="button" class="leave" id="aidClose">×</button></div>
 <div class="inside"><div class="intro" id="aidIntro"></div><div id="aidContent"></div></div>
 </dialog>
@@ -1151,6 +1158,10 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
 <header><h3 id="bookName"></h3><button id="bookClose" autofocus>×</button></header>
 <p id="bookNote"></p><div id="logList"></div><button id="bookSample" class="btn btn-primary"></button>
 </dialog><output class="renewMessage" role="status" hidden></output><aside id="hint" popover></aside><dialog id="entry" aria-labelledby="entryTitle"><h3 id="entryTitle"></h3><p id="entryMeta"></p><div id="entryItems"></div><p id="entryFoot"></p><form method="dialog"><button class="btn btn-primary" data-i18n="closeEntry">关闭</button></form></dialog><script>
+for(const rel of ['icon','apple-touch-icon']){
+ const icon=document.createElement('link');icon.rel=rel;icon.type='image/png';icon.href=document.querySelector('.brand-logo').src;document.head.append(icon)
+}
+
 /* ================= 文案 ================= */
 const I18N={"zh":{"myAddress":"我的地址","myQuota":"个人查询估值","musBalance":"爱心权益（MUS）","totalDep":"累计存入记账","totalWit":"累计提取记账","myStats":"个人统计数据","viewDetail":"查看明细","hQuota":"估值不等于可提金额","hMus":"提供爱心援助换得的权益份额，每包单价不同","hDep":"可能包含奖励折算","hWit":"以实际转账核对到账","glossTitle":"名词解释","kStar":"连续参与计数","kMargin":"首笔记账基数","kPackDep":"我在当前包提供的援助","kPackWit":"我在当前包得到的援助","kRefundLeft":"剩余差额权益","starNote":"主网查询预览 · 仅预检，禁用签名和交易提交。","g1t":"MUS","g1d":"合约记账单位，14 位小数。","g2t":"存款价 / 提款价","g2d":"分别为存入与提取时每 MUS 的 ETH 报价。","g3t":"包","g3d":"当前包存满后，系统进入下一包，包号随之递增。","g4t":"整包容量 / 剩余容量","g4d":"整包容量是当前包可接收的 ETH 总额，剩余容量是当前包还能接收的 ETH 金额。","g5t":"个人估值","g5d":"仅为查询值，受实际余额与结算规则限制。","g6t":"累计返还","g6d":"合约的累计返还字段，不代表所有提款。","publicStats":"当前包进度","curPack":"当前包","nextPack":"下一包 · 公式推算","fNum":"包编号","fPct":"包进度","fTok":"剩余 MUS","fCap":"包容积","fMaxDep":"剩余容量","fSell":"存入价 / MUS","fBuy":"回购价 / MUS","detail":"合约公共统计数据","refresh":"刷新","kBal2":"当前合约余额","kBal2D":"合约地址上现存的 ETH","kRefund2":"初始存款返还金额","kRefund2D":"已扣除后续提款中的抵扣部分。","kDep2":"存入记账总额","kDep2D":"可能含奖励折算","kWit2":"整体取款","kWit2D":"合约提款记账总额","kDsp2":"核算值 DSP","kDsp2D":"合约内部指标，不代表独立托管","kHolders":"合约记录","kHoldersD":"地址数量不等于人数","viewOnChain":"链上查看 ↗","loopTitle":"周期与重启状态","loopBal":"当前合约余额","loopNeed":"核算值 DSP","loopGap":"余额 − DSP","loopEta":"等待计时","loopNote":"进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。","note1":"以太坊主网。报价和账面奖励不保证兑付，可能损失未收回资金。","note2":"合约地址：","heroTitle":"MUSystem：个人办公室","heroSub":"基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建","foot1":"Mutual Uniting System · 互助联合系统","foot2":"下一包按正常换包公式推算，重启时不适用。","colorTitle":"自定义底色","applyColor":"应用这个底色","colorNote":"选一个底色，面板、文字、边框会按明暗自动配好，不用逐项调。","depView":"提供援助记录","witView":"得到援助记录"},"en":{"myAddress":"Address","myQuota":"Account estimate","musBalance":"Love Equity (MUS)","totalDep":"Deposit ledger","totalWit":"Withdrawal ledger","myStats":"My statistics","viewDetail":"View details","hQuota":"Not a payout promise","hMus":"Equity earned by giving help, priced per pack","hDep":"May include reward credits","hWit":"Check transfers for receipts","glossTitle":"Glossary","kStar":"Participation count","kMargin":"First credited amount","kPackDep":"My aid given in this pack","kPackWit":"Aid received in this pack","kRefundLeft":"Remaining disparity","starNote":"Real mainnet transactions. Check the amount and contract. Funds can be lost.","g1t":"MUS","g1d":"Accounting unit with 14 decimals.","g2t":"Deposit / withdraw price","g2d":"ETH per MUS on entry and exit.","g3t":"Pack","g3d":"When the current pack fills, the next pack opens and the pack number increases.","g4t":"Capacity / remaining","g4d":"The ETH a pack can accept, and how much of it is still unfilled.","g5t":"Account estimate","g5d":"Subject to balance and settlement rules.","g6t":"Total returned","g6d":"Contract refund total, distinct from withdrawals.","publicStats":"Current pack","curPack":"This pack","nextPack":"Next · model","fNum":"Pack no.","fPct":"Progress","fTok":"Remaining MUS","fCap":"Capacity","fMaxDep":"Remaining capacity","fSell":"Entry / MUS","fBuy":"Buyback / MUS","detail":"Contract statistics","refresh":"Refresh","kBal2":"Current contract balance","kBal2D":"ETH currently held by the contract","kRefund2":"Initial returns to participants","kRefund2D":"Total initial deposits already returned","kDep2":"Credited deposits","kDep2D":"May include reward credits","kWit2":"Total withdrawals","kWit2D":"Withdrawal ledger total","kDsp2":"DSP","kDsp2D":"Internal metric, not segregated funds","kHolders":"Contract","kHoldersD":"Addresses are not people","viewOnChain":"View on chain ↗","loopTitle":"Cycle and restart","loopBal":"Current contract balance","loopNeed":"DSP","loopGap":"Balance − DSP","loopEta":"Waiting time","loopNote":"Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.","note1":"Mainnet. Unrecovered funds are at risk.","note2":"Contract: ","heroTitle":"MUSystem: Personal Office","heroSub":"Based on Sergey Mavro’s MMM algorithm","foot1":"Mutual Uniting System","foot2":"Next pack assumes normal progression without restart.","colorTitle":"Custom background","applyColor":"Apply this color","colorNote":"Pick a background; panels, text and borders adapt to its lightness automatically.","depView":"Deposit records","witView":"Withdrawal records"}};
 let lang = "zh";
@@ -1354,7 +1365,7 @@ navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progres
 firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
 riskTitle:['钱包读取确认与风险提示','Wallet access and risks'],
 riskBody:['参与完全自愿。系统不保证本金或收益。可提取金额取决于合约余额和其他参与者的资金流入，您可能损失全部投入。请勿使用生活费、应急资金或借款。','Participation is voluntary. Neither principal nor returns are guaranteed. Withdrawals depend on available funds and participant inflows. You could lose everything you contribute. Do not use living expenses, emergency funds or borrowed money.'],
-riskRead:['本站曾触发 MetaMask 风险警告，原因仍在核查。请选「仅浏览」，不要忽略钱包警告。若同意读取，页面将查询公开地址及 ENS 主名称，不请求签名或提交交易。','MetaMask flagged this site. Choose Browse only. Never bypass wallet warnings. Address access includes ENS lookup. No signing or transactions.'],
+eqOpen:['▥　未来权益 · 柱状图计算器','▥　Future holdings · Calculator'],riskRead:['本站曾触发 MetaMask 风险警告，原因仍在核查。请选「仅浏览」，不要忽略钱包警告。若同意读取，页面将查询公开地址及 ENS 主名称，不请求签名或提交交易。','MetaMask flagged this site. Choose Browse only. Never bypass wallet warnings. Address access includes ENS lookup. No signing or transactions.'],
 riskAllow:['同意读取钱包地址','Allow address access'],
 riskDismiss:['仅浏览，不连接钱包','Browse without connecting'],
 heroSub:['基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建','Based on Sergey Mavro’s MMM algorithm'],
@@ -1395,6 +1406,7 @@ function future(num,sell,buy){
 let view=fallback,busy=false,error=''
 let market=null,marketBusy=false,marketError=false,chainAt=0
 function paintRates(){
+ if($('eqChart').open)drawEquity()
  const now=Date.now(),m=market
  const stale=m&&(marketError||now-m.at>120000)
  const time=t=>new Date(t).toTimeString().slice(0,5)
@@ -2285,4 +2297,43 @@ new MutationObserver(paintRates).observe($('u_quota'),{childList:true,characterD
 setInterval(()=>{if(!document.hidden&&!aidBox.open&&!sending)updateQuotes()},60000)
 setInterval(()=>{if(!document.hidden)paintFirstAid()},60000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateQuotes()})
+
+function drawEquity(){
+ const box=$('eqChart')
+ if(!box.open)return
+ const [num,cash,,,,,left,sell,buy]=words(view.raw,13),i=Number($('eqSpan').value)
+ const input=$('eqInput').value.trim(),bars=$('eqBars')
+ bars.replaceChildren()
+ put('eqAt',tr('第 '+(Number(num)+i)+' 包','Pack '+(Number(num)+i)))
+ put('eqResult','—');put('eqFx','')
+ const live=chainAt&&!view.snapshot&&view!==fallback&&!error&&Date.now()-chainAt<120000
+ put('eqCash',live?tr('当前合约余额 ','Contract balance ')+amount(cash)+' ETH':tr('主网数据未更新，暂停估算','Waiting for fresh mainnet data'))
+ if(!live)return
+ if(!/^\d{1,6}(\.\d{1,18})?$/.test(input)||!(Number(input)>0)){put('eqFx',tr('请输入有效的 ETH 金额','Enter an ETH amount'));return}
+ const v=BigInt(input.split('.')[0])*10n**18n+BigInt((input.split('.')[1]||'').padEnd(18,'0'))
+ if(v>left||v>250n*10n**18n||v<sell){put('eqFx',tr('超出本包估算范围','Outside current pack range'));return}
+ const a=[],units=v/sell
+ let pair=[sell,buy]
+ for(let k=0;k<=i;k++){
+  if(!pair){put('eqFx',tr('报价未核实','Unverified prices'));return}
+  a.push(units*pair[1]);pair=future(num+BigInt(k),...pair)
+ }
+ const max=a.reduce((v,n)=>v>n?v:n,1n)
+ a.forEach((n,k)=>{
+  const col=document.createElement('div');col.className='calc-bar'
+  col.innerHTML='<span class="num">'+Number(amount(n)).toPrecision(3)+'</span><div class="b" style="height:'+Number(n*102n/max)+'px;'+(k===i?'background:var(--accent)':'')+'"></div><span class="n">'+(Number(num)+k)+'</span>'
+  col.title=amount(n)+' ETH';bars.append(col)
+ })
+ const total=Number(amount(a[i]))
+ put('eqResult','≈ '+total.toLocaleString('en-US',{maximumFractionDigits:8})+' ETH')
+ put('eqFx',market&&!marketError&&Date.now()-market.at<120000?(total*market.BTC).toFixed(8)+' BTC · ¥'+(total*market.CNY).toFixed(2)+' CNY · '+market.source:tr('暂无实时汇率','Rates unavailable'))
+}
+$('eqOpen').onclick=()=>{
+ const d=$('eqChart')
+ put('eqTitle',tr('未来权益 · 账面估算','Future holdings · Estimate'))
+ put('eqAmt',tr('假设本包金额（ETH）','Assumed amount (ETH)'))
+ put('eqNote',tr('各包按回购价估算，含当前包作对照。假设持续过包且不重启，未扣首次返还，不计奖励、锁定、费用与提款限制。账面值不代表到账金额，可能无法提取。','Hypothetical buyback values assuming packs advance without restart. Excludes refunds, bonuses, locks, fees and withdrawal limits. Payout may be zero.'))
+ d.showModal();drawEquity()
+}
+$('eqSpan').oninput=$('eqInput').oninput=drawEquity
 </script></body></html>
