@@ -959,7 +959,7 @@ html[data-look=dense] #logList{max-height:59dvh}
       <div id="wTotals" hidden><div><span data-i18n="wDep"></span><b id="u_totalIn"></b></div><div><span data-i18n="wWit"></span><b id="u_totalOut"></b></div><small data-i18n="wLedger"></small></div><div class="detail-note" id="previewNote" data-i18n="starNote">主网查询预览 · 仅预检，禁用签名和交易提交。</div>
     </div>
 
-<button class="calc-open" id="eqOpen" aria-haspopup="dialog" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer" data-i18n="eqOpen">爱心估值计算器</button><div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助</button></div>
+<button class="calc-open" id="eqOpen" aria-haspopup="dialog" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer" data-i18n="eqOpen">打开爱心计算器 · 未来援助预估</button><div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助</button></div>
     <div id="txState" role="status" style="overflow-wrap:anywhere"></div><div class="sampleBar"><strong data-i18n="history">个人援助记录</strong><button class="renew" id="refreshRecords" type="button"></button></div><p id="sampleFlag" role="status"></p><div class="sum-wrap">
       <div class="sum-col">
         <div class="sum-head">
@@ -1193,6 +1193,22 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
 #eqResult{color:var(--text);font-size:27px}
 #eqChart #eqInput{text-align:center}
 #eqChart #eqAxis{font-size:12px}
+
+#eqTrend{border-radius:12px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+#eqTrend summary{list-style:none;cursor:pointer;display:flex;gap:7px;align-items:center;justify-content:center;min-height:40px;font-size:13px;font-weight:600}
+#eqTrend summary::-webkit-details-marker{display:none}
+#eqTrend summary::after{content:"";width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:translateY(-2px) rotate(45deg);margin-left:4px}
+#eqTrend[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#eqTrend summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#trendPanel{padding:10px 8px;background:var(--panel);text-align:center;border-top:1px solid var(--line)}
+#trendBars{display:flex;justify-content:space-evenly;align-items:end;gap:2px;margin:8px 0;background:linear-gradient(var(--line),var(--line)) left bottom 19px/100% 1px no-repeat}
+#trendBars:empty{display:none}
+#trendBars div{min-width:0;flex:1;display:grid;justify-items:center;gap:3px;font-size:clamp(9px,2.7vw,12px);font-variant-numeric:tabular-nums}
+#trendBars i{width:58%;max-width:40px;background:var(--accent);opacity:.48;border-radius:4px 4px 0 0}
+#trendBars div:last-child i{opacity:1}
+#trendBars div:last-child{color:var(--accent);font-weight:700}
+#trendBars span{line-height:17px}
+#eqChart form{position:sticky;top:0;z-index:3}
 </style>
 <form method="dialog"><span aria-hidden="true"></span><strong id="eqTitle"></strong><button class="leave" aria-label="关闭 / Close">×</button></form>
 <div class="eqBody">
@@ -1205,6 +1221,10 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
 <div class="eqLine"><small id="eqAxis"></small></div>
 <div id="eqBars"></div><small id="eqLegend"></small>
 <div class="eqTotal" aria-live="polite"><small id="eqTarget"></small><strong id="eqResult">—</strong><small id="eqFx"></small></div>
+<details id="eqTrend">
+<summary><span aria-hidden="true">📊</span> <span id="trendLabel"></span></summary>
+<div id="trendPanel"><small id="trendCaption"></small><div id="trendBars" role="list" aria-labelledby="trendCaption"></div><small id="trendWarning"></small></div>
+</details>
 <small id="eqCash"></small><small id="eqNote"></small></div></dialog><dialog id="aid" aria-labelledby="aidTitle" aria-describedby="aidIntro">
 <div class="ah"><h2 id="aidTitle"></h2><span class="chip" id="aidBadge"></span><button type="button" class="leave" id="aidClose">×</button></div>
 <div class="inside"><div class="intro" id="aidIntro"></div><div id="aidContent"></div></div>
@@ -1418,7 +1438,7 @@ navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progres
 firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
 riskTitle:['钱包读取确认与风险提示','Wallet access and risks'],
 riskBody:['参与完全自愿。系统不保证本金或收益。可提取金额取决于合约余额和其他参与者的资金流入，您可能损失全部投入。请勿使用生活费、应急资金或借款。','Participation is voluntary. Neither principal nor returns are guaranteed. Withdrawals depend on available funds and participant inflows. You could lose everything you contribute. Do not use living expenses, emergency funds or borrowed money.'],
-eqOpen:['爱心估值计算器','Love valuation calculator'],riskRead:['本站曾触发 MetaMask 风险警告，原因仍在核查。请选「仅浏览」，不要忽略钱包警告。若同意读取，页面将查询公开地址及 ENS 主名称，不请求签名或提交交易。','MetaMask flagged this site. Choose Browse only. Never bypass wallet warnings. Address access includes ENS lookup. No signing or transactions.'],
+eqOpen:['打开爱心计算器 · 未来援助预估','Open calculator · Aid estimate'],riskRead:['本站曾触发 MetaMask 风险警告，原因仍在核查。请选「仅浏览」，不要忽略钱包警告。若同意读取，页面将查询公开地址及 ENS 主名称，不请求签名或提交交易。','MetaMask flagged this site. Choose Browse only. Never bypass wallet warnings. Address access includes ENS lookup. No signing or transactions.'],
 riskAllow:['同意读取钱包地址','Allow address access'],
 riskDismiss:['仅浏览，不连接钱包','Browse without connecting'],
 heroSub:['基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建','Based on Sergey Mavro’s MMM algorithm'],
@@ -2354,6 +2374,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateQuot
 
 
 
+$('eqTrend').ontoggle=()=>{
+ const open=$('eqTrend').open
+ put('trendLabel',open?tr('收起估值变化','Hide estimates'):tr('查看估值变化','Show estimates'))
+ if(open&&$('eqChart').open)$('eqTrend').scrollIntoView({block:'nearest'})
+}
 function drawEquity(){
  if(!$('eqChart').open)return
  const [num,cash,,,,,left,sell,buy]=words(view.raw,13),i=Number($('eqSpan').value)
@@ -2366,6 +2391,9 @@ function drawEquity(){
  put('eqAxis',tr('包顺序 · 绿色为当前包实际进度','Pack sequence · Green shows live progress'))
  put('eqLegend',live?tr('区块 ','Block ')+Number(view.block)+' · '+tr('当前进度 ','Progress ')+$('pbTxt').textContent:'—')
  put('eqCash',live?tr('当前合约余额 ','Contract balance ')+amount(cash)+' ETH'+(rate?' · '+market.source:''):tr('等待主网更新，暂停估算','Waiting for fresh mainnet data'))
+ const plot=$('trendBars')
+ plot.replaceChildren()
+ put('trendCaption',live?tr('请检查输入金额和报价','Check amount and quotes'):tr('等待主网更新','Waiting for current data'))
  bars.replaceChildren();put('eqResult','—');put('eqFx','');put('eqStart','—')
  const maxEth=Math.min(250,Number(amount(left)))
  const limit=Math.min(maxEth,Math.max(5,rate?60000/market.CNY:0))
@@ -2396,6 +2424,17 @@ function drawEquity(){
   col.onclick=()=>{$('eqSpan').value=k;drawEquity();bars.children[k].focus({preventScroll:true})}
   bars.append(col)
  })
+ put('trendCaption',tr('逐包账面估值 · ETH','Book value by pack · ETH'))
+ const peak=a.reduce((m,x)=>x>m?x:m,1n)
+ a.forEach((n,k)=>{
+  const col=document.createElement('div'),v=Number(amount(n))
+  col.setAttribute('role','listitem')
+  col.title=pack(k)+' · '+amount(n)+' ETH'
+  col.setAttribute('aria-label',col.title)
+  const label=v>0&&(v<0.001||v>=1000)?v.toExponential(1).replace('+',''):Number(v.toPrecision(a.length>4?3:4)).toString()
+  col.innerHTML='<b>'+label+'</b><i style="height:'+Number(n*88n/peak)+'px"></i><span>'+tr((Number(num)+k)+' 包','P'+(Number(num)+k))+'</span>'
+  plot.append(col)
+ })
  const total=Number(amount(a[i]))
  put('eqResult','≈ '+total.toLocaleString('en-US',{maximumFractionDigits:5})+' ETH')
  put('eqFx',convert(total))
@@ -2410,7 +2449,10 @@ $('eqOpen').onclick=()=>{
  put('eqAmt',tr('①  ❤️ 爱心援助','①  ❤️ Aid amount'))
  put('eqMore',tr('②  调整金额 · 人民币','②  Adjust amount · CNY'));put('eqWait',tr('③  我打算等到','③  Wait until'))
  put('eqNote',tr('按本包存入价换算 MUS，再按各包回购价估值。假设持续过包且不重启，未扣首次返还，不计奖励、费用和锁定。估值不能当作可提款金额，实际到账可能为零。','Buyback estimates assume packs advance without restart. Refunds, bonuses, fees and locks excluded. Actual payout may be zero.'))
- $('eqChart').showModal();drawEquity();if(!busy&&Date.now()-chainAt>15000)updateQuotes()
+ $('eqTrend').open=false
+ put('trendLabel',tr('查看估值变化','Show estimates'))
+ put('trendWarning',tr('估值不代表实际可提金额。','Estimates are not withdrawable balances.'))
+ $('eqChart').showModal();$('eqChart').scrollTop=0;drawEquity();if(!busy&&Date.now()-chainAt>15000)updateQuotes()
 }
 $('eqMoneyRange').oninput=e=>{
  const limit=Math.min(250,Number(amount(words(view.raw,13)[6])),Math.max(5,market&&!marketError&&Date.now()-market.at<120000?60000/market.CNY:0))
