@@ -503,6 +503,12 @@ html:has(#book[open]){overflow:hidden}
 #logList .logBtn time{text-align:right;overflow-wrap:anywhere}
 #logList .logBtn svg{grid-column:3;grid-row:1/3;align-self:center}
 @media(max-width:365px){#logList .logBtn{column-gap:5px;font-size:12px}#logList .logBtn time,#logList .logBtn small{font-size:10px}}
+#logList .flowRow{grid-template-columns:max-content minmax(0,1fr);row-gap:3px}
+#logList .flowRow strong{grid-area:1/1}
+#logList .flowRow small{grid-area:2/1;font-size:10px}
+#logList .flowRow time{grid-area:3/1;white-space:nowrap;text-align:left}
+#logList .flowRow b{grid-area:3/2;justify-self:end}
+#logList .flowRow svg{grid-area:1/2/3/3;justify-self:end;align-self:center}
 #logList svg{color:var(--accent);flex:none}
 #logList b{flex-shrink:0}
 #personal .sum-more b{font-size:16px;line-height:1}
@@ -1899,7 +1905,7 @@ function liveBook(k,rows){
  for(const r of rows){
   const v=r.v,pack=v[dep?7:4],b=document.createElement('button')
   const meta=r.when+' UTC · '+tr('第 '+pack+' 包','Pack '+pack)
-  b.className='logBtn';b.setAttribute('aria-haspopup','dialog')
+  b.className=k==='reward'?'logBtn':'logBtn flowRow';b.setAttribute('aria-haspopup','dialog')
   b.innerHTML='<strong>'+tr('第 '+pack+' 包','Pack '+pack)+'</strong><b>'+fmtLog(v[k==='reward'?6:0],k,true)+'</b><small>'+r.owner.slice(0,6)+'…'+r.owner.slice(-4)+'</small><time datetime="'+r.when.replace(' ','T')+'Z">'+r.when+'</time>'+paperIcon
   b.onclick=()=>{
    if(account.addr.toLowerCase()!==r.owner||!account.data)return
