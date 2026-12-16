@@ -750,6 +750,8 @@ dialog .renewMessage{margin:4px 0;background:var(--panel2)}
     <div class="detail-block">
       <div class="kv-list tight">
         <div class="kv"><span class="k" data-i18n="kStar">连续参与计数</span><span class="v stars" id="u_star">—</span></div>
+        <div class="kv"><span class="k" data-i18n="firstAid">首次提供援助</span><span class="v" id="u_firstAid">—</span></div>
+        <div class="kv"><span class="k" data-i18n="daysTogether">相伴天数</span><span class="v" id="u_daysTogether">—</span></div>
         <div class="kv"><span class="k" data-i18n="kMargin">首笔记账基数</span><span class="v" id="u_margin">—</span></div>
         <div class="kv"><span class="k" data-i18n="firstReturn">首次即时返还（60%）</span><span class="v" id="u_firstReturn">—</span></div>
         <div class="kv"><span class="k" data-i18n="kPackDep">我在当前包提供的援助</span><span class="v" id="u_packDep">—</span></div>
@@ -1108,6 +1110,7 @@ const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
+firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
 riskTitle:['钱包读取确认与风险提示','Wallet access and risks'],
 riskBody:['参与完全自愿。系统不保证本金或收益。可提取金额取决于合约余额和其他参与者的资金流入，您可能损失全部投入。请勿使用生活费、应急资金或借款。','Participation is voluntary. Neither principal nor returns are guaranteed. Withdrawals depend on available funds and participant inflows. You could lose everything you contribute. Do not use living expenses, emergency funds or borrowed money.'],
 riskRead:['是否允许本站读取您的公开钱包地址，查询个人统计？本次选择仅对当前页面有效。存取款仅供演示，无需签名或转账。请勿提供助记词或私钥。','May this site read your public wallet address to display account statistics for this page only? Deposits and withdrawals are simulations. No signature or transfer is needed. Never share your recovery phrase or private key.'],
@@ -1402,7 +1405,17 @@ const wNotes={
  lost:['钱包连接已中断。','Wallet disconnected.'],paused:['本页已停止读取。彻底撤销授权请在钱包内操作。','Reading stopped. Revoke site access in the wallet to remove permission.'],
  choose:['请选择要使用的钱包。','Choose a wallet.']
 }
+function paintFirstAid(){
+ const start=Number(account.data?.u[12]||0n)*1000,now=Date.now(),offset=28800000
+ const valid=start>0&&start<=now
+ const days=valid?Math.floor((now+offset)/86400000)-Math.floor((start+offset)/86400000):0
+ const stamp=valid?new Date(start+offset).toISOString().slice(0,19).replace('T',' '):''
+ put('u_firstAid',stamp?stamp.slice(0,10):'—')
+ $('u_firstAid').title=stamp
+ put('u_daysTogether',valid?days+tr(' 天',days===1?' day':' days'):'—')
+}
 function drawAccount(){
+ paintFirstAid()
  const a=account,d=a.data,button=$('btnConnect')
  const name={green:['已连接','Connected'],yellow:['连接中','Syncing'],grey:['连接钱包','Connect wallet'],red:['连接异常','Check wallet']}[a.phase]
  const info=d?tr('只读 · 以太坊主网 · 区块 ','Read only · Ethereum · Block ')+Number(d.block):a.notice?tr(...wNotes[a.notice]):''
@@ -1716,12 +1729,14 @@ const helpText=[
  ['当前包的提取记账值。请以钱包实际收到的 ETH 核对。','Withdrawal credits for this pack. Check actual ETH receipts separately.'],
  ['首笔记账基数的 70% 减去合约已抵扣的差额。这个数可能包含已即时返还的部分，不能直接当成还能提取的 ETH。','70% of the first credit less disparity offsets. This may include funds already returned. It is not a payout amount.'],
  ['以合约查询值显示，不代表现在能取出的 ETH。','A contract estimate. Actual ETH available may be lower.'],
- ['MUS 是合约内部记账单位，包含已记入的奖励。它与 ETH 不能等量兑换。','MUS is an accounting unit that includes credited rewards. It is not interchangeable with ETH at par.']
+ ['MUS 是合约内部记账单位，包含已记入的奖励。它与 ETH 不能等量兑换。','MUS is an accounting unit that includes credited rewards. It is not interchangeable with ETH at par.'],
+ ['合约为当前地址记录的首次存款时间，按北京时间显示。','First deposit recorded for this address, shown in Beijing time (UTC+8).'],
+ ['按北京时间计算，从首次提供援助到今天相隔的自然日数，首日为 0 天。与连续参与包数无关。','Calendar days since the recorded first deposit in Beijing time (UTC+8), starting at zero. Independent of the pack streak.']
 ]
 const paperIcon='<svg aria-hidden="true" width="16" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 2h8l4 4v12H3zM11 2v5h4M6 10h6M6 14h4"/></svg>'
 const hint=$('hint')
 document.querySelectorAll('#personal .kv-list .k,#personal .hero-col .l').forEach((el,i)=>{
- const idx=[6,7,1,2,0,3,4,5][i]
+ const idx=[6,7,1,8,9,2,0,3,4,5][i]
  const holder=document.createElement('span')
  el.before(holder);holder.className=el.className;el.className='';holder.append(el)
  const b=document.createElement('button');b.className='paperBtn';b.innerHTML=paperIcon;holder.append(b)
@@ -1730,7 +1745,7 @@ document.querySelectorAll('#personal .kv-list .k,#personal .hero-col .l').forEac
   const was=b.getAttribute('aria-expanded')==='true'
   if(hint.matches(':popover-open'))hint.hidePopover()
   if(was)return
-  const figure=holder.parentElement.querySelector('.v');hint.textContent=(figure?.title?figure.title+(idx===7?' MUS · ':' ETH · '):'')+tr(...helpText[idx]);hint.showPopover();b.setAttribute('aria-expanded','true')
+  const figure=holder.parentElement.querySelector('.v');hint.textContent=(figure?.title?figure.title+(idx===8?' · ':idx===7?' MUS · ':' ETH · '):'')+tr(...helpText[idx]);hint.showPopover();b.setAttribute('aria-expanded','true')
   const r=b.getBoundingClientRect()
   hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,r.left-30))+'px'
   hint.style.top=(r.bottom+hint.offsetHeight+12<innerHeight?r.bottom+4:Math.max(8,r.top-hint.offsetHeight-4))+'px'
@@ -1907,5 +1922,6 @@ requestReadConsent()
 setInterval(()=>{if(!document.hidden)tickRestart()},1000)
 new MutationObserver(paintRates).observe($('u_quota'),{childList:true,characterData:true,subtree:true})
 setInterval(()=>{if(!document.hidden)updateQuotes()},60000)
+setInterval(()=>{if(!document.hidden)paintFirstAid()},60000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateQuotes()})
 </script></body></html>
