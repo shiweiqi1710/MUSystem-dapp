@@ -434,19 +434,19 @@ body:has(#aid[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#aid[open]{animation:none}}
 </style>
 <style>.topbar-in{padding-block:2px}
-.topbar .seg{border-radius:10px;align-items:center}
-.topbar #langSeg button,.topbar .seg.icon button{display:grid;place-items:center;height:26px;padding-block:0;border-radius:7px;line-height:1}
-.topbar #langSeg button{font-size:13px}
-.topbar .seg.icon button{font-size:14px;min-width:24px}
+.topbar .seg{border-radius:8px;align-items:center;padding:1px;gap:1px}
+.topbar #langSeg button,.topbar .seg.icon button{display:grid;place-items:center;height:23px;padding-block:0;border-radius:6px;line-height:1}
+.topbar #langSeg button{font-size:12px;padding-inline:6px;min-width:26px}
+.topbar .seg.icon button{font-size:13px;min-width:22px;padding-inline:3px}
 @media(max-width:399px){
  .topbar .ctrls{gap:5px}
- .topbar .seg.icon button{min-width:21px;padding-inline:3px;font-size:13px}
- .topbar #langSeg button{padding-inline:6px}
+ .topbar .seg.icon button{min-width:20px;padding-inline:2px;font-size:12px}
+ .topbar #langSeg button{padding-inline:5px}
 }
 @media(max-width:365px){
  .topbar .ctrls{gap:3px}
  .topbar .seg{gap:1px}
- .topbar #langSeg button,.topbar .seg.icon button{height:22px;font-size:12px}
+ .topbar #langSeg button,.topbar .seg.icon button{height:20px;font-size:11px}
  .topbar .seg.icon button{min-width:18px;padding-inline:2px}
  .topbar #langSeg button{min-width:24px;padding-inline:4px}
 }
@@ -497,7 +497,12 @@ html:has(#book[open]){overflow:hidden}
 #bookSample{width:100%}#bookSample[hidden]{display:none}
 #logList{overflow:auto;max-height:50dvh;overscroll-behavior:contain;font-size:13px}
 #logList:not(:empty){border-top:1px solid var(--line)}
-#logList .logBtn{padding:14px 2px}
+#logList .logBtn{display:grid;grid-template-columns:auto minmax(0,1fr) 18px;gap:5px 9px;align-items:baseline;padding:13px 2px;font-variant-numeric:tabular-nums}
+#logList .logBtn strong{font-weight:650;color:var(--accent)}
+#logList .logBtn small,#logList .logBtn time{font-size:11px;color:var(--muted);line-height:1.4}
+#logList .logBtn time{text-align:right;overflow-wrap:anywhere}
+#logList .logBtn svg{grid-column:3;grid-row:1/3;align-self:center}
+@media(max-width:365px){#logList .logBtn{column-gap:5px;font-size:12px}#logList .logBtn time,#logList .logBtn small{font-size:10px}}
 #logList svg{color:var(--accent);flex:none}
 #logList b{flex-shrink:0}
 #personal .sum-more b{font-size:16px;line-height:1}
@@ -762,7 +767,7 @@ dialog .renewMessage{margin:4px 0;background:var(--panel2)}
     </div>
 
 <div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助</button></div>
-    <div id="txState" role="status" style="overflow-wrap:anywhere"></div><div class="sampleBar"><strong data-i18n="history">个人援助记录</strong><button class="sampleBtn" id="refreshRecords">↻</button></div><p id="sampleFlag" role="status"></p><div class="sum-wrap">
+    <div id="txState" role="status" style="overflow-wrap:anywhere"></div><div class="sampleBar"><strong data-i18n="history">个人援助记录</strong><button class="renew" id="refreshRecords" type="button"></button></div><p id="sampleFlag" role="status"></p><div class="sum-wrap">
       <div class="sum-col">
         <div class="sum-head">
           <span class="l" data-i18n="totalDep">累计存入记账</span>
@@ -787,8 +792,8 @@ dialog .renewMessage{margin:4px 0;background:var(--panel2)}
       <div class="gloss-b" id="glossBody" hidden>
         <div class="g"><b data-i18n="g1t">MUS</b><span data-i18n="g1d">合约记账单位，14 位小数。</span></div>
         <div class="g"><b data-i18n="g2t">存款价 / 提款价</b><span data-i18n="g2d">分别为存入与提取时每 MUS 的 ETH 报价。</span></div>
-        <div class="g"><b data-i18n="g3t">轮次</b><span data-i18n="g3d">资金按周期分批推进，一轮存满后进入下一轮，轮次编号递增。</span></div>
-        <div class="g"><b data-i18n="g4t">本轮容量 / 剩余容量</b><span data-i18n="g4d">本轮可接收的 ETH 上限，以及还没被存进来的剩余额度。</span></div>
+        <div class="g"><b data-i18n="g3t">包</b><span data-i18n="g3d">当前包存满后，系统进入下一包，包号随之递增。</span></div>
+        <div class="g"><b data-i18n="g4t">整包容量 / 剩余容量</b><span data-i18n="g4d">整包容量是当前包可接收的 ETH 总额，剩余容量是当前包还能接收的 ETH 金额。</span></div>
         <div class="g"><b data-i18n="g5t">个人估值</b><span data-i18n="g5d">仅为查询值，受实际余额与结算规则限制。</span></div>
         <div class="g"><b data-i18n="g6t">累计返还</b><span data-i18n="g6d">合约的累计返还字段，不代表所有提款。</span></div>
       </div>
@@ -831,7 +836,6 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
 #entryMeta,#txState,#sampleFlag{overflow-wrap:anywhere}
 #aid #txInfo,#txState:not(:empty){margin:10px 0;font-size:14px;line-height:1.5}
 #aid button:disabled{opacity:.55;cursor:default}
-#refreshRecords{font-size:20px;min-width:40px;min-height:36px}
 #riskNotice h3{color:var(--accent)}
 #riskNotice p{font-size:14px;margin:13px 0;line-height:1.7}
 #riskNotice button{width:100%}
@@ -948,7 +952,7 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
 <p id="bookNote"></p><div id="logList"></div><button id="bookSample" class="btn btn-primary"></button>
 </dialog><output class="renewMessage" role="status" hidden></output><aside id="hint" popover></aside><dialog id="entry" aria-labelledby="entryTitle"><h3 id="entryTitle"></h3><p id="entryMeta"></p><div id="entryItems"></div><p id="entryFoot"></p><form method="dialog"><button class="btn btn-primary" data-i18n="closeEntry">关闭</button></form></dialog><script>
 /* ================= 文案 ================= */
-const I18N={"zh":{"myAddress":"我的地址","myQuota":"个人查询估值","musBalance":"爱心权益（MUS）","totalDep":"累计存入记账","totalWit":"累计提取记账","myStats":"个人统计数据","viewDetail":"查看明细","hQuota":"估值不等于可提金额","hMus":"提供爱心援助换得的权益份额，每包单价不同","hDep":"可能包含奖励折算","hWit":"以实际转账核对到账","glossTitle":"名词解释","kStar":"连续参与计数","kMargin":"首笔记账基数","kPackDep":"我在当前包提供的援助","kPackWit":"我在当前包得到的援助","kRefundLeft":"剩余差额权益","starNote":"主网真实交易 · 请核对金额和合约地址，资金可能全部损失。","g1t":"MUS","g1d":"合约记账单位，14 位小数。","g2t":"存款价 / 提款价","g2d":"分别为存入与提取时每 MUS 的 ETH 报价。","g3t":"轮次","g3d":"资金按周期分批推进，一轮存满后进入下一轮，轮次编号递增。","g4t":"本轮容量 / 剩余容量","g4d":"本轮可接收的 ETH 上限，以及还没被存进来的剩余额度。","g5t":"个人估值","g5d":"仅为查询值，受实际余额与结算规则限制。","g6t":"累计返还","g6d":"合约的累计返还字段，不代表所有提款。","publicStats":"当前包进度","curPack":"当前包","nextPack":"下一包 · 公式推算","fNum":"包编号","fPct":"包进度","fTok":"剩余 MUS","fCap":"包容积","fMaxDep":"剩余容量","fSell":"存入价 / MUS","fBuy":"回购价 / MUS","detail":"合约公共统计数据","refresh":"刷新","kBal2":"当前合约余额","kBal2D":"合约地址上现存的 ETH","kRefund2":"初始存款返还金额","kRefund2D":"已扣除后续提款中的抵扣部分。","kDep2":"存入记账总额","kDep2D":"可能含奖励折算","kWit2":"整体取款","kWit2D":"合约提款记账总额","kDsp2":"核算值 DSP","kDsp2D":"合约内部指标，不代表独立托管","kHolders":"合约记录","kHoldersD":"地址数量不等于人数","viewOnChain":"链上查看 ↗","loopTitle":"周期与重启状态","loopBal":"当前合约余额","loopNeed":"核算值 DSP","loopGap":"余额 − DSP","loopEta":"等待计时","loopNote":"进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。","note1":"以太坊主网。报价和账面奖励不保证兑付，可能损失未收回资金。","note2":"合约地址：","heroTitle":"MUSystem：个人办公室","heroSub":"基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建","foot1":"Mutual Uniting System · 互助联合系统","foot2":"下一包按正常换包公式推算，重启时不适用。","colorTitle":"自定义底色","applyColor":"应用这个底色","colorNote":"选一个底色，面板、文字、边框会按明暗自动配好，不用逐项调。","depView":"提供援助记录","witView":"得到援助记录"},"en":{"myAddress":"Address","myQuota":"Account estimate","musBalance":"Love Equity (MUS)","totalDep":"Deposit ledger","totalWit":"Withdrawal ledger","myStats":"My statistics","viewDetail":"View details","hQuota":"Not a payout promise","hMus":"Equity earned by giving help, priced per pack","hDep":"May include reward credits","hWit":"Check transfers for receipts","glossTitle":"Glossary","kStar":"Participation count","kMargin":"First credited amount","kPackDep":"My aid given in this pack","kPackWit":"Aid received in this pack","kRefundLeft":"Remaining disparity","starNote":"Real mainnet transactions. Check the amount and contract. Funds can be lost.","g1t":"MUS","g1d":"Accounting unit with 14 decimals.","g2t":"Deposit / withdraw price","g2d":"ETH per MUS on entry and exit.","g3t":"Pack","g3d":"Funds advance in cycles. When a pack fills, the next one starts and the index increases.","g4t":"Capacity / remaining","g4d":"The ETH a pack can accept, and how much of it is still unfilled.","g5t":"Account estimate","g5d":"Subject to balance and settlement rules.","g6t":"Total returned","g6d":"Contract refund total, distinct from withdrawals.","publicStats":"Current pack","curPack":"This pack","nextPack":"Next · model","fNum":"Pack no.","fPct":"Progress","fTok":"Remaining MUS","fCap":"Capacity","fMaxDep":"Remaining capacity","fSell":"Entry / MUS","fBuy":"Buyback / MUS","detail":"Contract statistics","refresh":"Refresh","kBal2":"Current contract balance","kBal2D":"ETH currently held by the contract","kRefund2":"Initial returns to participants","kRefund2D":"Total initial deposits already returned","kDep2":"Credited deposits","kDep2D":"May include reward credits","kWit2":"Total withdrawals","kWit2D":"Withdrawal ledger total","kDsp2":"DSP","kDsp2D":"Internal metric, not segregated funds","kHolders":"Contract","kHoldersD":"Addresses are not people","viewOnChain":"View on chain ↗","loopTitle":"Cycle and restart","loopBal":"Current contract balance","loopNeed":"DSP","loopGap":"Balance − DSP","loopEta":"Waiting time","loopNote":"Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.","note1":"Mainnet. Unrecovered funds are at risk.","note2":"Contract: ","heroTitle":"MUSystem: Personal Office","heroSub":"Based on Sergey Mavro’s MMM algorithm","foot1":"Mutual Uniting System","foot2":"Next pack assumes normal progression without restart.","colorTitle":"Custom background","applyColor":"Apply this color","colorNote":"Pick a background; panels, text and borders adapt to its lightness automatically.","depView":"Deposit records","witView":"Withdrawal records"}};
+const I18N={"zh":{"myAddress":"我的地址","myQuota":"个人查询估值","musBalance":"爱心权益（MUS）","totalDep":"累计存入记账","totalWit":"累计提取记账","myStats":"个人统计数据","viewDetail":"查看明细","hQuota":"估值不等于可提金额","hMus":"提供爱心援助换得的权益份额，每包单价不同","hDep":"可能包含奖励折算","hWit":"以实际转账核对到账","glossTitle":"名词解释","kStar":"连续参与计数","kMargin":"首笔记账基数","kPackDep":"我在当前包提供的援助","kPackWit":"我在当前包得到的援助","kRefundLeft":"剩余差额权益","starNote":"主网真实交易 · 请核对金额和合约地址，资金可能全部损失。","g1t":"MUS","g1d":"合约记账单位，14 位小数。","g2t":"存款价 / 提款价","g2d":"分别为存入与提取时每 MUS 的 ETH 报价。","g3t":"包","g3d":"当前包存满后，系统进入下一包，包号随之递增。","g4t":"整包容量 / 剩余容量","g4d":"整包容量是当前包可接收的 ETH 总额，剩余容量是当前包还能接收的 ETH 金额。","g5t":"个人估值","g5d":"仅为查询值，受实际余额与结算规则限制。","g6t":"累计返还","g6d":"合约的累计返还字段，不代表所有提款。","publicStats":"当前包进度","curPack":"当前包","nextPack":"下一包 · 公式推算","fNum":"包编号","fPct":"包进度","fTok":"剩余 MUS","fCap":"包容积","fMaxDep":"剩余容量","fSell":"存入价 / MUS","fBuy":"回购价 / MUS","detail":"合约公共统计数据","refresh":"刷新","kBal2":"当前合约余额","kBal2D":"合约地址上现存的 ETH","kRefund2":"初始存款返还金额","kRefund2D":"已扣除后续提款中的抵扣部分。","kDep2":"存入记账总额","kDep2D":"可能含奖励折算","kWit2":"整体取款","kWit2D":"合约提款记账总额","kDsp2":"核算值 DSP","kDsp2D":"合约内部指标，不代表独立托管","kHolders":"合约记录","kHoldersD":"地址数量不等于人数","viewOnChain":"链上查看 ↗","loopTitle":"周期与重启状态","loopBal":"当前合约余额","loopNeed":"核算值 DSP","loopGap":"余额 − DSP","loopEta":"等待计时","loopNote":"进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。","note1":"以太坊主网。报价和账面奖励不保证兑付，可能损失未收回资金。","note2":"合约地址：","heroTitle":"MUSystem：个人办公室","heroSub":"基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建","foot1":"Mutual Uniting System · 互助联合系统","foot2":"下一包按正常换包公式推算，重启时不适用。","colorTitle":"自定义底色","applyColor":"应用这个底色","colorNote":"选一个底色，面板、文字、边框会按明暗自动配好，不用逐项调。","depView":"提供援助记录","witView":"得到援助记录"},"en":{"myAddress":"Address","myQuota":"Account estimate","musBalance":"Love Equity (MUS)","totalDep":"Deposit ledger","totalWit":"Withdrawal ledger","myStats":"My statistics","viewDetail":"View details","hQuota":"Not a payout promise","hMus":"Equity earned by giving help, priced per pack","hDep":"May include reward credits","hWit":"Check transfers for receipts","glossTitle":"Glossary","kStar":"Participation count","kMargin":"First credited amount","kPackDep":"My aid given in this pack","kPackWit":"Aid received in this pack","kRefundLeft":"Remaining disparity","starNote":"Real mainnet transactions. Check the amount and contract. Funds can be lost.","g1t":"MUS","g1d":"Accounting unit with 14 decimals.","g2t":"Deposit / withdraw price","g2d":"ETH per MUS on entry and exit.","g3t":"Pack","g3d":"When the current pack fills, the next pack opens and the pack number increases.","g4t":"Capacity / remaining","g4d":"The ETH a pack can accept, and how much of it is still unfilled.","g5t":"Account estimate","g5d":"Subject to balance and settlement rules.","g6t":"Total returned","g6d":"Contract refund total, distinct from withdrawals.","publicStats":"Current pack","curPack":"This pack","nextPack":"Next · model","fNum":"Pack no.","fPct":"Progress","fTok":"Remaining MUS","fCap":"Capacity","fMaxDep":"Remaining capacity","fSell":"Entry / MUS","fBuy":"Buyback / MUS","detail":"Contract statistics","refresh":"Refresh","kBal2":"Current contract balance","kBal2D":"ETH currently held by the contract","kRefund2":"Initial returns to participants","kRefund2D":"Total initial deposits already returned","kDep2":"Credited deposits","kDep2D":"May include reward credits","kWit2":"Total withdrawals","kWit2D":"Withdrawal ledger total","kDsp2":"DSP","kDsp2D":"Internal metric, not segregated funds","kHolders":"Contract","kHoldersD":"Addresses are not people","viewOnChain":"View on chain ↗","loopTitle":"Cycle and restart","loopBal":"Current contract balance","loopNeed":"DSP","loopGap":"Balance − DSP","loopEta":"Waiting time","loopNote":"Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.","note1":"Mainnet. Unrecovered funds are at risk.","note2":"Contract: ","heroTitle":"MUSystem: Personal Office","heroSub":"Based on Sergey Mavro’s MMM algorithm","foot1":"Mutual Uniting System","foot2":"Next pack assumes normal progression without restart.","colorTitle":"Custom background","applyColor":"Apply this color","colorNote":"Pick a background; panels, text and borders adapt to its lightness automatically.","depView":"Deposit records","witView":"Withdrawal records"}};
 let lang = "zh";
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
 
@@ -1195,6 +1199,7 @@ async function loadRates(){
 }
 const renewIcon='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 9A9 9 0 0 0 4 7.8M20.6 3.6V9h-5.4M3.4 15A9 9 0 0 0 20 16.2M3.4 20.4V15h5.4"/></svg>'
 const renewLabels={
+ refreshRecords:['刷新个人记录','Refresh records'],
  fxReload:['刷新人民币和比特币汇率','Refresh CNY and BTC rates'],
  quoteReload:['刷新当前包报价','Refresh pack prices'],
  packReload:['刷新当前包进度','Refresh pack progress'],
@@ -1225,6 +1230,7 @@ function setupRefresh(){
    const out=host.querySelector(':scope > .renewMessage')
    clearTimeout(out.timer);out.hidden=true
    try{
+    if(id==='refreshRecords')ledger=null
     if(fx)await loadRates();else await reload()
     const failed=fx?marketError:!!error||!chainAt||Date.now()-chainAt>120000
     const timerMissing=!fx&&words(view.raw,13)[12]===1n&&!view.start
@@ -1894,7 +1900,7 @@ function liveBook(k,rows){
   const v=r.v,pack=v[dep?7:4],b=document.createElement('button')
   const meta=r.when+' UTC · '+tr('第 '+pack+' 包','Pack '+pack)
   b.className='logBtn';b.setAttribute('aria-haspopup','dialog')
-  b.innerHTML='<span>'+meta+'<small>'+r.owner.slice(0,6)+'…'+r.owner.slice(-4)+'</small></span><b>'+fmtLog(v[k==='reward'?6:0],k,true)+'</b>'+paperIcon
+  b.innerHTML='<strong>'+tr('第 '+pack+' 包','Pack '+pack)+'</strong><b>'+fmtLog(v[k==='reward'?6:0],k,true)+'</b><small>'+r.owner.slice(0,6)+'…'+r.owner.slice(-4)+'</small><time datetime="'+r.when.replace(' ','T')+'Z">'+r.when+'</time>'+paperIcon
   b.onclick=()=>{
    if(account.addr.toLowerCase()!==r.owner||!account.data)return
    $('entry').dataset.owner=r.owner
@@ -1916,7 +1922,6 @@ function fmtLog(n,k,brief=false){
  return (brief&&raw.split('.')[1]?.length>6?'≈ '+Number(raw).toFixed(6):raw)+(k==='reward'?' MUS':' ETH')
 }
 function renderHistory(force=false){
- $('refreshRecords').setAttribute('aria-label',tr('刷新个人记录','Refresh records'))
  document.querySelectorAll('.paperBtn').forEach(b=>b.setAttribute('aria-label',b.previousElementSibling.textContent+tr('说明',' details')))
  const a=account.data
  const rows={dep:ledgerRows('dep'),wit:ledgerRows('wit'),reward:ledgerRows('reward')}
@@ -1935,7 +1940,6 @@ function renderHistory(force=false){
  const status=!a?tr('授权并读取主网后显示个人记录。','Connect to view records.'):rows.dep===false||rows.wit===false?tr('部分流水读取失败或合计不符，未核实的清单已隐藏。点击 ↻ 重试。','Some records could not be verified. Retry with ↻.'):!rows.dep||!rows.wit?tr('正在核对主网交易回执…','Checking mainnet receipts…'):tr('存取款记账合计已核对 · 区块 ','Ledger totals matched · Block ')+ledger.block
  put('sampleFlag',status)
 }
-$('refreshRecords').onclick=()=>{ledger=null;reload()}
 $('bookSample').onclick=()=>{ledger=null;renderHistory(true)}
 $('bookClose').onclick=()=>$('book').close()
 $('book').onclick=e=>{
