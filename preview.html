@@ -956,7 +956,7 @@ html[data-look=dense] #logList{max-height:59dvh}
       <div id="wTotals" hidden><div><span data-i18n="wDep"></span><b id="u_totalIn"></b></div><div><span data-i18n="wWit"></span><b id="u_totalOut"></b></div><small data-i18n="wLedger"></small></div><div class="detail-note" id="previewNote" data-i18n="starNote">主网查询预览 · 仅预检，禁用签名和交易提交。</div>
     </div>
 
-<button class="calc-open" id="eqOpen" aria-haspopup="dialog" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer" data-i18n="eqOpen">▥　未来权益 · 打开计算器</button><div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助</button></div>
+<button class="calc-open" id="eqOpen" aria-haspopup="dialog" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer" data-i18n="eqOpen">▥　爱心估值计算器</button><div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助</button></div>
     <div id="txState" role="status" style="overflow-wrap:anywhere"></div><div class="sampleBar"><strong data-i18n="history">个人援助记录</strong><button class="renew" id="refreshRecords" type="button"></button></div><p id="sampleFlag" role="status"></p><div class="sum-wrap">
       <div class="sum-col">
         <div class="sum-head">
@@ -1175,7 +1175,7 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
 #eqStart{text-align:right}
 @media(max-width:420px){#eqChart .eqBody{padding:12px 13px;gap:8px}#eqChart #eqBars button{font-size:10px}}
 #eqChart{margin:auto}#eqChart form .leave{background:var(--panel);border-radius:50%;border:1px solid var(--line);width:30px;height:30px;font:20px/1 sans-serif;display:grid;place-items:center}#eqChart form .leave:focus-visible{outline:1px solid var(--accent)}#eqChart #eqBars{background-position:0 8px}#eqChart #eqBars{display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));height:auto;background:none;gap:4px}
-#eqChart #eqBars button{position:relative;isolation:isolate;overflow:hidden;min-height:51px;border:1px solid var(--line);border-radius:7px;justify-content:center;padding:4px 1px;gap:2px;background:var(--panel2);font-size:11px}
+#eqChart #eqBars button{position:relative;isolation:isolate;overflow:hidden;min-height:36px;border:1px solid var(--line);border-radius:5px;justify-content:center;padding:2px 1px;gap:0;line-height:13px;background:var(--panel2);font-size:11px}
 #eqChart #eqBars button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 #eqChart #eqBars i{position:absolute;inset:0 auto 0 0;background:#46a56a;opacity:.34!important;z-index:-1;border-radius:0}
 #eqChart #eqBars em{font-size:11px;line-height:15px}
@@ -1415,7 +1415,7 @@ navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progres
 firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
 riskTitle:['钱包读取确认与风险提示','Wallet access and risks'],
 riskBody:['参与完全自愿。系统不保证本金或收益。可提取金额取决于合约余额和其他参与者的资金流入，您可能损失全部投入。请勿使用生活费、应急资金或借款。','Participation is voluntary. Neither principal nor returns are guaranteed. Withdrawals depend on available funds and participant inflows. You could lose everything you contribute. Do not use living expenses, emergency funds or borrowed money.'],
-eqOpen:['▥　未来权益 · 打开计算器','▥　Future holdings · Calculator'],riskRead:['本站曾触发 MetaMask 风险警告，原因仍在核查。请选「仅浏览」，不要忽略钱包警告。若同意读取，页面将查询公开地址及 ENS 主名称，不请求签名或提交交易。','MetaMask flagged this site. Choose Browse only. Never bypass wallet warnings. Address access includes ENS lookup. No signing or transactions.'],
+eqOpen:['▥　爱心估值计算器','▥　Love valuation calculator'],riskRead:['本站曾触发 MetaMask 风险警告，原因仍在核查。请选「仅浏览」，不要忽略钱包警告。若同意读取，页面将查询公开地址及 ENS 主名称，不请求签名或提交交易。','MetaMask flagged this site. Choose Browse only. Never bypass wallet warnings. Address access includes ENS lookup. No signing or transactions.'],
 riskAllow:['同意读取钱包地址','Allow address access'],
 riskDismiss:['仅浏览，不连接钱包','Browse without connecting'],
 heroSub:['基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建','Based on Sergey Mavro’s MMM algorithm'],
@@ -2403,7 +2403,7 @@ for(const n of [100,1000,5000,10000]){
  $('eqQuick').append(b)
 }
 $('eqOpen').onclick=()=>{
- put('eqTitle',tr('未来权益计算器','Future holdings calculator'))
+ put('eqTitle',tr('爱心估值计算器','Love valuation calculator'))
  put('eqAmt',tr('①  假设金额','①  Amount'))
  put('eqMore',tr('②  调整金额 · 人民币','②  Adjust amount · CNY'));put('eqWait',tr('③  我打算等到','③  Wait until'))
  put('eqNote',tr('按本包存入价换算 MUS，再按各包回购价估值。假设持续过包且不重启，未扣首次返还，不计奖励、费用和锁定。估值不能当作可提款金额，实际到账可能为零。','Buyback estimates assume packs advance without restart. Refunds, bonuses, fees and locks excluded. Actual payout may be zero.'))
