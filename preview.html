@@ -451,7 +451,9 @@ body:has(#aid[open]){overflow:hidden}
  .topbar #langSeg button{min-width:24px;padding-inline:4px}
 }
 .wrap>section.hero{position:sticky;top:var(--headH,39px);background:var(--bg);z-index:30;padding:12px 0 8px}
-.wrap>section.hero .sub{white-space:normal;text-wrap:balance;margin:4px auto 0;font-size:12px}
+.wrap>section.hero .sub{white-space:nowrap;margin:4px auto 0;font-size:min(12px,2.8vw);overflow-x:auto}
+#myAddr{white-space:nowrap;font-size:min(14px,3.4vw);overflow-x:auto;user-select:all;line-height:1.6}
+.wrap>section.hero .sub,#myAddr{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wrap>section.hero.compact{padding:6px 0;box-shadow:0 6px 12px -10px #0005}
 .compact h1{font-size:16px}.compact .sub{display:none}
 #personal,#pack,#system{scroll-margin-top:calc(var(--headH,39px) + 45px)}
@@ -820,7 +822,24 @@ dialog .renewMessage{margin:4px 0;background:var(--panel2)}
     <div class="pack-health"><span id="packBalance"></span><div class="rs-action"><div class="rs-live"><a href="#system" id="packStatus"></a><b id="packTimer" hidden></b></div><button class="paperBtn rs-help" type="button" aria-haspopup="dialog" aria-controls="restartInfo"></button></div></div>
     <div class="pack-meta"><span id="sync" role="status"></span><button type="button" class="renew" id="packReload"></button></div>
   </section>
-  <dialog id="walletBox" aria-labelledby="walletHeading">
+<style>
+#riskNotice{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:21px;width:min(410px,93vw);max-height:88dvh;overflow:auto}
+#riskNotice::backdrop{background:#16130e77}
+#riskNotice h3{color:var(--accent)}
+#riskNotice p{font-size:14px;margin:13px 0;line-height:1.7}
+#riskNotice button{width:100%}
+@media(max-width:540px){#riskNotice{margin:auto auto 0;width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+</style>
+<dialog id="riskNotice" aria-labelledby="riskTitle" aria-describedby="riskBody riskRead">
+ <h3 id="riskTitle" data-i18n="riskTitle"></h3>
+ <p id="riskBody" data-i18n="riskBody"></p>
+ <p id="riskRead" data-i18n="riskRead"></p>
+ <form method="dialog" style="display:grid;gap:10px">
+  <button class="btn btn-primary" value="read" data-i18n="riskAllow"></button>
+  <button class="btn btn-ghost" value="skip" data-i18n="riskDismiss" autofocus></button>
+ </form>
+</dialog>
+<dialog id="walletBox" aria-labelledby="walletHeading">
  <div class="renewLine"><h3 id="walletHeading" data-i18n="walletTitle"></h3><form method="dialog"><button id="wClose" autofocus>×</button></form></div>
  <p id="wIntro"></p><div id="wStatus" role="status"></div>
  <p data-i18n="wRisk"></p>
@@ -1089,6 +1108,11 @@ const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
+riskTitle:['钱包读取确认与风险提示','Wallet access and risks'],
+riskBody:['参与完全自愿。系统不保证本金或收益。可提取金额取决于合约余额和其他参与者的资金流入，您可能损失全部投入。请勿使用生活费、应急资金或借款。','Participation is voluntary. Neither principal nor returns are guaranteed. Withdrawals depend on available funds and participant inflows. You could lose everything you contribute. Do not use living expenses, emergency funds or borrowed money.'],
+riskRead:['是否允许本站读取您的公开钱包地址，查询个人统计？本次选择仅对当前页面有效。存取款仅供演示，无需签名或转账。请勿提供助记词或私钥。','May this site read your public wallet address to display account statistics for this page only? Deposits and withdrawals are simulations. No signature or transfer is needed. Never share your recovery phrase or private key.'],
+riskAllow:['同意读取钱包地址','Allow address access'],
+riskDismiss:['仅浏览，不连接钱包','Browse without connecting'],
 heroSub:['基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建','Based on the legendary MMM algorithm created by the great Russian mathematician Sergey Mavro'],
 connect:['连接钱包','Connect wallet'],myAddress:['我的地址','My address'],myQuota:['个人查询估值','Account estimate'],hQuota:['估值不等于可提金额','Not a payout promise'],kStar:['连续参与计数','Participation count'],kMargin:['首次返还计算基数','First refund basis'],firstReturn:['首次即时返还（60%）','Initial refund (60%)'],kRefundLeft:['差额记账余量','Disparity ledger'],starNote:['下方按钮仅作演示，不连接钱包，不转账。','Demo only. No wallet connection or transfers.'],
 depView:['提供 ❤️ 援助','Provide aid'],witView:['得到 ❤️ 援助','Receive aid'],totalDep:['累计存入记账','Deposit ledger'],hDep:['可能包含奖励折算','May include reward credits'],totalWit:['累计提取记账','Withdrawal ledger'],hWit:['以实际转账核对到账','Check transfers for receipts'],
@@ -1364,7 +1388,7 @@ Object.assign(labels,{
  starNote:['下方两个援助按钮仅作模拟，不使用您的钱包。','Both aid buttons are simulations. They do not use your wallet.'],
  wDep:['累计存入记账','Deposit credits'],wWit:['累计提取记账','Withdrawal credits'],
  wLedger:['合约记账值含奖励或抵扣，与实际收付可能不同。','Credits may include bonuses or offsets and differ from transfers.'],
- history:['援助记录演示','Example history']
+ history:['个人援助记录','Personal history']
 })
 const wallets=new Map()
 const account={provider:null,addr:'',phase:'grey',notice:'',data:null,epoch:0,paused:false,requesting:false}
@@ -1421,6 +1445,10 @@ function drawWalletBox(){
 }
 function showPhase(phase,notice='',data=null){
  Object.assign(account,{phase,notice,data});drawAccount();paintRates()
+ if(!sampleMode){
+  if($('entry').open&&$('entry').dataset.owner!==account.addr.toLowerCase())$('entry').close()
+  renderHistory(true)
+ }
 }
 function checkPublicAccount(list){
  if(!Array.isArray(list))throw Error()
@@ -1516,11 +1544,11 @@ function detectWallet(){
  }
 }
 function setupWallet(){
- const auto=()=>{
+ const auto=async()=>{
   detectWallet()
   if(!account.provider&&!account.paused&&wallets.size===1){
    const p=wallets.keys().next().value
-   useWallet(p);syncAccount()
+   useWallet(p);await syncAccount()
   }
  }
  window.addEventListener('eip6963:announceProvider',e=>registerWallet(e.detail?.provider,e.detail?.info?.name))
@@ -1531,7 +1559,9 @@ function setupWallet(){
   $('walletBox').close();showPhase('grey','paused')
  }
  window.addEventListener('pageshow',e=>{if(e.persisted){account.epoch++;account.addr='';showPhase('grey');syncAccount()}})
- auto()
+ auto().then(()=>{
+  if(!account.addr&&!account.paused&&account.phase==='grey'&&!$('walletBox').open)$('btnConnect').click()
+ })
 }
 
 function render(){
@@ -1708,6 +1738,57 @@ document.querySelectorAll('#personal .kv-list .k,#personal .hero-col .l').forEac
 })
 hint.addEventListener('beforetoggle',e=>{if(e.newState==='closed')document.querySelectorAll('.paperBtn').forEach(b=>b.setAttribute('aria-expanded','false'))})
 let sampleMode=false,historyOpen=''
+const eventIds={dep:'0xa03b5c57f1b91416f3e1bdc7340369095b63e55a3b37799d33c0092f5b84960c',wit:'0x462d37d3ec07f21024a59c3b1ed2c7d4410d0ff9ff959786a097e415422a7889'}
+const ledgerCache={}
+function ledgerRows(kind){
+ const k=kind==='reward'?'dep':kind
+ if(!account.data)return null
+ const cached=ledgerCache[k]
+ if(!cached||Date.now()-cached.at>60000){
+  const state=ledgerCache[k]={at:Date.now(),rows:null}
+  fetch('https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=0&toBlock=latest&address='+contract+'&topic0='+eventIds[k],{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
+   .then(res=>res.json()).then(({status,result})=>{
+    if(status!=='1'||!Array.isArray(result)||!result.length||result.length>=1000)throw Error()
+    state.rows=result.map(e=>{
+     if(e.address.toLowerCase()!==contract||e.topics[0].toLowerCase()!==eventIds[k]||!/^0x0{24}[a-f0-9]{40}$/i.test(e.topics[1])||!/^0x[a-f0-9]{64}$/i.test(e.transactionHash))throw Error()
+     return {owner:'0x'+e.topics[1].slice(-40).toLowerCase(),block:Number(e.blockNumber),idx:Number(e.logIndex),hash:e.transactionHash,when:new Date(Number(e.timeStamp)*1000).toISOString().slice(0,19).replace('T',' '),v:words(e.data,9)}
+    }).sort((a,b)=>b.block-a.block||b.idx-a.idx)
+   }).catch(()=>{state.error=true}).finally(()=>{if(!sampleMode)renderHistory(true)})
+  return null
+ }
+ if(cached.error)return false
+ return cached.rows?.filter(r=>r.owner===account.addr.toLowerCase()&&r.block<=Number(account.data.block)&&(kind!=='reward'||r.v[6]>0n))??null
+}
+function liveBook(k,rows){
+ const dep=k!=='wit'
+ $('bookSample').hidden=true
+ if(!account.data)return put('bookNote',tr('请先连接钱包并完成主网读取。','Connect a wallet and wait for mainnet data.'))
+ if(rows===false){
+  put('bookNote',tr('无法完整读取链上记录。','Could not load complete event history.'))
+  const b=$('bookSample');b.hidden=false;b.textContent=tr('重新读取','Retry')
+  return
+ }
+ if(!rows)return put('bookNote',tr('正在读取链上记录…','Loading events…'))
+ put('bookNote',tr('已查到 '+rows.length+' 笔 · UTC 时间 · 事件记账金额可能与实际转账不同。','Found '+rows.length+' events · UTC · Credits can differ from transfers.'))
+ for(const r of rows){
+  const v=r.v,pack=v[dep?7:4],b=document.createElement('button')
+  const meta=r.when+' UTC · '+tr('第 '+pack+' 包','Pack '+pack)
+  b.className='logBtn';b.setAttribute('aria-haspopup','dialog')
+  b.innerHTML='<span>'+meta+'<small>'+r.owner.slice(0,6)+'…'+r.owner.slice(-4)+'</small></span><b>'+fmtLog(v[k==='reward'?6:0],k,true)+'</b>'+paperIcon
+  b.onclick=()=>{
+   if(account.addr.toLowerCase()!==r.owner||!account.data)return
+   $('entry').dataset.owner=r.owner
+   put('entryTitle',tr(...logNames[k]));put('entryMeta',meta+' · '+r.owner)
+   const pairs=[[tr('合约记账','Contract credit'),fmtLog(v[0],k==='wit'?'wit':'dep')]]
+   if(dep)pairs.push([tr('初始返还','Initial refund'),fmtLog(v[1],'dep')],[tr('计入权益（含奖励）','MUS incl. reward'),fmtLog(v[5],'reward')],[tr('其中存款奖励','Deposit reward'),fmtLog(v[6],'reward')],[tr('合约返还总额','Total refund'),fmtLog(v[8],'dep')])
+   else pairs.push([tr('初始返还抵扣','Initial refund offset'),fmtLog(v[1],'wit')],[tr('提款奖励','Withdrawal bonus'),fmtLog(v[3],'wit')])
+   $('entryItems').innerHTML=pairs.map(([a,b])=>'<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>').join('')
+   const a=document.createElement('a');a.href='https://etherscan.io/tx/'+r.hash;a.target='_blank';a.rel='noopener noreferrer';a.textContent=tr('在 Etherscan 核对交易 ↗','View on Etherscan ↗')
+   $('entryFoot').replaceChildren(a);$('entry').showModal()
+  }
+  $('logList').append(b)
+ }
+}
 const logNames={dep:['提供援助记录','Aid provided'],wit:['得到援助记录','Aid received'],reward:['奖励记录','Rewards']}
 function val(r,k){return k==='reward'?r.bonusUnits:k==='dep'?r.v:r.paid}
 function fmtLog(n,k,brief=false){
@@ -1726,6 +1807,9 @@ function entryView(r){
  $('entry').showModal()
 }
 function renderHistory(force=false){
+ document.querySelector('[data-i18n="history"]').textContent=sampleMode?tr('援助记录演示','Example history'):tr('个人援助记录','Personal history')
+ const labels=sampleMode?{totalDep:['模拟存入','Example deposits'],totalWit:['模拟提取','Example withdrawals'],hDep:['发送金额','Amount sent'],hWit:['模拟到账','Example receipts']}:{totalDep:['累计提供援助','Deposit credits'],totalWit:['累计得到援助','Withdrawal credits'],hDep:['合约记账，含奖励折算','Ledger incl. rewards'],hWit:['合约记账，含返还抵扣','Ledger incl. offsets']}
+ for(const [key,pair] of Object.entries(labels))document.querySelector('[data-i18n="'+key+'"]').textContent=tr(...pair)
  document.querySelectorAll('.paperBtn').forEach(b=>b.setAttribute('aria-label',b.previousElementSibling.textContent+tr('说明',' details')))
  $('sampleBtn').setAttribute('aria-pressed',String(sampleMode))
  put('sampleBtn',sampleMode?tr('退出示例','Exit example'):tr('查看示例','View example'))
@@ -1734,7 +1818,9 @@ function renderHistory(force=false){
  for(const k of Object.keys(logNames)){
   const records=exampleRows.filter(r=>k==='reward'?BigInt(r.bonusUnits)>0n:r.op===(k==='dep'?'D':'W')).reverse()
   const sum=records.reduce((s,r)=>s+BigInt(val(r,k)),0n)
-  put('u_'+k,sampleMode?fmtLog(sum,k,true):'—')
+  const rows=sampleMode?null:ledgerRows(k)
+  const total=account.data&&k!=='reward'?account.data.u[k==='dep'?3:4]:rows?rows.reduce((n,r)=>n+r.v[6],0n):null
+  put('u_'+k,sampleMode?fmtLog(sum,k,true):total==null?'—':fmtLog(total,k,true))
   const btn=document.querySelector('[data-detail="'+k+'Detail"]')
   btn.firstElementChild.textContent=tr(...logNames[k]);btn.lastElementChild.textContent='›'
   btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls','book')
@@ -1743,7 +1829,7 @@ function renderHistory(force=false){
   $('bookClose').setAttribute('aria-label',tr('关闭','Close'))
   $('bookSample').hidden=sampleMode
   put('bookSample',tr('查看示例','View example'))
-  if(!sampleMode){put('bookNote',tr('个人逐笔记录尚未接入。可先查看本地模拟记录。','Individual transactions are not loaded. You can explore local examples below.'));continue}
+  if(!sampleMode){liveBook(k,rows);continue}
   put('bookNote',tr('本地模拟 · 共 '+records.length+' 笔，点击记录查看详情。','Local simulation · '+records.length+' records. Select a row for details.'))
   for(const r of records){
    const b=document.createElement('button');b.className='logBtn';b.setAttribute('aria-haspopup','dialog')
@@ -1753,7 +1839,7 @@ function renderHistory(force=false){
  }
 }
 $('sampleBtn').onclick=()=>{sampleMode=!sampleMode;renderHistory()}
-$('bookSample').onclick=()=>{sampleMode=true;renderHistory(true);$('bookClose').focus()}
+$('bookSample').onclick=()=>{delete ledgerCache[historyOpen==='wit'?'wit':'dep'];renderHistory(true);$('bookClose').focus()}
 $('bookClose').onclick=()=>$('book').close()
 $('book').onclick=e=>{
  const r=$('book').getBoundingClientRect()
@@ -1787,7 +1873,37 @@ window.addEventListener('resize',syncNavigation)
 window.addEventListener('load',syncNavigation)
 if(window.ResizeObserver)new ResizeObserver(syncNavigation).observe(document.body)
 document.querySelectorAll('.rs-help').forEach(b=>{b.innerHTML=paperIcon;b.onclick=()=>{tickRestart();$('restartInfo').showModal()}})
-setupPublicStats();setupRefresh();applyLang();syncNavigation();updateQuotes();setupWallet()
+// Fit the complete subtitle and account to their actual rendered widths.
+function fitOfficeLine(el,maxSize){
+ function fit(){
+  if(!el.clientWidth)return
+  el.style.fontSize=maxSize+'px'
+  const range=document.createRange()
+  range.selectNodeContents(el)
+  const width=range.getBoundingClientRect().width
+  if(width>el.clientWidth-2){
+   const size=Math.floor(maxSize*(el.clientWidth-2)/width*10)/10
+   el.style.fontSize=Math.max(9,size)+'px'
+  }
+ }
+ new MutationObserver(fit).observe(el,{childList:true,characterData:true,subtree:true})
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(el)
+ else window.addEventListener('resize',fit)
+ fit()
+}
+fitOfficeLine(document.querySelector('[data-i18n="heroSub"]'),12)
+fitOfficeLine($('myAddr'),14)
+setupPublicStats();setupRefresh();applyLang();syncNavigation();updateQuotes()
+const notice=$('riskNotice')
+function requestReadConsent(){
+ notice.returnValue=''
+ notice.showModal()
+}
+$('btnConnect').onclick=requestReadConsent
+notice.onclose=()=>{
+ if(notice.returnValue==='read')setupWallet()
+}
+requestReadConsent()
 setInterval(()=>{if(!document.hidden)tickRestart()},1000)
 new MutationObserver(paintRates).observe($('u_quota'),{childList:true,characterData:true,subtree:true})
 setInterval(()=>{if(!document.hidden)updateQuotes()},60000)
