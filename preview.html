@@ -434,6 +434,13 @@ body:has(#aid[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#aid[open]{animation:none}}
 </style>
 <style>.topbar-in{padding-block:2px}
+.topbar-in>.brand-logo,.topbar-in>.ctrls{align-self:end}
+#aid .part button:disabled,#aid .switch input:disabled{opacity:.5;cursor:not-allowed}
+#aid .part button{white-space:nowrap;font-size:12px;padding-inline:8px}
+#aid .field{gap:5px;padding-inline:8px}
+#aid .field .part{flex:none}
+#aid #txHint,#aid #useNote{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
+#aid #aval{min-width:0}
 .topbar .seg{border-radius:8px;align-items:center;padding:1px;gap:1px}
 .topbar #langSeg button,.topbar .seg.icon button{position:relative;display:grid;place-items:center;height:20px;padding-block:0;border-radius:5px;line-height:1}
 .topbar .seg button::after{content:"";position:absolute;inset:-4px 0}
@@ -1709,6 +1716,15 @@ async function txReceipt(provider,hash){
  }
  status.textContent=tr('结果暂未确认，请先查哈希，勿重复提交。','Unconfirmed. Check hash before retrying. ')
 }
+function aidLimits(raw,d,firstPack){
+ const u=d.u,min=(a,b)=>a<b?a:b
+ const available=(d.mus-u[11]/raw[7])*raw[8]+u[11]
+ const capped=raw[1]>=raw[3]?u[6]+u[11]+(firstPack?0n:u[7]):min(raw[1]+u[1],u[11]>u[7]?u[11]:u[7])
+ const gross=min(available,capped)
+ const normal=gross-u[7]<100n?0n:gross-u[7]
+ const dep=min(raw[6],250n*10n**18n-1n-u[8])
+ return {deposit:dep>0n?dep:0n,regular:min(raw[1],normal),withCredit:min(raw[1],gross)}
+}
 function openAid(isDep){
  const p=account.provider,from=account.addr,d=account.data,round=++formRound
  aidBox.dataset.mode=isDep?'D':'W'
@@ -1732,22 +1748,61 @@ function openAid(isDep){
  const rows=statRow(tr('账户','Account'),from)+statRow(tr('合约','Contract'),contract)+statRow(tr('合约余额','Contract balance'),eth(raw[1]))+statRow(tr('钱包余额','Wallet balance'),'<span id="txBalance">…</span>')+(isDep?statRow(tr('当前包剩余容量','Remaining capacity'),eth(raw[6])):statRow(tr('个人账面估值','Account estimate'),eth(d.u[5]))+statRow(tr('合约常规可用资金','Regular pool liquidity'),eth(d.u[6]))+statRow(tr('差额记账余量','Disparity credit'),eth(d.u[7])))
  const caution=raw[12]===1n?tr('合约处于重启等待状态。可能发生重启、记账变化或无法到账。','Restart pending. A restart, accounting changes or lack of payment are possible.'):''
  const field=isDep?tr('存入金额','Deposit amount'):tr('请求提款金额（实际到账可能更少）','Requested withdrawal (may pay less)')
- aidBody.innerHTML='<div class="group">'+rows+'</div><p>'+caution+'</p><label for="aval">'+field+'</label><div class="field"><input id="aval" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="40"> ETH</div>'+
- (!isDep&&d.u[7]>0n?'<label class="switch">'+tr('允许使用差额','Allow disparity')+'<input type="checkbox" id="txUse"></label><p>'+tr('可能消耗差额权益或导致其他权益减少。','This may consume credits or reduce other rights.')+'</p>':'')+
+ const first=ledger?.owner===from.toLowerCase()&&ledger.dep?.length?ledger.dep[ledger.dep.length-1]:null
+ const limits=aidLimits(raw,d,first?first.v[7]===raw[0]:d.u[11]>0n)
+ const noCredit=d.u[7]===0n
+ aidBody.innerHTML='<div class="group">'+rows+'</div><p>'+caution+'</p><label for="aval">'+field+'</label><div class="field"><input id="aval" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="40"> ETH<div class="part"><button type="button" id="txHalf" disabled>50%</button><button type="button" id="txMax" disabled>'+tr('最多','Max')+'</button></div></div><div id="txHint" role="status"></div>'+
+ (!isDep?'<label class="switch">'+tr('允许使用保证金（差额）','Allow disparity credit')+'<input type="checkbox" id="txUse" aria-describedby="useNote" '+(noCredit?'disabled':'')+'></label><p id="useNote">'+(noCredit?tr('本账户的保证金记账余量为 0 ETH，无法使用。','No disparity credit remains for this address.'):tr('默认关闭。开启后可能消耗保证金并抵扣已返还金额，实际到账可能更少。','Off by default. May use credit and deduct prior refunds. Actual payment can be lower.'))+'</p>':'')+
  '<div id="txReview"></div><div id="txInfo" role="status"></div>'+actionPair(tr('取消','Cancel'),tr('预检交易','Simulate')) 
  const input=$('aval'),next=$('aidNext'),back=$('aidBack'),use=$('txUse')
  let plan=null
  const msg=t=>{if(round===formRound)put('txInfo',t)}
  const failed=e=>msg(e?.code===4001?tr('钱包已拒绝。','Wallet declined.'):e.message==='changed'?note:tr('预检未通过，请检查余额、网络与合约状态。','Preflight failed. Check balance, network and contract state.'))
- const lock=b=>{input.disabled=b;if(use)use.disabled=b}
+ const half=$('txHalf'),max=$('txMax')
+ let limit=null
+ const quick=()=>{
+  half.disabled=input.disabled||!limit||limit<2n
+  max.disabled=input.disabled||!limit
+ }
+ const lock=b=>{input.disabled=b;if(use)use.disabled=b||noCredit;quick()}
+ const fill=divisor=>{
+  if(!current()){msg(note);return}
+  if(input.disabled||!limit)return
+  input.value=amount(limit/divisor);input.scrollLeft=0;msg('')
+ }
+ half.onclick=()=>fill(2n);max.onclick=()=>fill(1n)
+ const setWithdrawal=()=>{
+  limit=use.checked?limits.withCredit:limits.regular
+  put('txHint',tr('估算请求上限 ','Estimated request limit ')+eth(limit)+tr('，不保证到账。','. Payment is not guaranteed.'))
+  quick()
+ }
+ if(use){setWithdrawal();use.onchange=()=>{input.value='';msg('');setWithdrawal()}}
  const reset=()=>{plan=null;lock(false);$('txReview').replaceChildren();next.textContent=tr('预检交易','Simulate');back.textContent=tr('取消','Cancel');msg('')}
  back.onclick=()=>plan?reset():aidBox.close()
- walletRead(p,'eth_getBalance',[from,'latest']).then(n=>{if(current())put('txBalance',eth(BigInt(n)))}).catch(()=>msg(tr('余额读取失败','Balance unavailable')))
+ if(isDep)put('txHint',tr('正在估算可用金额…','Estimating the available amount…'))
+ walletRead(p,'eth_getBalance',[from,'latest']).then(async n=>{
+  if(!current())return
+  const balance=BigInt(n)
+  put('txBalance',eth(balance))
+  if(!isDep)return
+  const minimum=d.u[9]/20n+raw[7]
+  const top=limits.deposit<balance?limits.deposit:balance
+  if(top<minimum){put('txHint',tr('可用余额或本包额度不足。','Insufficient balance or capacity.'));return}
+  const probe=top/2n<minimum?minimum:top/2n
+  const [price,gas]=await Promise.all([walletRead(p,'eth_gasPrice'),walletRead(p,'eth_estimateGas',[{from,to:contract,value:hexValue(probe),data:'0xd0e30db0'}])])
+  if(!current())return
+  const reserve=(BigInt(price)*BigInt(gas)*125n+99n)/100n
+  if(reserve<=0n)throw Error('gas')
+  const remaining=balance-reserve
+  limit=remaining<minimum?0n:remaining<limits.deposit?remaining:limits.deposit
+  put('txHint',tr('估算最多 ','Estimated maximum ')+eth(limit)+tr('，钱包预留网络费 ','; gas reserve ')+eth(reserve)+tr('。实际费用以钱包为准。','. Final fee determined by wallet.'))
+  quick()
+ }).catch(()=>{if(current()){if(isDep)put('txHint',tr('无法估算上限，请手动输入并预检。','Estimate unavailable. Enter an amount and simulate.'));if($('txBalance').textContent==='…')put('txBalance',tr('未读取','Unavailable'))}})
  next.onclick=async e=>{
   if(next.disabled||sending||!current()){msg(note);return}
   const n=readAmount(input.value),disparity=!!use?.checked
   if(!n||n<=0n){msg(tr('请输入大于零的 ETH 数量，最多 18 位小数。','Enter a positive ETH amount with up to 18 decimals.'));return}
-  if(isDep&&(n>=250n*10n**18n||n>raw[6])){msg(tr('金额须小于 250 ETH，且本页不接受超过当前包容量的金额。','Enter less than 250 ETH and no more than the remaining capacity.'));return}
+  if(isDep&&n>limits.deposit){msg(tr('超出当前包剩余容量或本包个人额度。','Exceeds remaining capacity or personal pack limit.'));return}
   if(!isDep&&(n>raw[1]||n>d.u[5]+(disparity?d.u[7]:0n))){msg(tr('请求超过合约余额或个人记账额度。','Exceeds contract balance or account credit.'));return}
   const tx={from,to:contract,value:hexValue(isDep?n:0n),data:transactionData(isDep,n,disparity)}
   next.disabled=back.disabled=true;lock(true)
@@ -1761,7 +1816,7 @@ function openAid(isDep){
     const fee=BigInt(gas)*BigInt(price)
     if(res!=='0x'||BigInt(gas)<=0n||BigInt(balance)<BigInt(tx.value)+fee)throw Error('preflight')
     plan={tx,time:Date.now()}
-    $('txReview').innerHTML=statRow(field,eth(n))+statRow(tr('预计网络费（以钱包为准）','Estimated gas fee'),eth(fee))
+    $('txReview').innerHTML=statRow(field,eth(n))+(isDep?'':statRow(tr('使用保证金','Disparity credit'),disparity?tr('允许','Allowed'):tr('关闭','Off')))+statRow(tr('预计网络费（以钱包为准）','Estimated gas fee'),eth(fee))
     msg(tr('预检通过不保证到账。下一步会请求钱包确认真实交易。','Simulation does not guarantee payment. Next step requests a real transaction.'))
     back.textContent=tr('修改','Edit');next.textContent=tr('提交至钱包确认','Review in wallet')
    }else{
@@ -1906,7 +1961,7 @@ function liveBook(k,rows){
  for(const r of rows){
   const v=r.v,pack=v[dep?7:4],b=document.createElement('button')
   const meta=r.when+' UTC · '+tr('第 '+pack+' 包','Pack '+pack)
-  b.className=k==='reward'?'logBtn':'logBtn flowRow';b.setAttribute('aria-haspopup','dialog')
+  b.className='logBtn flowRow';b.setAttribute('aria-haspopup','dialog')
   b.innerHTML='<strong>'+tr('第 '+pack+' 包','Pack '+pack)+'</strong><b>'+fmtLog(v[k==='reward'?6:0],k,true)+'</b><small>'+r.owner.slice(0,6)+'…'+r.owner.slice(-4)+'</small><time datetime="'+r.when.replace(' ','T')+'Z">'+r.when+'</time>'+paperIcon
   b.onclick=()=>{
    if(account.addr.toLowerCase()!==r.owner||!account.data)return
