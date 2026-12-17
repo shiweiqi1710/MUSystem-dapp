@@ -1,12 +1,2167 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MUSystem · Sepolia 测试准备</title>
-<link rel="icon" href="/favicon.ico"><style>
-*{box-sizing:border-box}body{margin:0;background:#f9f4e5;color:#302e25;font:16px/1.7 system-ui,sans-serif}header{border-bottom:1px solid #dcd4bb}header div,main{max-width:660px;margin:auto;padding:18px 22px}header div{display:flex;align-items:center;gap:10px}header b{font-size:20px}header span{margin-left:auto;color:#19614e;font-size:13px;font-weight:bold}main{padding-top:8vh}h1{font-size:clamp(24px,5vw,34px);line-height:1.35;letter-spacing:-.03em;margin:12px 0}small{color:#855621;font-weight:bold}article{background:#fffdf6;border:1px solid #e1d9c2;padding:5px 22px;border-radius:18px;margin:26px 0;box-shadow:0 8px 28px #473a1308}section{padding:18px 0}section+section{border-top:1px dashed #daceb1}section p{font-size:15px;margin:4px 0;color:#615d50}a{color:#116451;text-underline-offset:4px}footer{font-size:14px;color:#685c43;margin-bottom:36px}</style></head>
-<body><header><div><img src="/mus-32.png?v=2" alt="" width="32" height="32"><b>MUSystem</b><span>SEPOLIA · 测试专用</span></div></header><main>
-<small>●　等待测试合约部署</small><h1>社群测试准备中</h1>
-<p>本页暂未开放钱包连接和存取操作。合约核对完成后，仍使用这个预览网址。请勿向任何地址转入主网 ETH。</p>
-<article><section><b>01　准备独立测试钱包</b><p>使用不持有真实资产的独立账户。在钱包的网络列表中显示测试网络，选择 Ethereum Sepolia（链 ID 11155111）。</p></section>
-<section><b>02　领取测试币</b><p>从以太坊官网列出的水龙头中选择免费渠道。不要购买测试币，不要向任何人提供助记词或私钥。</p><a href="https://ethereum.org/developers/docs/networks/#sepolia" rel="noreferrer" target="_blank">查看官方领取渠道 ↗</a></section>
-<section><b>03　等待本站公布测试合约</b><p>测试记录将在 Sepolia 公开，可用交易哈希逐笔核对。测试币及测试权益不兑换、不迁移到正式系统。</p></section></article>
-<footer>正式站曾收到 MetaMask 风险警告，原因尚未确认。遇到钱包警告请取消。此准备页不调用钱包，也不会请求签名。</footer>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>MUSystem · 个人办公室 · 界面预览</title>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'">
+<link rel="icon" href="/favicon.ico">
+
+
+
+<style>
+/* ================= 主题变量 ================= */
+:root{
+  --bg:#0d1117; --panel:#151c25; --panel2:#1b232e; --line:#26303c;
+  --text:#e6edf3; --muted:#8b98a8; --accent:#3b82f6; --accent2:#2563eb;
+  --green:#2ea043; --warn:#d29922; --danger:#e5534b;
+  --ring-track:#243040; --shadow:0 1px 3px rgba(0,0,0,.4);
+  --dep-bg:#44804f; --dep-fg:#ffffff; --dep-bd:#3a7043;
+  --wit-bg:#8d6229; --wit-fg:#ffffff; --wit-bd:#79531f;
+}
+html[data-theme="light"]{
+  --bg:#f3f5f8; --panel:#ffffff; --panel2:#f7f9fb; --line:#dde3ea;
+  --text:#18202a; --muted:#67717f; --accent:#2563eb; --accent2:#1d4ed8;
+  --green:#2f9e44; --warn:#b38000; --danger:#d93a31;
+  --ring-track:#e4eaf1; --shadow:0 1px 3px rgba(16,24,40,.08);
+}
+html[data-theme="paper"]{
+  --bg:#f7efd2; --panel:#fffae6; --panel2:#fbf2d7; --line:#e3d3a8;
+  --text:#3a3220; --muted:#8a7a56; --accent:#b0741a; --accent2:#8f5c10;
+  --green:#5c7a30; --warn:#9a6a10; --danger:#b0452c;
+  --ring-track:#ecd9ae; --shadow:0 1px 3px rgba(110,85,30,.12);
+}
+html[data-theme="custom"]{ /* 变量由脚本按所选底色注入 */ }
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.6;padding-bottom:40px;
+  transition:background .25s,color .25s;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px}
+
+/* ================= 顶栏 ================= */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--bg);border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:920px;margin:0 auto;padding:9px 10px;
+  display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:7px;
+}
+.brand-logo{
+  width:34px;height:34px;border-radius:50%;object-fit:cover;
+  border:1px solid var(--line);background:var(--panel2);flex:0 0 auto;
+  box-shadow:0 1px 4px rgba(0,0,0,.10);
+}
+.brand-name{
+  font-weight:800;font-size:14px;letter-spacing:-.1px;text-align:left;
+  white-space:nowrap;overflow:visible;
+}
+.brand-name .cap{font-weight:800;letter-spacing:-.1px}
+.ctrls{
+  display:flex;align-items:center;gap:6px;justify-self:end;
+}
+#langSeg button{
+  font-size:11.5px;font-weight:700;padding:4px 7px;min-width:28px;border-radius:6px;
+}
+.seg{padding:2px;gap:1px;border-radius:8px}
+.seg.icon button{font-size:12px;padding:3px 4px;line-height:1.2;min-width:20px;border-radius:6px}
+
+/* 自定义底色面板 */
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.sw{
+  width:100%;aspect-ratio:1/1;border-radius:10px;border:1px solid var(--line);
+  cursor:pointer;position:relative;
+}
+.sw.on{box-shadow:0 0 0 2px var(--accent),0 0 0 4px var(--panel)}
+.sw-note{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+.color-row{display:flex;align-items:center;gap:12px}
+.color-row input[type=color]{
+  width:52px;height:40px;padding:0;border:1px solid var(--line);
+  border-radius:9px;background:var(--panel2);cursor:pointer;
+}
+.color-row .hexlab{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* 首屏标题 */
+.hero{text-align:center;padding:16px 6px 2px}
+.hero h1{font-size:19px;font-weight:800;letter-spacing:.3px;line-height:1.35}
+.hero .sub{
+  font-size:clamp(9.5px,2.75vw,11.5px);color:var(--muted);
+  margin-top:7px;line-height:1.65;letter-spacing:-.1px;
+  white-space:nowrap;overflow:hidden;
+}
+
+/* 页脚 */
+.foot{
+  margin-top:18px;padding:14px 8px 0;text-align:center;
+  font-size:11px;color:var(--muted);line-height:1.85;
+  border-top:1px solid var(--line);
+}
+.ctrls{display:flex;align-items:center;gap:8px}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.seg button{
+  border:0;background:transparent;color:var(--muted);
+  font-size:12px;padding:5px 9px;border-radius:7px;cursor:pointer;
+  font-family:inherit;line-height:1.2;
+}
+.seg button.on{background:var(--accent);color:var(--on-accent,#fff)}
+
+/* ================= 卡片 ================= */
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:16px;margin-top:14px;box-shadow:var(--shadow);
+}
+.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-h .t{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.5px}
+.t-wrap{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.t-sub{font-size:11.5px;color:var(--muted);opacity:.75}
+.rec-wrap[hidden]{display:none}
+.rec-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
+@media(max-width:680px){ .rec-wrap{grid-template-columns:1fr} }
+.rec-col{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
+.rec-body{padding:12px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.rec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.rec-row:last-child{border-bottom:0}
+.rec-row .d{opacity:.8}
+.rec-row .a{font-weight:600;color:var(--fg)}
+.pill{
+  font-size:12px;padding:3px 9px;border-radius:20px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ================= 个人区 ================= */
+.me-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.me-addr{display:flex;flex-direction:column;gap:2px;min-width:0}
+.me-addr .lb{font-size:12px;color:var(--muted)}
+.me-addr .ad{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-all}
+.me-addr a{color:var(--accent);text-decoration:none}
+
+.me-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.me-item{
+  background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+  padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.me-item .l{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.heart-ico{font-size:12.5px;line-height:1}
+.me-item .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.me-item .v small{font-size:11px;font-weight:500;color:var(--muted);margin-left:3px}
+.me-item .h{font-size:10.5px;line-height:1.45;color:var(--muted);opacity:.8;margin-top:3px}
+.kvd .kvr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kvd .kvr:last-child{border-bottom:0}
+.kvd .kvr .k{font-size:12px;color:var(--muted)}
+.kvd .kvr .v{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.kvd .kvr .d{grid-column:1 / -1;font-size:9.5px;color:var(--muted);opacity:.72;line-height:1.4}
+.loop-box{margin-top:16px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.loop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.loop-h .lt{font-size:12.5px;font-weight:700}
+.loop-pct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:9.5px;font-weight:800;color:#2f3a2b;letter-spacing:.3px;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.loop-bar{position:relative;height:10px;border-radius:6px;background:var(--ring-track);overflow:hidden;margin-bottom:10px}
+.loop-fill{height:100%;width:0;background:linear-gradient(90deg,#d98b3a,#44804f);transition:width .5s}
+.loop-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loop-kv .lk{display:flex;flex-direction:column;gap:2px;min-width:0}
+.loop-kv .k{font-size:10.5px;color:var(--muted)}
+.loop-kv .v{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.loop-state{margin-top:10px;font-size:11.5px;font-weight:600;padding:7px 9px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.loop-state.ok{color:#3f7237;border-color:#bcd8b0}
+.loop-state.warn{color:#a8701a;border-color:#e5cc92}
+.loop-state.bad{color:#b5483c;border-color:#e2b7b0}
+.loop-note{font-size:10px;color:var(--muted);opacity:.8;line-height:1.5;margin-top:8px}
+.recent-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){ .recent-wrap{grid-template-columns:1fr} }
+.recent-col{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.recent-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}
+.recent-body{padding:6px 11px 9px;font-size:11px;color:var(--muted);line-height:1.5;max-height:280px;overflow:auto}
+.rrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.rrow:last-child{border-bottom:0}
+.rrow .t{font-size:10px;opacity:.85;flex:0 0 auto}
+.rrow .a{font-family:ui-monospace,monospace;font-size:10.5px}
+.rrow .m{font-weight:600;color:var(--fg)}
+.rrow a{color:var(--accent);text-decoration:none}
+.detail-block{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.detail-h{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.kv-list.tight .kv{padding:6px 0;font-size:12.5px}
+.kv-list.tight .kv .k{font-size:12px;color:var(--muted)}
+.kv-list.tight .kv .v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.stars{color:#d99a12;letter-spacing:1px}
+.detail-note{font-size:10.5px;color:var(--muted);opacity:.8;line-height:1.5;margin-top:6px}
+#eqOpen.calc-open{display:block;width:100%;min-height:44px;font:inherit;font-size:clamp(13px,3.6vw,15px);font-weight:650;line-height:1.4;text-align:center;padding:10px 6px;margin-top:16px;box-sizing:border-box;letter-spacing:.02em}#eqOpen:hover{border-color:var(--accent)!important}
+.calc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.calc-l{font-size:12.5px;color:var(--muted)}
+.calc-inp{margin:0;width:44%;padding:9px 10px;font-size:14px}
+.calc-info{font-size:11.5px;color:var(--muted);line-height:1.6;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.calc-bars{display:flex;align-items:flex-end;gap:6px;height:176px;margin:16px 2px 0}
+.calc-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0}
+.calc-bar .num{font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc-bar .b{width:100%;background:linear-gradient(180deg,#7cba88,#44804f);border-radius:5px 5px 2px 2px;min-height:4px;transition:height .25s}
+.calc-bar .n{font-size:9.5px;color:var(--muted);white-space:nowrap}
+.calc-note{font-size:10.5px;color:var(--muted);opacity:.8;line-height:1.5;margin-top:12px}
+.gloss{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.gloss-t{width:100%;background:none;border:0;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.gloss-t b{font-weight:400;transition:transform .2s;display:inline-block}
+.gloss-t.on b{transform:rotate(180deg)}
+.gloss-b{padding-top:10px;display:flex;flex-direction:column;gap:9px}
+.gloss-b[hidden]{display:none}
+.gloss-b .g{font-size:11.5px;line-height:1.55;color:var(--muted)}
+.gloss-b .g b{display:block;font-size:11.5px;color:var(--fg);font-weight:600;margin-bottom:2px}
+.me-item.hero{grid-column:1 / -1;background:linear-gradient(135deg,rgba(59,130,246,.16),var(--panel2))}
+@supports (background: color-mix(in srgb, red 10%, blue)){
+  .me-item.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--panel2)),var(--panel2))}
+}
+.me-item.hero .v{font-size:24px;color:var(--accent)}
+.me-item.hero.dual{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
+.hero-col{display:flex;flex-direction:column;gap:3px;padding:12px 13px;min-width:0}
+.hero-col+.hero-col{border-left:1px solid var(--line)}
+.me-item.hero.dual .v{font-size:19px}
+
+/* ================= 按钮 ================= */
+.btn{
+  border:0;border-radius:10px;padding:12px 14px;font-size:14.5px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:filter .15s,opacity .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:active{filter:brightness(.92)}
+.btn{position:relative}
+.btn.loading{pointer-events:none;opacity:.9}
+.btn.loading::after{
+  content:"";display:inline-block;width:13px;height:13px;margin-left:7px;
+  border-radius:50%;border:2px solid rgba(255,255,255,.45);
+  border-top-color:#fff;animation:btnspin .65s linear infinite;vertical-align:-2px;
+}
+.btn-ghost.loading::after{border-color:rgba(0,0,0,.18);border-top-color:var(--text)}
+html[data-theme="custom"] .btn.loading::after{border-color:rgba(0,0,0,.2);border-top-color:var(--on-accent,#fff)}
+@keyframes btnspin{to{transform:rotate(360deg)}}
+.btn.connected{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:var(--on-accent,#fff)}
+.btn-dep{background:var(--dep-bg);color:var(--dep-fg);border:1px solid var(--dep-bd)}
+.btn-wit{background:var(--wit-bg);color:var(--wit-fg);border:1px solid var(--wit-bd)}
+.btn-dep.loading::after{border-color:rgba(0,0,0,.18);border-top-color:var(--dep-fg)}
+.btn-wit.loading::after{border-color:rgba(0,0,0,.18);border-top-color:var(--wit-fg)}
+.btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:9px}
+.sum-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:355px){ .sum-wrap{grid-template-columns:1fr} }
+.sum-col{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:3px}
+.sum-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sum-head .l{font-size:11.5px;color:var(--muted)}
+.sum-head .v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.sum-col .h{font-size:10.5px;color:var(--muted);opacity:.8;line-height:1.45}
+.sum-more{margin-top:7px;background:none;border:1px dashed var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:11.5px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.sum-more b{font-weight:400;transition:transform .2s;display:inline-block}
+.sum-more.on b{transform:rotate(180deg)}
+.sum-detail{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:11.5px;color:var(--muted)}
+.sum-detail[hidden]{display:none}
+.me-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.me-actions .btn{padding:13px}
+
+/* ================= 圆环 ================= */
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;--rs:96px}
+.pack-top{margin-bottom:12px}
+.pb{position:relative;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.pb-fill{height:100%;width:0;background:linear-gradient(90deg,#8ecb9a,#44804f);transition:width .5s}
+.pb-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.pack-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pack-col{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.pack-col.next{opacity:.62}
+.pc-h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;margin-bottom:4px}
+.pc-tag{font-size:10px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel)}
+.pkv{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:10.5px}
+.pkv:last-child{border-bottom:0}
+.pkv .k{color:var(--muted);white-space:nowrap}
+.pkv .v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+@media(min-width:680px){.rings{gap:18px;--rs:132px}}
+.ring{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.ring-box{position:relative;width:var(--rs);height:var(--rs)}
+.ring svg{width:var(--rs);height:var(--rs);transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:var(--ring-track);stroke-width:11}
+.ring .arc{
+  fill:none;stroke:var(--accent);stroke-width:11;stroke-linecap:round;
+  stroke-dasharray:389.6;stroke-dashoffset:389.6;
+  transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.3,1);
+}
+.ring.g .arc{stroke:var(--green)}
+.ring.w .arc{stroke:var(--warn)}
+.ring-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;
+}
+.ring-center .pct{font-size:calc(var(--rs) * .16);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.ring-center .sub{font-size:calc(var(--rs) * .085);color:var(--muted);line-height:1.2;text-align:center;padding:0 4px;word-break:break-all}
+.ring-name{font-size:12.5px;font-weight:600;text-align:center}
+.ring-desc{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.4;max-width:220px}
+@media(min-width:680px){.ring-name{font-size:13px}.ring-desc{font-size:11.5px}}
+
+/* ================= 详情表 ================= */
+.kv-list{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){.kv-list{grid-template-columns:1fr 1fr;column-gap:22px}}
+.kv{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px;
+}
+.kv .k{color:var(--muted);flex:0 0 auto}
+.kv .v{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;word-break:break-all}
+.kv .v.ok{color:var(--green)}
+.kv .v.warn{color:var(--warn)}
+
+.note{
+  font-size:12.5px;color:var(--muted);line-height:1.75;
+  border-top:1px solid var(--line);padding-top:12px;margin-top:6px;
+}
+.note a{color:var(--accent)}
+
+/* ================= 弹窗 ================= */
+.mask{
+  position:fixed;inset:0;z-index:80;display:none;
+  align-items:flex-end;justify-content:center;
+  background:rgba(0,0,0,.55);
+}
+.mask.on{display:flex}
+.sheet{
+  width:100%;max-width:480px;background:var(--panel);
+  border:1px solid var(--line);border-radius:18px 18px 0 0;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  animation:up .22s ease;
+}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-h .t{font-size:16px;font-weight:700}
+.sheet-h .x{
+  border:0;background:var(--panel2);color:var(--muted);width:30px;height:30px;
+  border-radius:8px;font-size:18px;line-height:1;cursor:pointer;
+}
+.inp{
+  width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+  color:var(--text);font-size:17px;font-weight:600;padding:13px 14px;
+  font-family:inherit;font-variant-numeric:tabular-nums;
+}
+.inp:focus{outline:none;border-color:var(--accent)}
+.quick{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.quick button{
+  flex:1;min-width:62px;background:var(--panel2);border:1px solid var(--line);
+  color:var(--text);border-radius:9px;padding:9px 0;font-size:13px;
+  font-family:inherit;cursor:pointer;
+}
+.preview{
+  margin-top:12px;padding:11px 12px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted);
+  line-height:1.6;word-break:break-all;
+}
+.preview strong{color:var(--text)}
+.chk{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:13px;color:var(--muted);line-height:1.5}
+.chk input{width:17px;height:17px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.sheet .btn{width:100%;margin-top:14px}
+.log{margin-top:10px;font-size:12.5px;color:var(--muted);word-break:break-all;line-height:1.6}
+.log.ok{color:var(--green)}
+.log.err{color:var(--danger)}
+
+/* ================= 顶部提示 ================= */
+.banner{
+  display:none;margin-top:12px;padding:11px 13px;border-radius:11px;
+  font-size:12.5px;line-height:1.6;
+  background:rgba(210,153,34,.14);
+  border:1px solid rgba(210,153,34,.42);
+  color:var(--text);
+}
+.banner.on{display:block}
+.v,.hero-col .v{overflow-wrap:anywhere;white-space:normal!important}#sync{text-align:center;margin-top:8px}.sum-detail a{color:inherit} .loop-fill,.pb-fill{width:0}#u_quota,#u_mus{font-size:clamp(15px,3.6vw,24px)} </style>
+<style>
+@media(max-width:520px){
+ .wrap{padding:0 9px}.card{padding:12px}.topbar-in{padding-inline:8px;gap:5px}
+ .pkv{align-items:flex-start;flex-direction:column;gap:1px}.pkv .v{align-self:flex-end}
+ .pkv .k{white-space:normal}.sum-col,.kvr,.kv,.me-actions>*{min-width:0}
+ .sum-head{flex-wrap:wrap}.kv .v{max-width:54%;overflow-wrap:anywhere}
+ .kvr{grid-template-columns:minmax(0,1fr) auto}.kvr .v{max-width:none;justify-self:end;white-space:nowrap!important}
+ .me-actions .btn{font-size:13px;padding-inline:4px}
+}
+@media(max-width:374px){.topbar-in{flex-wrap:wrap}.ctrls{flex-wrap:wrap}.pack-cols{gap:5px}.pack-col{padding:7px}}
+</style>
+<style>
+.office-nav{display:none}
+@media(min-width:800px){
+ .topbar-in{grid-template-columns:auto auto 1fr auto}
+ .office-nav{display:flex;align-self:stretch;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px)}
+ .office-nav a{position:relative;padding:5px 2px;color:var(--text);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+ .office-nav a:hover,.office-nav a[aria-current]{color:var(--accent2);font-weight:700}
+ .office-nav a[aria-current]::after{content:"";position:absolute;bottom:-2px;left:12%;right:12%;height:3px;border-radius:3px;background:var(--accent)}
+ .office-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+ #personal,#pack,#system{scroll-margin-top:70px}
+}
+@media(min-width:800px) and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<style>
+.me-actions .btn{min-height:55px;font-size:16px;padding:12px 6px}
+body:has(#aid[open]){overflow:hidden}
+#aid{--tone:var(--dep-bg);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;width:min(448px,94vw);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;box-shadow:0 18px 70px #0004;font-size:15px;text-align:left}
+#aid[data-mode="W"]{--tone:var(--wit-bg)}
+#aid[open]{animation:aidIn .2s ease-out}
+#aid::backdrop{background:#16110973;backdrop-filter:blur(3px)}
+#aid .ah{display:flex;gap:10px;align-items:center;background:var(--tone);color:white;padding:14px 20px;position:sticky;top:0;z-index:1}
+#aid h2{font-size:19px;flex:1;line-height:1.4}
+#aid button{font-family:inherit;cursor:pointer}
+#aid button:focus-visible,#aid input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#aid .chip{border:1px solid #ffffff80;border-radius:100px;font-size:12px;padding:2px 9px}
+#aid .leave{color:white;font-size:23px;background:#fff2;border:0;width:32px;height:32px;border-radius:50%;line-height:1}
+#aid .inside{padding:19px 21px 21px}
+#aid .intro{font-size:14px;border-left:3px solid var(--tone);border-radius:6px;background:var(--panel2);padding:11px 12px;margin-bottom:14px}
+#aid .arow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;margin:8px 0}
+#aid .arow strong{text-align:right;overflow-wrap:anywhere;max-width:65%;font-variant-numeric:tabular-nums}
+#aid .field{display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+#aid .field:focus-within{border-color:var(--accent)}
+#aid #aval{width:100%;min-width:0;font-family:inherit;line-height:1.5;font-size:21px;font-weight:600;background:transparent;border:0;color:var(--text);outline:none}
+#aid .part{display:flex;gap:6px;align-items:center}
+#aid .part button{border:1px solid var(--line);font-size:14px;color:var(--text);background:var(--panel);border-radius:8px;min-height:36px;padding:4px 10px}
+#aid .group{padding:6px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+#aid .switch{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-weight:600;margin:14px 0 5px}
+#aid .switch input{appearance:none;width:42px;height:24px;border:1px solid var(--line);background:#8888;border-radius:24px;cursor:pointer;flex:none;padding:2px}
+#aid .switch input:before{content:"";display:block;background:white;width:18px;height:18px;border-radius:50%;box-shadow:0 1px 3px #0003;transition:transform .2s}
+#aid .switch input:checked{background:var(--tone)}
+#aid .switch input:checked:before{transform:translateX(18px)}
+#aid .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0;cursor:pointer}
+#aid .check input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--tone)}
+#aid .minor{font-size:13px;line-height:1.6;opacity:.85}
+#aid .problem{font-size:14px;font-weight:600;margin-top:7px;color:var(--danger)}
+#aid .act{display:flex;gap:9px;margin-top:12px}
+#aid .act button{font-size:15px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:inherit;min-height:46px;padding:9px 16px}
+#aid .act .go{background:var(--tone);color:white;flex:1;font-weight:600;border:0}
+#aid .act .go:disabled{opacity:.46;cursor:default}
+#aid .result{padding:16px 6px;background:var(--panel2);border-radius:12px;text-align:center;overflow-wrap:anywhere}
+#aid .result strong{display:block;font-size:23px}
+#aid details{margin-top:12px;font-size:14px}#aid summary{cursor:pointer}
+#aid .amountHeading{display:flex;align-items:center;justify-content:space-between;margin:15px 0 8px;gap:8px;flex-wrap:wrap}
+@keyframes aidIn{from{transform:translateY(18px);opacity:0}}
+@media(max-width:600px){#aid{width:100%;max-width:100%;margin:auto auto 0;border-radius:20px 20px 0 0;max-height:94dvh}#aid .inside{padding:16px 17px calc(16px + env(safe-area-inset-bottom))}#aid .ah{padding:12px 17px}}
+@media(prefers-reduced-motion:reduce){#aid[open]{animation:none}}
+</style>
+<style>.topbar-in{padding-block:2px}
+.topbar-in>.brand-logo,.topbar-in>.ctrls{align-self:end}
+#aid .part button:disabled,#aid .switch input:disabled{opacity:.5;cursor:not-allowed}
+#aid .part button{white-space:nowrap;font-size:12px;padding-inline:8px}
+#aid .field{gap:5px;padding-inline:8px}
+#aid .field .part{flex:none}
+#aid #txHint,#aid #useNote{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
+#aid #aval{min-width:0}
+.topbar .seg{border-radius:8px;align-items:center;padding:1px;gap:1px}
+.topbar #langSeg button,.topbar .seg.icon button{position:relative;display:grid;place-items:center;height:20px;padding-block:0;border-radius:5px;line-height:1}
+.topbar .seg button::after{content:"";position:absolute;inset:-4px 0}
+.topbar #langSeg button{font-size:12px;padding-inline:6px;min-width:26px}
+.topbar .seg.icon button{font-size:13px;min-width:22px;padding-inline:3px}
+@media(max-width:399px){
+ .topbar .ctrls{gap:5px}
+ .topbar .seg.icon button{min-width:20px;padding-inline:2px;font-size:12px}
+ .topbar #langSeg button{padding-inline:5px}
+}
+@media(max-width:365px){
+ .topbar .ctrls{gap:3px}
+ .topbar .seg{gap:1px}
+ .topbar #langSeg button,.topbar .seg.icon button{height:18px;font-size:11px}
+ .topbar .seg.icon button{min-width:18px;padding-inline:2px}
+ .topbar #langSeg button{min-width:24px;padding-inline:4px}
+}
+.wrap>section.hero{position:sticky;top:var(--headH,39px);background:var(--bg);z-index:30;padding:12px 0 8px}
+.wrap>section.hero .sub{white-space:nowrap;margin:4px auto 0;font-size:min(12px,2.8vw);overflow-x:auto}
+#myAddr{white-space:nowrap;font-size:min(14px,3.4vw);overflow-x:auto;user-select:all;line-height:1.6}
+.wrap>section.hero .sub,#myAddr{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.wrap>section.hero.compact{padding:6px 0;box-shadow:0 6px 12px -10px #0005}
+.compact h1{font-size:16px}.compact .sub{display:none}
+#personal,#pack,#system{scroll-margin-top:calc(var(--headH,39px) + 45px)}
+#personal .kv .k{flex:1;display:flex;align-items:center;gap:5px;min-width:0}
+#personal .kv .v{flex-shrink:0}
+#personal .hero-col .l{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.paperBtn,.sampleBtn,.logBtn{color:var(--accent);background:none;border:0;font:inherit;cursor:pointer}
+.paperBtn{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border-radius:8px}
+.paperBtn:hover,.paperBtn[aria-expanded=true]{background:var(--panel2)}
+#hint{position:fixed;inset:auto;margin:0;background:var(--panel);color:var(--text);width:min(300px,92vw);padding:15px;border:1px solid var(--line);border-radius:12px;font-size:13px;box-shadow:0 10px 30px #0002}
+.sampleBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;font-size:13px}
+.sampleBtn{font-size:12px;border:1px solid var(--line);padding:6px 12px;border-radius:18px}
+#sampleFlag{font-size:12px;color:var(--muted);margin-top:8px}
+#personal .sum-head{flex-wrap:wrap}
+#personal .sum-more{min-height:36px;margin-top:auto}
+#personal .sum-col{gap:7px}
+#personal .rewardCol{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center}
+.rewardCol .sum-head{justify-content:start;gap:12px}
+.rewardCol .sum-more{gap:6px}
+.logList{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-height:300px;overflow:auto;font-size:12px}
+.logBtn{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:10px 0;color:var(--text);border-bottom:1px dashed var(--line)}
+.logBtn:last-child{border:none}.logBtn small{display:block;color:var(--muted);font-size:11px}.logBtn b{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+#entry{margin:auto;width:min(420px,94vw);color:var(--text);background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:18px;max-height:88dvh;overflow:auto}
+#entry::backdrop{background:#10141b73}
+#entry p{font-size:12px;color:var(--muted);margin:10px 0}
+#entry .kv{flex-wrap:wrap;gap:4px;font-size:13px;padding:9px 0}
+#entry b{overflow-wrap:anywhere}
+#entry button{width:100%;margin-top:10px}
+@media(max-width:540px){#entry{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}.hero-col{padding:12px 6px}#personal .sum-wrap{gap:7px}#personal .sum-col{padding:10px}#personal .sum-more{padding:6px}.rewardCol .sum-head{gap:4px}}
+@media(max-width:365px){.topbar-in{gap:3px;padding-inline:4px}.brand-logo{width:27px;height:27px}.seg.icon button{min-width:17px;padding-inline:2px}.ctrls{gap:2px}}
+@media(min-width:356px) and (max-width:640px){#personal .sum-col:not(.rewardCol) .sum-head{flex-direction:column;gap:2px}}
+@media(max-width:365px){#personal .hero-col .l{font-size:10.5px;gap:0}.hero-col .paperBtn{width:22px}}
+</style><style>
+html:has(#book[open]){overflow:hidden}
+#book{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;width:min(500px,94vw);padding:18px;max-height:88dvh;overflow:auto;box-shadow:0 18px 60px #0002}
+#book::backdrop{background:#16130e66}
+#book header{display:flex;align-items:center;justify-content:space-between}
+#book h3{font-size:18px}
+#bookClose{width:36px;height:36px;border-radius:50%;background:var(--panel2);font-size:24px;color:var(--text);border:1px solid var(--line);cursor:pointer}
+#bookNote{font-size:13px;color:var(--muted);margin:8px 0 12px}
+#bookSample{width:100%}#bookSample[hidden]{display:none}
+#logList{overflow:auto;max-height:50dvh;overscroll-behavior:contain;font-size:13px}
+#logList:not(:empty){border-top:1px solid var(--line)}
+#logList .logBtn{display:grid;grid-template-columns:auto minmax(0,1fr) 18px;gap:5px 9px;align-items:baseline;padding:13px 2px;font-variant-numeric:tabular-nums}
+#logList .logBtn strong{font-weight:650;color:var(--accent)}
+#logList .logBtn small,#logList .logBtn time{font-size:11px;color:var(--muted);line-height:1.4}
+#logList .logBtn time{text-align:right;overflow-wrap:anywhere}
+#logList .logBtn svg{grid-column:3;grid-row:1/3;align-self:center}
+@media(max-width:365px){#logList .logBtn{column-gap:5px;font-size:12px}#logList .logBtn time,#logList .logBtn small{font-size:10px}}
+#logList .flowRow{grid-template-columns:max-content minmax(0,1fr);padding-block:3px;row-gap:1px;line-height:1.25}
+#logList .flowRow strong{grid-area:1/1}
+#logList .flowRow small{grid-area:2/1;font-size:10px}
+#logList .flowRow time{grid-area:3/1;white-space:nowrap;text-align:left}
+#logList .flowRow b{grid-area:3/2;justify-self:end}
+#logList .flowRow svg{grid-area:1/2/3/3;justify-self:end;align-self:center}
+#logList svg{color:var(--accent);flex:none}
+#logList b{flex-shrink:0}
+#personal .sum-more b{font-size:16px;line-height:1}
+@media(max-width:540px){#book{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+</style><style>.dual .hero-col .l{min-height:30px}
+.dual .quotes{display:grid;gap:5px;padding:8px 0 5px;margin:5px 2px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.45}
+.quotes>div{display:flex;justify-content:space-between;align-items:baseline;gap:3px;flex-wrap:wrap}
+.quotes b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-weight:600}
+.quotes small,.quotes span{color:var(--muted);font-size:11px}
+.quotes .stamp{font-size:10.5px;overflow-wrap:anywhere}
+@media(min-width:680px){.dual .quotes{padding-inline:8%;font-size:14px}.quotes small,.quotes span{font-size:12px}}
+@media(max-width:365px){.dual .quotes{font-size:11px}.quotes small,.quotes span{font-size:10px}}
+</style><style>#pack .card-h{margin-bottom:12px;align-items:flex-start}
+#pack .progress-heading{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+#pack .pack-heart{line-height:1;font-size:15px}
+#pack .pack-intro p{font-size:12px;letter-spacing:.05em;color:var(--muted);margin:2px 0 0 22px}
+#packHelp{flex:none}
+.pack-matrix thead span{display:inline-block}
+@media(max-width:365px){#pack .progress-heading{gap:4px}#pack .pack-intro p{font-size:11px;margin-left:0}#pack .pill{padding-inline:5px}}
+.progress-heading,.pack-legend,.pack-meta,.pack-health{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#pack{font-variant-numeric:tabular-nums}
+#packHelp{width:auto;gap:5px;display:flex;align-items:center;font-size:12px;min-height:34px}
+@property --pack-progress{syntax:"<percentage>";inherits:true;initial-value:0%}
+#pack .pb{--pack-progress:0%;height:34px;border-radius:18px;background:var(--line);border:0;box-shadow:inset 0 1px 3px #0001;transition:--pack-progress .45s ease}
+#pbFill{width:var(--pack-progress);position:relative;container-type:inline-size;background:linear-gradient(90deg,#79ac81,#306941 85%);border-radius:inherit;transition:none}
+#pbTxt{position:absolute;top:50%;right:13px;transform:translateY(-50%);white-space:nowrap;font:700 15px/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+@container (max-width:85px){#pbTxt{right:auto;left:calc(100% + 10px);color:var(--text)}}
+.pack-legend .pack-size{flex:none;text-align:center;font-size:11px}
+@media(prefers-reduced-motion:reduce){#pack .pb{transition:none}}
+@media(max-width:365px){.pack-legend .pack-size{font-size:10px}.pack-legend{gap:3px}}
+.pack-legend{margin:10px 0 17px;font-size:12px;color:var(--muted)}
+.pack-legend>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.pack-legend>div:last-child{justify-content:flex-end;text-align:right}
+.pack-legend>div span:before{content:"";display:inline-block;border-radius:50%;width:8px;height:8px;background:#498659;margin-right:5px}
+.pack-legend>div:last-child span:before{background:var(--line)}
+.pack-legend b{font-size:13px;color:var(--text)}
+.pack-matrix{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;font-size:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:right}
+.pack-matrix th,.pack-matrix td{padding:10px 12px;overflow-wrap:anywhere;line-height:1.45}
+.pack-matrix th:first-child{text-align:left;width:30%;font-weight:500;color:var(--muted)}
+.pack-matrix thead th{background:var(--panel2);font-size:12px}
+.pack-matrix thead b{white-space:nowrap}
+.pack-matrix tbody>* >*{border-top:1px solid var(--line)}
+.pack-matrix tbody td:nth-child(2){font-weight:700}
+.pack-matrix tr>*:last-child{color:var(--muted)}
+.pack-note,#pack .pack-meta{color:var(--muted);font-size:11.5px;line-height:1.6}
+.pack-note{margin:9px 0 12px}
+.pack-health{padding:9px 12px;border-radius:9px;background:var(--panel2);font-size:12px;flex-wrap:wrap}
+.pack-health a,#packReload{color:var(--accent);text-decoration:none;font-weight:600}
+#packReload{border:none;background:none;font-size:12px;min-height:34px;cursor:pointer;white-space:nowrap}
+#pack #sync{text-align:left;margin:0}
+.pack-meta{margin-top:5px}
+#packInfo{margin:auto;width:min(440px,94vw);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;max-height:88dvh;overflow:auto}
+#packInfo::backdrop{background:#16130e66}
+#packInfo p{font-size:13px;color:var(--muted);margin:12px 0}
+#packInfo .kv{font-size:13px;flex-wrap:wrap;overflow-wrap:anywhere}
+#packInfo button{width:100%}
+@media(max-width:540px){
+ .pack-matrix{font-size:12px}.pack-matrix th,.pack-matrix td{padding:10px 5px}.pack-matrix thead th{font-size:11px}
+ .pack-legend>div{display:grid;gap:2px}.pack-legend b{font-size:12px}
+ #packInfo{width:100%;margin:auto auto 0;border-radius:18px 18px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){.pack-matrix{font-size:11px}.pack-matrix th:first-child{width:27%}.pack-matrix th,.pack-matrix td{padding-inline:4px}.pack-health{font-size:11px;padding:8px}}
+</style><style>#restartInfo{margin:auto;width:min(425px,94vw);background:var(--panel);color:var(--text);border:1px solid var(--line);padding:20px;border-radius:18px;max-height:90dvh;overflow:auto}
+#restartInfo::backdrop{background:#16130e66}
+#restartInfo p{font-size:13px;line-height:1.7;margin:12px 0}
+#restartInfo button{width:100%}#restartInfo .rs-top{display:flex;align-items:center;justify-content:space-between}#restartInfo #rsClose{width:32px;height:32px;border-radius:50%;font-size:22px;color:var(--text);background:var(--panel2);border:1px solid var(--line);cursor:pointer}
+.rs-action,.rs-times>div{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.rs-action .paperBtn{color:var(--accent);height:32px;width:32px}
+.rs-times{font-size:12px;margin:6px 0}
+.rs-times div{padding:5px 0;border-bottom:1px dashed var(--line)}
+.rs-times b,#restartEta{font-variant-numeric:tabular-nums;font-weight:600}
+.rs-times span,#restartSource{color:var(--muted)}
+#restartSource{font-size:11px;display:block;margin:9px 0 12px}
+.rs-summary{padding:12px;background:var(--panel2);border-radius:12px;margin-top:10px}
+#restartSummary{display:block;color:var(--accent);font-size:15px}
+#restartEta{font-size:13px}
+#loopEta{word-break:normal}
+.loop-state.rs-action{padding:3px 5px 3px 10px}
+@media(max-width:540px){#restartInfo{width:100%;margin:auto auto 0;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+</style><style>
+[data-lamp]{--lamp:#90959d}
+[data-lamp="green"]{--lamp:#249258}
+[data-lamp="yellow"]{--lamp:#e8ab0c}
+[data-lamp="red"]{--lamp:#d6473e}
+[data-lamp]::before{content:"";display:inline-block;flex:none;width:9px;height:9px;background:var(--lamp);border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--lamp) 14%,transparent);margin:0 8px 1px 3px;vertical-align:middle}
+.rs-key{font-size:12px;line-height:1.55}
+.rs-key h4{margin:8px 0 6px}
+.rs-key div{margin:5px 0;padding-left:20px;text-indent:-20px}
+.rs-live{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#packTimer{font-size:12px;font-variant-numeric:tabular-nums}
+#packCycle{color:var(--muted)}
+#pack .rs-action{max-width:100%;flex-wrap:nowrap}
+#pack .rs-help{flex:none}
+#packStatus,#loopState{color:var(--text)}
+@media(max-width:540px){
+ #pack .pack-intro{display:contents}
+ #pack .card-h{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 0}
+ #pack .progress-heading{grid-column:1/-1;gap:6px}
+ #pack .pack-intro p{margin:0 0 0 21px}
+ #packHelp{justify-self:end}
+ #pack .pill{padding:2px 6px;font-size:11px}
+ #pack .card-h{margin-bottom:6px}
+ .pack-health{gap:2px 8px}
+ .loop-state.rs-action{flex-wrap:nowrap}
+ .loop-state .rs-help{flex:none}
+}
+</style><style>
+#system .card-h{margin-bottom:4px}
+#system .kvr{grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:2px 5px;padding:9px 0}
+#system .kvr .k{font-size:12px;font-weight:600;color:var(--text)}
+#system .kvr .v{font-size:13px;max-width:100%;overflow-wrap:anywhere}
+#system .kvr .d{font-size:11px;opacity:1}
+.metricHelp{grid-column:3;grid-row:1}
+#system .kvr:last-child .v{grid-column:2/-1}
+#holderLink,#participantsLink{color:var(--accent);text-decoration:none}
+#addressRow .d{display:flex;align-items:center;justify-content:space-between;gap:3px 10px;flex-wrap:wrap}
+#participantsLink{font-size:13px;font-weight:600;white-space:nowrap;margin-left:auto;display:inline-flex;align-items:center;min-height:30px}
+#participantsLink:hover,#holderLink:hover{text-decoration:underline}
+#system .loop-bar{height:9px}
+.ratioLine{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--muted)}
+#metricInfo{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(420px,94vw);max-height:88dvh;overflow:auto}
+#metricInfo::backdrop{background:#16130e66}
+#metricNumber{display:block;overflow-wrap:anywhere;color:var(--accent);font-size:18px;margin-top:12px}
+#metricBlock{color:var(--muted);font-size:11px}
+#metricInfo p{font-size:14px;margin:12px 0;line-height:1.7}
+#metricInfo button{width:100%}
+@media(max-width:540px){#metricInfo{margin:auto auto 0;width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+@media(max-width:365px){#system .kvr .v{font-size:11.5px}#system .kvr .k{font-size:11px}}
+</style><style>button.renew,#packReload.renew,dialog button.renew:is(#restartReload,#metricReload,#infoReload){
+ display:inline-grid;place-items:center;flex:0 0 auto;width:36px;height:36px;padding:0;background:none;color:var(--accent);border:none;border-radius:50%;cursor:pointer;vertical-align:middle
+}
+.renew svg{display:block;width:19px;height:19px}
+.renew:disabled{cursor:progress;opacity:.75}
+.renew:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(hover:hover){button.renew:enabled:hover,#packReload.renew:enabled:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}}
+@keyframes quoteSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){.renew:disabled svg{animation:quoteSpin .9s linear infinite}}
+.renewLine,.renewPair,.quotes .renewLine{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.renewPair{margin-left:auto}
+.quotes .renewLine{justify-content:center;gap:2px;flex-wrap:nowrap}
+.quotes .renewLine button{width:30px;height:30px}
+.quotes .renewLine svg{width:16px;height:16px}
+button.renew[hidden],.renewMessage[hidden]{display:none!important}
+.renewMessage{font-size:12px;font-weight:600;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:block;text-align:center;pointer-events:none}
+body>.renewMessage{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;z-index:120;box-shadow:0 3px 14px #0002}
+dialog .renewMessage{margin:4px 0;background:var(--panel2)}
+@media(max-width:365px){.quotes .renewLine{min-height:36px}.quotes .stamp{font-size:10px}}
+</style><style>#personal .hero-col .v{word-break:normal}
+#personal .hero-col .v .currency{display:inline-block;font-size:.75em}
+#personal .hero-col .v{font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ #personal .hero-col .v .currency{display:block;line-height:1.2}
+ #personal .hero-col .l{min-height:42px;align-content:center;gap:1px}
+ #personal .hero-col .v{font-size:clamp(13px,3.65vw,18px)}
+}
+@media(max-width:365px){
+ #personal .hero-col .l{display:grid;grid-template-columns:auto auto;justify-content:center;line-height:1.3}
+ #personal .hero-col .paperBtn{grid-column:1/-1;justify-self:center}
+ #personal .kv .v{max-width:46%;font-size:11px}
+}
+#walletBox{margin:auto;width:min(425px,94vw);padding:20px;max-height:90dvh;overflow:auto;border-radius:18px;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+#walletBox::backdrop{background:#16130e66}
+#walletBox p,#wStatus{font-size:13px;line-height:1.6;overflow-wrap:anywhere;margin:12px 0}
+#wStatus{padding:12px;background:var(--panel2);border-radius:10px}
+#wClose{height:32px;width:32px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:50%;font-size:22px;cursor:pointer}
+#walletBox .btn{width:100%;margin-top:8px;overflow-wrap:anywhere}
+#walletBox [hidden]{display:none}
+#btnConnect{background:var(--panel2);color:var(--text);border:1px solid var(--line);min-height:36px;font-weight:600;display:inline-flex;align-items:center;padding:7px 10px}
+#btnConnect::before{display:block;margin-left:2px}
+#accountHint{font-size:11px;color:var(--muted);line-height:1.5}
+#accountHint:empty{display:none}
+#accountHint[data-problem="true"]{color:var(--danger)}
+#personal .kv .k{flex-shrink:1;overflow-wrap:anywhere}
+#personal .kv .v{max-width:50%}
+#u_star .streak{color:#cf414a;font-size:12px;letter-spacing:1px;margin-right:4px}
+#wTotals{margin:12px 0;padding:12px;background:var(--panel2);border-radius:12px;font-size:12px}
+#wTotals div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+#wTotals small{display:block;margin-top:5px;color:var(--muted)}
+@media(max-width:540px){#walletBox{margin:auto auto 0;width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}</style><style id="office-finish">
+/* 个人办公室 · 暖纸主题与界面层次 */
+:root{
+ --weave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22260%22%20viewBox%3D%220%200%20800%20260%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%22.8%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M-10%204%20Q%20130%20100%20260%20-10%20M810%20258%20Q700%20168%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%208%20Q%20130%2093%20260%20-10%20M810%20254%20Q700%20175%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2012%20Q%20130%2086%20260%20-10%20M810%20250%20Q700%20182%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2016%20Q%20130%2079%20260%20-10%20M810%20246%20Q700%20189%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2020%20Q%20130%2072%20260%20-10%20M810%20242%20Q700%20196%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2024%20Q%20130%2065%20260%20-10%20M810%20238%20Q700%20203%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2028%20Q%20130%2058%20260%20-10%20M810%20234%20Q700%20210%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2032%20Q%20130%2051%20260%20-10%20M810%20230%20Q700%20217%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2036%20Q%20130%2044%20260%20-10%20M810%20226%20Q700%20224%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2040%20Q%20130%2037%20260%20-10%20M810%20222%20Q700%20231%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2044%20Q%20130%2030%20260%20-10%20M810%20218%20Q700%20238%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2048%20Q%20130%2023%20260%20-10%20M810%20214%20Q700%20245%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2052%20Q%20130%2016%20260%20-10%20M810%20210%20Q700%20252%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2056%20Q%20130%209%20260%20-10%20M810%20206%20Q700%20259%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2060%20Q%20130%202%20260%20-10%20M810%20202%20Q700%20266%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2064%20Q%20130%20-5%20260%20-10%20M810%20198%20Q700%20273%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2068%20Q%20130%20-12%20260%20-10%20M810%20194%20Q700%20280%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2072%20Q%20130%20-19%20260%20-10%20M810%20190%20Q700%20287%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2076%20Q%20130%20-26%20260%20-10%20M810%20186%20Q700%20294%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2080%20Q%20130%20-33%20260%20-10%20M810%20182%20Q700%20301%20490%20275%22%2F%3E%3Cpath%20d%3D%22M-10%2084%20Q%20130%20-40%20260%20-10%20M810%20178%20Q700%20308%20490%20275%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ --lift:0 2px 3px #14192412,0 10px 24px -14px #14192440;
+ --glint:#ffffff29;--engrave:.12;--solid-ink:var(--text);
+ --inset-line:color-mix(in srgb,var(--line) 76%,transparent);
+}
+html[data-theme=paper]{
+ --bg:#f5edd5;--panel:#fffbec;--panel2:#f8efd6;--line:#decea5;
+ --text:#392f21;--muted:#726445;--accent:#995e14;--accent2:#78440c;
+ --green:#326c4d;--danger:#a1382a;--ring-track:#e9ddbb;
+ --lift:0 1px 2px #5c411a14,0 4px 7px -4px #724b1926,0 13px 28px -16px #5a3d1b36;
+ --glint:#fffef4;--dep-bg:#346c50;--dep-bd:#27563f;--wit-bg:#885726;--wit-bd:#6b401d
+}
+html[data-theme=dark]{--bg:#101720;--panel:#192330;--panel2:#202f40;--line:#354557;--muted:#b5c1cf;--accent:#91beff;--accent2:#b5d2ff;--on-accent:#0e2541;--glint:#ffffff12;--danger:#ff9b90;--engrave:.09}
+html[data-theme=light]{--glint:#fff;--muted:#53637a;--accent:#245cb0}
+body{font-variant-numeric:tabular-nums}
+.topbar{box-shadow:0 1px 0 var(--glint),0 4px 12px -9px #15110e55;background:linear-gradient(180deg,var(--panel),var(--bg))}
+.topbar .seg{box-shadow:inset 0 1px 3px #291e1112,0 1px var(--glint)}
+.topbar .seg button.on{box-shadow:inset 0 1px 0 #ffffff26,0 1px 2px #24170538}
+.brand-logo{box-shadow:0 0 0 1px var(--glint),0 2px 4px #12233533}
+.office-nav a[aria-current]::after{border-radius:6px;height:2px}
+.wrap>section.hero{padding:17px 0 10px}
+.wrap>section.hero h1{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.2px}
+.wrap>section.hero h1:before,.wrap>section.hero h1:after{content:"";height:1px;width:min(10%,68px);background:linear-gradient(90deg,transparent,var(--accent));opacity:.55}
+.wrap>section.hero h1:after{transform:scaleX(-1)}
+.wrap>section.hero.compact{box-shadow:0 6px 10px -10px #24190366;border-bottom:1px solid var(--line)}
+.wrap>section.hero.compact h1{font-size:16px}
+.card{border-radius:18px;box-shadow:inset 0 1px var(--glint),var(--lift);margin-top:12px}
+.card-h .t,.sampleBar strong{font-size:15px;color:var(--text);font-weight:700;letter-spacing:.3px}
+#personal .card-h .t,#system .card-h .t,.sampleBar strong{display:inline-flex;align-items:center;gap:8px}
+#personal .card-h .t:before,#system .card-h .t:before,.sampleBar strong:before{content:"";height:15px;width:4px;border-radius:4px;background:var(--accent);box-shadow:inset 0 1px 1px #ffffff50}
+#btnConnect,.sum-more,.pack-health,#wTotals,.rs-summary,.loop-box,#aid .part button{box-shadow:inset 0 1px var(--glint),0 1px 2px #2315060d}
+#personal .card-h{margin-bottom:10px}
+.me-addr .ad{font-weight:600}
+#personal .me-item.hero.dual{position:relative;isolation:isolate;border-radius:15px;box-shadow:inset 0 1px 1px var(--glint),0 3px 5px -4px #32200840;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 11%,var(--panel2)),var(--panel) 58%,var(--panel2))}
+#personal .dual:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--accent);opacity:var(--engrave);-webkit-mask:var(--weave) center top/100% 100% no-repeat;mask:var(--weave) center top/100% 100% no-repeat}
+#personal .hero-col{gap:4px;align-items:stretch}
+#personal .hero-col .l{color:var(--text);font-weight:600}
+#personal .hero-col .v{color:var(--accent2);line-height:1.35;letter-spacing:-.15px;text-align:center}
+#personal .hero-col .v .currency{font-size:11px;letter-spacing:.6px}
+#personal .hero-col .h{opacity:1;line-height:1.5;text-align:center}
+#personal .quotes{margin-top:6px;border-color:var(--line);padding-top:10px}
+.quotes b{font-weight:650}
+#personal .hero-col+.hero-col{box-shadow:inset 1px 0 var(--glint)}
+#personal .detail-block{border:0;margin-top:9px;padding-top:0}
+#personal .kv-list .kv,#system .kvr{border-bottom:1px solid var(--inset-line)}
+#personal .kv-list .k{color:var(--muted)}
+#personal .kv-list .v,#system .kvr .v{color:var(--text);font-weight:650}
+#personal #previewNote{margin-top:12px;background:color-mix(in srgb,var(--danger) 6%,var(--panel));border-left:3px solid var(--danger);border-radius:5px;padding:9px 10px;font-size:12px;font-weight:550;line-height:1.6;color:var(--text);opacity:1}
+.btn,.sum-more,.renew,.paperBtn,#aid .act button,.logBtn,.metricHelp{transition:box-shadow .16s,background-color .16s,transform .16s,filter .16s}
+.me-actions .btn{border-radius:13px;box-shadow:inset 0 1px #ffffff45,inset 0 -2px #0002,0 3px 5px -2px #130d063d;background-image:linear-gradient(#ffffff12,transparent 48%,#00000008)}
+.sum-col{border-radius:14px;box-shadow:inset 0 1px var(--glint);background:linear-gradient(145deg,var(--panel2),var(--panel))}
+.sum-more{border:1px solid var(--line);background:var(--panel);color:var(--accent);font-weight:600}
+#personal .sum-more b{font-size:19px;line-height:1}
+.sum-col .h{opacity:1}
+#pack .pb,.loop-bar{box-shadow:inset 0 2px 5px #201a1022,0 1px var(--glint)}
+#pbFill{background:linear-gradient(180deg,#ffffff19,transparent 45%,#00000009),linear-gradient(90deg,#50946c,#286249);box-shadow:inset 0 2px 1px #ffffff33,inset 0 -2px #0b29152b,1px 0 4px #18472425}
+#pbTxt{text-shadow:0 1px 2px #0003}
+.pack-matrix thead th{box-shadow:inset 0 1px var(--glint)}
+.pack-matrix tbody td:nth-child(2){background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.pack-health{border:1px solid var(--line)}
+#packBalance{font-weight:600}
+.loop-box{border-radius:14px}
+.loop-note{opacity:1}
+dialog[open],#hint{box-shadow:inset 0 1px var(--glint),0 18px 58px #15100642}
+dialog::backdrop,#riskNotice::backdrop{background:#13171969;backdrop-filter:blur(4px)}
+#riskNotice{border-radius:21px;padding:23px;width:min(424px,94vw)}
+#riskNotice h3{display:flex;gap:10px;align-items:center;color:var(--text);font-size:18px}
+#riskNotice h3:before{content:"!";display:grid;place-items:center;border:1.5px solid var(--danger);width:23px;height:23px;flex:none;border-radius:50%;color:var(--danger);font:700 16px/1 system-ui}
+#riskNotice #riskBody{padding:12px 13px;background:color-mix(in srgb,var(--danger) 6%,var(--panel));border-left:3px solid var(--danger);border-radius:6px;line-height:1.7}
+#riskNotice #riskRead{margin-bottom:18px}
+#riskNotice button,#walletBox .btn,#aid .act button{border-radius:11px;min-height:46px;box-shadow:inset 0 1px #ffffff27,0 2px 3px #110d0614}
+#riskNotice .btn-ghost{border-color:var(--accent);color:var(--accent2)}
+#riskNotice button:focus-visible{outline-offset:2px}
+#aid .field{box-shadow:inset 0 2px 4px #0001}
+#aid .intro{color:var(--text)}
+#aid strong,#entryItems b{font-variant-numeric:tabular-nums}
+#bookNote{font-size:12px;line-height:1.55}
+#logList .logBtn{border-color:var(--line)}
+#logList .flowRow b{font-weight:650}
+#entryFoot a,.foot a{color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){
+ .wrap>section.hero:not(.compact){padding:22px 0 12px}
+ .wrap>section.hero:not(.compact) h1{font-size:24px}
+ .card{padding:21px 25px;border-radius:20px;margin-top:17px}
+ .card-h .t,.sampleBar strong{font-size:16px}
+ #personal .hero-col{padding:15px 24px}
+ #personal .hero-col .l{font-size:14px}
+ #personal .hero-col .v{font-size:24px}
+ #personal .hero-col .h,.quotes small,.quotes span{font-size:12px}
+ #personal .quotes{font-size:14px}
+ #personal .kv-list .k,#system .kvr .k{font-size:13px}
+ #personal .kv-list .v,#system .kvr .v{font-size:14px}
+ .me-actions{gap:15px}
+}
+@media(max-width:540px){
+ .wrap>section.hero{padding:12px 0 6px}
+ .card{margin-top:10px;border-radius:16px}
+ .me-actions .btn{font-size:15px}
+ #riskNotice{margin:auto auto 0;width:100%;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+ #riskNotice p{font-size:13px}
+}
+@media(hover:hover){
+ .btn:enabled:hover,.sum-more:hover{filter:brightness(1.05);transform:translateY(-1px)}
+ .paperBtn:hover,.logBtn:hover,.metricHelp:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+}
+.btn:enabled:active,.sum-more:active,#aid .act button:enabled:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #0002;filter:brightness(.97)}
+#personal #previewNote,.hero-col .h,#riskRead{text-wrap:pretty}
+#personal #previewNote{text-wrap:balance}
+#personal .dual .quotes>small{min-height:1.5em}
+#personal .dual .quotes .renewLine{align-items:center}
+.wrap>section.hero h1{white-space:nowrap}
+@media(max-width:365px){
+ .wrap>section.hero h1:before,.wrap>section.hero h1:after{display:none}
+ .wrap>section.hero h1{font-size:18px}
+ #personal .sum-col:not(.rewardCol) .sum-head{flex-direction:column;gap:2px}
+}
+@media(max-width:540px){
+ html[lang=en] .wrap>section.hero h1:before,html[lang=en] .wrap>section.hero h1:after{display:none}
+ html[lang=en] .wrap>section.hero h1{font-size:clamp(15px,4.7vw,19px)}
+ #personal .hero-col .h{text-wrap:balance}
+}
+@supports(grid-template-rows:subgrid){
+ #personal .me-item.hero.dual{grid-template-rows:repeat(4,auto);row-gap:4px}
+ #personal .hero-col{display:grid;grid-template-rows:subgrid;grid-row:1/5}
+ #personal .hero-col .v{align-self:center}
+}
+#themeSeg #lookOpen{font:700 11px/1 Arial,sans-serif;padding-inline:3px}
+#mColor{margin:auto;width:min(440px,94vw);max-height:90dvh;padding:0;color:var(--text);background:var(--panel);border:none;border-radius:18px;overflow:auto;overscroll-behavior:contain}
+#mColor .sheet{border-radius:inherit;padding:18px}
+#mColor strong{font-size:14px}
+#mColor .sw{aspect-ratio:1.35}
+#mColor .lookCards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lookCards button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:9px 6px;cursor:pointer;font:inherit;font-size:13px}
+.lookCards button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent2)}
+.mini{display:flex;flex-direction:column;justify-content:space-between;height:60px;margin:0 auto 8px;padding:7px;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+.mini:before{content:"";display:block;width:52%;height:5px;border-radius:3px;background:var(--accent)}
+.mini i{display:block;height:3px;background:linear-gradient(to right,var(--line) 45%,transparent 45% 68%,var(--muted) 68%);opacity:.8}
+[data-look=classic]>.mini{background:linear-gradient(130deg,var(--panel),var(--panel2));box-shadow:inset 0 1px var(--glint),0 3px 5px #0002;border-radius:8px}
+[data-look=classic]>.mini:before{height:12px;width:100%;background:linear-gradient(to right,var(--accent),var(--line))}
+[data-look=dense]>.mini{border-radius:2px;padding:5px}
+#lookNote{margin:9px 0 14px;min-height:21px}
+html:is([data-look=simple],[data-look=dense]) :is(.card,.topbar,.me-actions .btn,.loop-box,.sum-col,.sum-more,.pack-health,#btnConnect,#wTotals,#personal .dual,#personal .hero-col,#pbFill,#pack .pb){background-image:none;box-shadow:none}
+html:is([data-look=simple],[data-look=dense]) #personal .dual:before,html:is([data-look=simple],[data-look=dense]) .wrap>section.hero h1:before,html:is([data-look=simple],[data-look=dense]) .wrap>section.hero h1:after{display:none}
+html:is([data-look=simple],[data-look=dense]) #pbFill{background:#347351}
+html[data-look=simple] :is(.card,.sum-col,#personal .dual,.me-actions .btn,.pack-matrix){border-radius:9px}
+html[data-look=simple] #personal .dual{background:var(--panel)}
+html[data-look=simple] .sum-col{background:var(--panel)}
+html[data-look=dense] .card{margin-top:7px;padding:10px 12px;border-radius:8px}
+html[data-look=dense] .wrap>section.hero{padding-block:6px}
+html[data-look=dense] #personal .card-h,html[data-look=dense] .card-h{margin-bottom:4px}
+html[data-look=dense] :is(.me-grid,.detail-block,.me-actions,.sampleBar,.sum-wrap,.loop-box,.gloss){margin-top:7px}
+html[data-look=dense] #personal .hero-col{padding-block:6px}
+html[data-look=dense] #personal .dual .quotes{margin-top:0;gap:1px;padding-block:4px}
+html[data-look=dense] :is(.pack-matrix th,.pack-matrix td,#system .kvr){padding-block:5px}
+html[data-look=dense] #personal .kv-list .kv{padding-block:2px}
+html[data-look=dense] .me-actions .btn{min-height:45px;padding-block:7px}
+html[data-look=dense] #personal .sum-col{gap:4px;padding:8px}
+html[data-look=dense] #logList{max-height:59dvh}
+@media(max-width:540px){#mColor{width:100%;margin:auto auto 0;border-radius:20px 20px 0 0}#mColor .sheet{padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+.topbar,.wrap>section.hero{background-color:var(--bg);isolation:isolate}
+.topbar-in>.ctrls{justify-self:end;min-width:0}
+@media(min-width:760px){.topbar-in{padding-inline:14px 22px}.topbar-in>.ctrls{flex-wrap:nowrap}}
+.pack-accounting{margin:0 0 14px;border-radius:10px;border:1px solid var(--line);padding:9px 12px;background:var(--panel2);font-size:12px}
+.pack-accounting>div{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.pack-accounting b{font-size:13px}
+.pack-accounting p{font-size:11px;margin-top:5px;color:var(--muted)}
+#pack .pack-legend{margin-bottom:10px}
+#pack .pack-meter>p{font-size:12px;color:var(--muted);margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style><style id="aidHearts">
+:is(#eqOpen,#eqTitle,#aidTitle,#bookName,#entryTitle,#packHelpTitle,[data-i18n="totalDep"],[data-i18n="totalWit"],[data-i18n="kDep2"],[data-i18n="kWit2"])::before,.sampleBar strong[data-i18n="history"]::before{content:"❤️";display:inline-block;flex:none;line-height:1;font-size:.86em;vertical-align:baseline;margin-inline-end:.3em;width:auto;height:auto;background:none;box-shadow:none}
+.sampleBar strong[data-i18n="history"]::before{margin:0}
+</style><style>
+#mutualFooter{padding:18px 8px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.75;text-wrap:balance}
+#mutualFooter p{margin:3px auto}
+#mutualFooter .mutualWish{font-size:clamp(13px,3.5vw,16px);font-weight:650;color:var(--text)}
+#mutualFooter .mutualRisk{margin:12px auto;color:var(--text);max-width:36em}
+#mutualFooter small{font-size:11px}
+</style><style>
+.roomHead{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px;margin-top:10px}
+.roomHead strong{overflow-wrap:anywhere;text-align:right}
+.roomLine{margin:7px 0 4px;font:700 13px system-ui;font-variant-numeric:tabular-nums}
+.roomTrack{display:flex;position:relative;isolation:isolate;--bar:2em}
+.roomTrack::before{content:"";position:absolute;inset:0 0 auto;height:var(--bar);border-radius:8px;background:#ece5cf;box-shadow:inset 0 1px 3px #0001;z-index:-1}
+.roomTrack i{height:var(--bar);flex:none;border-radius:8px 0 0 8px;background:linear-gradient(90deg,#36835b,#62aa76)}
+.roomTrack i.full{border-radius:8px}
+.roomSpace{flex:1;min-width:0;container:room / inline-size}
+.roomSpace span{display:block;width:max-content;float:right;margin-top:var(--bar);line-height:1.65;color:var(--text);white-space:nowrap}
+@container room (min-width:5.5em){
+ .roomSpace span{float:none;margin:0 auto;line-height:var(--bar);color:#50462c}
+}
+.roomDetails{font-size:12px;line-height:1.65;overflow-wrap:anywhere;margin-bottom:8px}
+#roomEstimate{font-size:13px;overflow-wrap:anywhere;color:var(--text);line-height:1.65;margin:5px 0}
+#roomEstimate b{color:var(--accent)}
+#roomEstimate:empty{display:none}
+</style><style>
+#system .kv-list.kvd .kvr{padding-block:6px;row-gap:0;grid-template-rows:minmax(28px,auto)}
+html[data-look=dense] #system .kv-list.kvd .kvr{padding-block:2px}
+#system .kvr .d[data-i18n],#system #addressRow .d [data-i18n="addressNote"],
+#system #addressCount[data-i18n="addressMinimum"]{display:none}
+#system #addressRow .d{grid-column:2;grid-row:1;justify-self:end}
+#system :is(#participantsLink,#holderLink){display:inline-flex;align-items:center;min-height:28px;font-size:13px;font-weight:600}
+#system .kvr .k{overflow-wrap:anywhere}
+</style></head>
+<body class="noChain">
+
+<style>
+#localPanel{background:#103f40;color:#fbf7eb;padding:9px 12px;font:13px/1.5 system-ui}
+#localPanel>div{display:flex;gap:8px 12px;align-items:center;max-width:910px;margin:auto;flex-wrap:wrap}
+#localPanel strong{color:#ffdf94;letter-spacing:.06em}
+#localPanel select,#localPanel button,#localPanel a{border:1px solid #ffffff48;color:white;background:#ffffff0d;padding:5px 9px;border-radius:8px;font:inherit;cursor:pointer;text-decoration:none}
+#localPanel select{background:#f5fffb;color:#123e3b;font-weight:650}
+#localPanel button:hover,#localPanel a:hover{background:#ffffff26}
+#localBal{font-weight:bold;font-variant-numeric:tabular-nums}#localPanel a{margin-left:auto}
+#localPanel #localReceipt{color:#ffdf94}#localPanel .labTime{margin-top:7px;font-size:12px}
+#localPanel .labTime button{padding:3px 9px}
+#labWarn{color:#ffdda4}#labWarn:empty{display:none}
+@media(max-width:600px){#localPanel>div{gap:5px 7px}#localPanel{font-size:12px}#localPanel .labTime{font-size:11px}#localPanel select,#localPanel a{padding:4px 6px}}
+</style>
+<header class="topbar">
+<section id="localPanel"><div><strong data-i18n="demoTag">界面预览</strong><span data-i18n="demoText">示例数据 · 不连接钱包，不收付款</span></div></section>
+<div class="topbar-in">
+    <img class="brand-logo" alt="Mutual Uniting System" src="/mus-180.png">
+    <div class="brand-name"><b class="cap">MUS</b>ystem</div>
+    <nav class="office-nav" aria-label="页面导航"><a href="#personal" data-i18n="navPersonal">个人统计</a><a href="#pack" data-i18n="navPack">当前包进度</a><a href="#system" data-i18n="navSystem">系统状态</a></nav>
+    <div class="ctrls">
+      <div class="seg" id="langSeg">
+        <button data-lang="zh" class="on">中</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <div class="seg icon" id="themeSeg">
+        <button data-theme="system" class="on" title="跟随系统">◐</button>
+        <button data-theme="light" title="白色">☀</button>
+        <button data-theme="dark" title="深色">☾</button>
+        <button data-theme="paper" title="米黄护眼">▩</button>
+        <button id="lookOpen" data-theme="custom" aria-haspopup="dialog" aria-controls="mColor" title="界面风格与底色">UI</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="banner" id="banner"></div>
+
+  <section class="hero">
+    <h1 data-i18n="heroTitle">MUSystem：个人办公室</h1>
+    <p class="sub" data-i18n="heroSub">基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建</p>
+  </section>
+
+  <!-- ===== 个人数据 ===== -->
+  <section class="card" id="personal">
+    <div class="card-h">
+      <div class="t-wrap">
+        <span class="t" data-i18n="myStats">个人统计数据</span>
+      </div>
+      <button class="btn btn-sm" id="btnConnect" type="button" disabled data-lamp="grey" aria-describedby="accountHint">选择模拟账户</button>
+    </div>
+    <div class="me-addr">
+      <span class="lb" data-i18n="myAddress">我的地址</span>
+      <div><bdi id="ensPrimary" hidden style="font-size:16px;overflow-wrap:anywhere;color:var(--accent)"></bdi></div><span class="ad" style="color:var(--accent)" id="myAddr">选择模拟账户后显示</span><small id="accountHint" role="status"></small>
+    </div>
+
+    <div class="me-grid">
+      <div class="me-item hero dual">
+        <div class="hero-col">
+          <span class="l"><span class="heart-ico">❤️</span><span data-i18n="myQuota">爱心估值（ETH）</span></span>
+          <span class="v" id="u_quota">—<small>ETH</small></span>
+          <div class="quotes"><small id="fxBasis"></small>
+            <div><span>CNY</span><b id="fxCNY">—</b></div>
+            <div><span>BTC</span><b id="fxBTC">—</b></div>
+            <div class="renewLine"><small class="stamp" id="fxStatus"></small><button type="button" class="renew" id="fxReload"></button></div>
+          </div>
+          <span class="h" data-i18n="hQuota">估值不等于可提金额</span>
+        </div>
+        <div class="hero-col">
+          <span class="l"><span class="heart-ico">❤️</span><span data-i18n="musBalance">爱心权益（MUS）</span></span>
+          <span class="v" id="u_mus">—<small>MUS</small></span>
+          <div class="quotes"><small id="quoteBasis"></small>
+            <div><span id="quoteIn"></span><b id="quoteSell">—</b></div>
+            <div><span id="quoteOut"></span><b id="quoteBuy">—</b></div>
+            <div class="renewLine"><small class="stamp" id="quoteStatus"></small><button type="button" class="renew" id="quoteReload"></button></div>
+          </div>
+          <span class="h" data-i18n="hMus">提供爱心援助换得的权益份额，每包单价不同</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-block">
+      <div class="kv-list tight">
+        <div class="kv"><span class="k" data-i18n="kStar">连续参与计数</span><span class="v stars" id="u_star">—</span></div>
+        <div class="kv"><span class="k" data-i18n="firstAid">首次提供援助</span><span class="v" id="u_firstAid">—</span></div>
+        <div class="kv"><span class="k" data-i18n="daysTogether">相伴天数</span><span class="v" id="u_daysTogether">—</span></div>
+        <div class="kv"><span class="k" data-i18n="kMargin">首笔记账基数</span><span class="v" id="u_margin">—</span></div>
+        <div class="kv"><span class="k" data-i18n="firstReturn">首次即时返还（60%）</span><span class="v" id="u_firstReturn">—</span></div>
+        <div class="kv"><span class="k" data-i18n="kPackDep">我在当前包提供的援助</span><span class="v" id="u_packDep">—</span></div>
+        <div class="kv"><span class="k" data-i18n="kPackWit">我在当前包得到的援助</span><span class="v" id="u_packWit">—</span></div>
+        <div class="kv"><span class="k" data-i18n="kRefundLeft">剩余差额权益</span><span class="v" id="u_refund">—</span></div>
+      </div>
+      <div id="wTotals" hidden><div><span data-i18n="wDep"></span><b id="u_totalIn"></b></div><div><span data-i18n="wWit"></span><b id="u_totalOut"></b></div><small data-i18n="wLedger"></small></div><div class="detail-note" id="previewNote" data-i18n="starNote">仅预览界面，不连接钱包或真实合约。</div>
+    </div>
+
+<button class="calc-open" id="eqOpen" aria-haspopup="dialog" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer" data-i18n="eqOpen">打开爱心计算器 · 未来援助预估</button><div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">测试存入</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">测试提取</button></div>
+    <div id="txState" role="status" style="overflow-wrap:anywhere"></div><div class="sampleBar"><strong data-i18n="history">个人援助记录</strong><button class="renew" id="refreshRecords" type="button"></button></div><p id="sampleFlag" role="status"></p><div class="sum-wrap">
+      <div class="sum-col">
+        <div class="sum-head">
+          <span class="l" data-i18n="totalDep">累计存入记账</span>
+          <span class="v" id="u_dep">—</span>
+        </div>
+        <span class="h" data-i18n="hDep">可能包含奖励折算</span>
+        <button class="sum-more" data-detail="depDetail"><span data-i18n="viewDetail">查看明细</span><b>▾</b></button>
+        
+      </div>
+      <div class="sum-col">
+        <div class="sum-head">
+          <span class="l" data-i18n="totalWit">累计提取记账</span>
+          <span class="v" id="u_wit">—</span>
+        </div>
+        <span class="h" data-i18n="hWit">以实际转账核对到账</span>
+        <button class="sum-more" data-detail="witDetail"><span data-i18n="viewDetail">查看明细</span><b>▾</b></button>
+        
+      </div>
+<div class="sum-col rewardCol"><div class="sum-head"><span class="l" data-i18n="rewardLabel"></span><span class="v" id="u_reward">—</span></div><button class="sum-more" data-detail="rewardDetail"><span></span><b>▾</b></button></div></div>
+<div class="gloss">
+      <button class="gloss-t" id="btnGloss"><span data-i18n="glossTitle">名词解释</span><b id="glossArrow">▾</b></button>
+      <div class="gloss-b" id="glossBody" hidden>
+        <div class="g"><b data-i18n="g1t">MUS</b><span data-i18n="g1d">合约记账单位，14 位小数。</span></div>
+        <div class="g"><b data-i18n="g2t">存款价 / 提款价</b><span data-i18n="g2d">分别为存入与提取时每 MUS 的 ETH 报价。</span></div>
+        <div class="g"><b data-i18n="g3t">包</b><span data-i18n="g3d">当前包存满后，系统进入下一包，包号随之递增。</span></div>
+        <div class="g"><b data-i18n="g4t">整包容量 / 剩余容量</b><span data-i18n="g4d">整包容量是当前包可接收的 ETH 总额，剩余容量是当前包还能接收的 ETH 金额。</span></div>
+        <div class="g"><b data-i18n="g5t">个人估值</b><span data-i18n="g5d">仅为查询值，受实际余额与结算规则限制。</span></div>
+        <div class="g"><b data-i18n="g6t">累计返还</b><span data-i18n="g6d">合约的累计返还字段，不代表所有提款。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 三个圆环 ===== -->
+  <section class="card" id="pack" aria-labelledby="packTitle">
+    <div class="card-h">
+      <div class="pack-intro"><div class="progress-heading"><span aria-hidden="true" class="pack-heart">❤️</span><span class="t" id="packTitle" data-i18n="publicStats">当前包进度</span><span id="packCycle" class="pill"></span><span id="packPill" class="pill">—</span></div><p data-i18n="packMotto"></p></div>
+      <button type="button" id="packHelp" class="paperBtn" aria-haspopup="dialog" aria-controls="packInfo"></button>
+    </div>
+    <div class="pack-meter">
+      <p data-i18n="meterBasis" id="meterBasis"></p>
+      <div class="pb" id="packMeter" role="progressbar" aria-labelledby="packTitle packPill" aria-valuemin="0" aria-valuemax="100"><div class="pb-fill" id="pbFill"><strong id="pbTxt">—</strong></div></div>
+      <div class="pack-legend">
+        <div><span data-i18n="soldLabel"></span><b id="soldValue">—</b></div>
+        <span class="pack-size" data-i18n="packSize"></span>
+        <div><span data-i18n="leftLabel"></span><b id="leftValue">—</b></div>
+      </div>
+    </div>
+    <div class="pack-accounting">
+      <div><span data-i18n="packBook"></span><b id="packBook">—</b></div>
+      <div><span data-i18n="packCash"></span><b id="packCash">—</b></div>
+      <p data-i18n="packDistinction"></p>
+    </div>
+    <table class="pack-matrix">
+      <thead><tr><th scope="col" data-i18n="packField"></th>
+      <th scope="col"><b id="p_tag"></b></th>
+      <th scope="col"><b id="n_tag"></b><span data-i18n="packModel"></span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-i18n="fSell"></th><td id="p_sell">—</td><td id="n_sell">—</td></tr>
+        <tr><th scope="row" data-i18n="fBuy"></th><td id="p_buy">—</td><td id="n_buy">—</td></tr>
+        <tr><th scope="row" data-i18n="capacityFull"></th><td id="p_cap">—</td><td id="n_cap">—</td></tr>
+        <tr><th scope="row" data-i18n="fMaxDep"></th><td id="p_maxdep">—</td><td id="n_maxdep">—</td></tr>
+      </tbody>
+    </table>
+    <p class="pack-note" id="modelNote"></p>
+    <div class="pack-health"><span id="packBalance"></span><div class="rs-action"><div class="rs-live"><a href="#system" id="packStatus"></a><b id="packTimer" hidden></b></div><button class="paperBtn rs-help" type="button" aria-haspopup="dialog" aria-controls="restartInfo"></button></div></div>
+    <div class="pack-meta"><span id="sync" role="status"></span><button type="button" class="renew" id="packReload"></button></div>
+  </section>
+<style>
+#riskNotice{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:21px;width:min(410px,93vw);max-height:88dvh;overflow:auto}
+#riskNotice::backdrop{background:#16130e77}
+body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasis,body.noChain #quoteIn,body.noChain #quoteSell,body.noChain #quoteOut,body.noChain #quoteBuy,body.noChain #quoteStatus{display:none!important}
+#entryMeta,#txState,#sampleFlag{overflow-wrap:anywhere}
+#aid #txInfo,#txState:not(:empty){margin:10px 0;font-size:14px;line-height:1.5}
+#aid button:disabled{opacity:.55;cursor:default}
+#riskNotice h3{color:var(--accent)}
+#riskNotice p{font-size:14px;margin:13px 0;line-height:1.7}
+#riskNotice button{width:100%}
+@media(max-width:540px){#riskNotice{margin:auto auto 0;width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+</style>
+
+
+<dialog id="metricInfo" aria-labelledby="metricTitle"><div class="renewLine"><h3 id="metricTitle"></h3><button type="button" class="renew" id="metricReload"></button></div><output class="renewMessage" role="status" hidden></output><strong id="metricNumber"></strong><small id="metricBlock"></small><p id="metricText"></p><form method="dialog"><button class="btn btn-primary" data-i18n="closeEntry">关闭</button></form></dialog>
+<dialog id="restartInfo" aria-labelledby="restartTitle">
+<form class="rs-top" method="dialog"><h3 id="restartTitle" data-i18n="restartTitle"></h3><div class="renewPair"><button type="button" class="renew" id="restartReload"></button><button id="rsClose" autofocus>×</button></div></form><output class="renewMessage" role="status" hidden></output>
+<div class="rs-summary"><strong id="restartSummary"></strong><span id="restartEta"></span><div class="rs-times" id="dialogRsTimes" hidden><div><span data-i18n="startLabel"></span><b id="dialogRsStart"></b></div><div><span data-i18n="endLabel"></span><b id="dialogRsEnd"></b></div><div><span data-i18n="elapsedLabel"></span><b id="dialogRsElapsed"></b></div></div></div>
+<small id="restartSource"></small>
+<div class="rs-key"><h4 data-i18n="lampKey"></h4><div data-lamp="green" data-i18n="lampgreen"></div><div data-lamp="yellow" data-i18n="lampyellow"></div><div data-lamp="red" data-i18n="lampred"></div><div data-lamp="grey" data-i18n="lampgrey"></div></div><p data-i18n="restartWhy"></p><p data-i18n="restartHow"></p>
+<form method="dialog"><button class="btn btn-primary" data-i18n="closeEntry">关闭</button></form>
+</dialog>
+<dialog id="packInfo" aria-labelledby="packHelpTitle">
+    <div class="renewLine"><h3 id="packHelpTitle" data-i18n="intentTitle"></h3><button type="button" class="renew" id="infoReload"></button></div><output class="renewMessage" role="status" hidden></output>
+    <p data-i18n="intentBody"></p>
+    <h4 data-i18n="packExplain"></h4>
+    <p data-i18n="packRule"></p>
+    <div id="packValues"></div>
+    <p data-i18n="packRisk"></p>
+    <form method="dialog"><button class="btn btn-primary" data-i18n="closeEntry">关闭</button></form>
+  </dialog>
+
+  <!-- ===== 合约详情 ===== -->
+  <section class="card" id="system">
+    <div class="card-h">
+      <span class="t" data-i18n="detail">合约公共统计数据</span>
+      <button type="button" class="renew" id="btnRefresh"></button>
+    </div>
+    <div class="kv-list kvd">
+      <div class="kvr"><span class="k" data-i18n="kBal2">当前合约余额</span><span class="v" id="k_bal">—</span><span class="d" data-i18n="kBal2D">合约地址上现存的 ETH</span></div>
+      <div class="kvr"><span class="k" data-i18n="kRefund2">初始存款返还金额</span><span class="v" id="k_refund">—</span><span class="d" data-i18n="kRefund2D">已扣除后续提款中的抵扣部分。</span></div>
+      <div class="kvr"><span class="k" data-i18n="kDep2">存入记账总额</span><span class="v" id="k_dep">—</span><span class="d" data-i18n="kDep2D">可能含奖励折算</span></div>
+      <div class="kvr"><span class="k" data-i18n="kWit2">整体取款</span><span class="v" id="k_wit">—</span><span class="d" data-i18n="kWit2D">合约提款记账总额</span></div>
+      <div class="kvr"><span class="k" data-i18n="kDsp2">核算值 DSP</span><span class="v" id="k_dsp">—</span><span class="d" data-i18n="kDsp2D">合约内部指标，不代表独立托管</span></div>
+      <div class="kvr" id="addressRow"><span class="k" id="addressTitle" data-i18n="addressTitle"></span><span class="v" id="addressCount" data-i18n="addressMinimum"></span><span class="d"><span data-i18n="addressNote"></span><a id="participantsLink" href="#personal" target="_blank" rel="noopener noreferrer" aria-labelledby="addressTitle participantsLink" data-i18n="viewOnChain">链上查看 ↗</a></span><button type="button" class="paperBtn metricHelp" id="addressHelp" aria-haspopup="dialog" aria-controls="metricInfo" aria-labelledby="addressCount addressTitle"></button></div>
+      <div class="kvr"><span class="k" data-i18n="kHolders">合约记录</span><span class="v"><a id="holderLink" href="#" target="_blank" rel="noopener" data-i18n="viewOnChain">链上查看 ↗</a></span><span class="d" data-i18n="kHoldersD">地址数量不等于人数</span></div>
+    </div>
+
+    <div class="loop-box">
+      <div class="loop-h">
+        <span class="lt" data-i18n="loopTitle">周期与重启状态</span>
+        <div class="renewPair"><span class="pill" id="loopCycle">—</span><button type="button" class="renew" id="loopReload"></button></div>
+      </div>
+      <div class="ratioLine"><span data-i18n="ratioTitle"></span><b id="loopPct">—</b></div><div class="loop-bar"><div class="loop-fill" id="loopFill"></div></div>
+      <div class="loop-kv">
+        <div class="lk"><span class="k" data-i18n="loopBal">当前合约余额</span><span class="v" id="loopBal">—</span></div>
+        <div class="lk"><span class="k" data-i18n="loopNeed">核算值 DSP</span><span class="v" id="loopNeed">—</span></div>
+        <div class="lk"><span class="k" data-i18n="loopGap">余额 − DSP</span><span class="v" id="loopGap">—</span></div>
+        <div class="lk"><span class="k" data-i18n="loopEta">等待计时</span><span class="v" id="loopEta">—</span></div>
+      </div>
+      <div class="loop-state rs-action"><span id="loopState">—</span><button class="paperBtn rs-help" type="button" aria-haspopup="dialog" aria-controls="restartInfo"></button></div><div class="rs-times" id="rsTimes" hidden><div><span data-i18n="startLabel"></span><b id="rsStart"></b></div><div><span data-i18n="endLabel"></span><b id="rsEnd"></b></div><div><span data-i18n="elapsedLabel"></span><b id="rsElapsed"></b></div></div>
+      <div class="loop-note" data-i18n="loopNote">进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。</div>
+    </div>
+    <div class="note">
+      <span data-i18n="note1">界面预览。报价和账面奖励不保证兑付，可能损失未收回资金。</span>
+      <br>
+      
+</div>
+  </section>
+
+
+
+  <footer class="foot" id="mutualFooter">
+  <p class="mutualWish"><span aria-hidden="true">❤️</span> <span data-i18n="mutualWish">今天帮助别人，明天也愿有人向你伸出援手。</span></p>
+  <p data-i18n="mutualChoice">互助出于自愿，量力而行，尊重每个人的选择。</p>
+  <p class="mutualRisk" data-i18n="mutualRisk">互助是愿望，不保证兑付。合约余额不足时，未收回的资金可能全部损失。</p>
+  <p data-i18n="foot1">Mutual Uniting System · 互助联合系统</p>
+  <small data-i18n="foot2"></small>
+</footer>
+</div>
+
+<!-- ===== 自定义底色弹窗 ===== -->
+<dialog id="mColor" aria-labelledby="lookTitle">
+  <div class="sheet">
+    <div class="sheet-h"><span class="t" id="lookTitle" data-i18n="lookTitle">界面风格与底色</span><button class="x" id="lookCancel" aria-label="取消">×</button></div>
+    <div class="lookCards">
+      <button data-look="classic"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleClassic">立体</b></button>
+      <button data-look="simple"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleSimple">简洁</b></button>
+      <button data-look="dense"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b data-i18n="styleDense">紧凑</b></button>
+    </div>
+    <p id="lookNote" class="sw-note" aria-live="polite"></p>
+    <strong data-i18n="colorTitle">自定义底色</strong>
+    <div class="sw-note" data-i18n="keepColor">只选风格会保留当前颜色。</div>
+    <div class="swatches" id="swatches">
+      <button class="sw" data-bg="#f7efd2" title="米黄"></button>
+      <button class="sw" data-bg="#f2dfa0" title="浅黄"></button>
+      <button class="sw" data-bg="#e8c96a" title="深黄"></button>
+      <button class="sw" data-bg="#3a3116" title="暗黄"></button>
+      <button class="sw" data-bg="#dfe9f6" title="淡蓝"></button>
+      <button class="sw" data-bg="#e2f0e0" title="淡绿"></button>
+    </div>
+    <div class="color-row">
+      <input type="color" id="customColor" value="#f7efd2" aria-label="自定义底色" />
+      <span class="hexlab" id="hexLab">#f7efd2</span>
+    </div>
+    <button class="btn btn-primary" id="btnApplyColor" data-i18n="saveStyle">保存外观</button>
+  </div>
+</dialog>
+
+<dialog id="eqChart" aria-labelledby="eqTitle">
+<style>
+#eqChart{width:min(94vw,490px);max-width:none;max-height:94dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:0;font-size:14px;text-align:left;box-shadow:0 20px 60px #0003}
+#eqChart::backdrop{background:#14130877}
+#eqChart form,#eqChart .eqLine{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#eqChart form{background:var(--panel2);padding:10px 17px;border-bottom:1px solid var(--line);margin:0;font-size:17px}
+#eqChart button{color:inherit;cursor:pointer}
+#eqChart .eqBody{padding:15px 18px;display:grid;gap:10px}
+#eqChart label{font-weight:600}
+#eqChart small{display:block;font-size:12px;line-height:1.55;color:var(--muted)}
+#eqChart .eqMoney{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px;max-width:55%;font-weight:600;font-size:13px}
+#eqChart #eqInput{margin:0;min-width:0;width:104px;color:var(--text);font:600 18px inherit;font-size:18px;text-align:right;background:none;border:0;padding:0}
+#eqChart input[type=range]{width:100%;margin:0;accent-color:var(--accent);height:22px;padding:0}
+#eqQuick{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#eqQuick button{background:var(--panel);border:1px solid var(--line);padding:7px 0;font-size:12px;font-weight:600;border-radius:8px}
+#eqQuick button:disabled{opacity:.5}
+#eqChart #eqQuick button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--panel2)}
+#eqChart #eqBars{height:126px;display:flex;gap:4px;align-items:stretch;background:repeating-linear-gradient(to top,transparent 0 28px,var(--line) 29px,transparent 30px);background-position:0 -6px}
+#eqChart #eqBars button{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:0;border:0;background:none;font-size:11px;font-variant-numeric:tabular-nums}
+#eqChart #eqBars i{border-radius:5px 5px 0 0;background:var(--accent);width:64%;opacity:.38;min-height:2px}
+#eqChart #eqBars em{font:inherit;line-height:20px}
+#eqChart #eqBars button[aria-pressed=true]{color:var(--accent);font-weight:700}
+#eqChart #eqBars button[aria-pressed=true] i{opacity:1}
+#eqChart .eqTotal{text-align:center;border:1px solid var(--line);border-radius:13px;background:var(--panel2);padding:10px}
+#eqResult{font-size:24px;line-height:1.5;display:block;color:var(--accent)}
+#eqAt{color:var(--accent);font-weight:700}
+#eqStart{text-align:right}
+@media(max-width:420px){#eqChart .eqBody{padding:12px 13px;gap:8px}#eqChart #eqBars button{font-size:10px}}
+#eqChart{margin:auto}#eqChart form .leave{background:var(--panel);border-radius:50%;border:1px solid var(--line);width:30px;height:30px;font:20px/1 sans-serif;display:grid;place-items:center}#eqChart form .leave:focus-visible{outline:1px solid var(--accent)}#eqChart #eqBars{background-position:0 8px}#eqChart #eqBars{display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));height:auto;background:none;gap:4px}
+#eqChart #eqBars button{position:relative;isolation:isolate;overflow:hidden;min-height:36px;border:1px solid var(--line);border-radius:5px;justify-content:center;padding:2px 1px;gap:0;line-height:13px;background:var(--panel2);font-size:11px}
+#eqChart #eqBars button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#eqChart #eqBars i{position:absolute;inset:0 auto 0 0;background:#46a56a;opacity:.34!important;z-index:-1;border-radius:0}
+#eqChart #eqBars em{font-size:11px;line-height:15px}
+#eqChart #eqBars span{font-size:10px}
+#eqChart form{display:grid;grid-template-columns:32px 1fr 32px;text-align:center}
+#eqChart .eqLine{justify-content:center;gap:10px}
+#eqStart,#eqAxis,#eqLegend,#eqWait,#eqMore{text-align:center}
+#eqMore{margin-top:10px;font-weight:600}
+#eqChart .eqLine.eqDestination{margin-top:10px;align-items:baseline;white-space:nowrap;gap:7px;line-height:1.5;font-size:clamp(12px,3.6vw,14px)}
+#eqWait,#eqAt{margin:0;font-size:inherit;line-height:inherit}
+#eqChart #eqBars button:focus:not(:focus-visible){outline:none}
+#eqChart #eqBars button:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+#eqChart .eqTotal{background:none;border:none;padding:10px 0}
+#eqResult{color:var(--text);font-size:27px}
+#eqChart #eqInput{text-align:center}
+#eqChart #eqAxis{font-size:12px}
+
+#eqTrend{border-radius:12px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+#eqTrend summary{list-style:none;cursor:pointer;display:flex;gap:7px;align-items:center;justify-content:center;min-height:40px;font-size:13px;font-weight:600}
+#eqTrend summary::-webkit-details-marker{display:none}
+#eqTrend summary::after{content:"";width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:translateY(-2px) rotate(45deg);margin-left:4px}
+#eqTrend[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#eqTrend summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#trendPanel{padding:10px 8px;background:var(--panel);text-align:center;border-top:1px solid var(--line)}
+#trendBars{display:flex;justify-content:space-evenly;align-items:end;gap:2px;margin:8px 0;background:linear-gradient(var(--line),var(--line)) left bottom 19px/100% 1px no-repeat}
+#trendBars:empty{display:none}
+#trendBars div{min-width:0;flex:1;display:grid;justify-items:center;gap:3px;font-size:clamp(9px,2.7vw,12px);font-variant-numeric:tabular-nums}
+#trendBars i{width:58%;max-width:40px;background:var(--accent);opacity:.48;border-radius:4px 4px 0 0}
+#trendBars div:last-child i{opacity:1}
+#trendBars div:last-child{color:var(--accent);font-weight:700}
+#trendBars span{line-height:17px}
+#eqChart form{position:sticky;top:0;z-index:3}
+</style>
+<form method="dialog"><span aria-hidden="true"></span><strong id="eqTitle"></strong><button class="leave" aria-label="关闭 / Close">×</button></form>
+<div class="eqBody">
+<div class="eqLine"><label for="eqInput" id="eqAmt"></label><div class="eqMoney"><input id="eqInput" inputmode="decimal" maxlength="25" value="1">ETH</div></div>
+<small id="eqStart"></small>
+<div id="eqMore"></div><div id="eqQuick"></div>
+<input type="range" id="eqMoneyRange" min="0" max="1000" aria-labelledby="eqAmt">
+<div class="eqLine eqDestination"><label for="eqSpan" id="eqWait"></label><b id="eqAt"></b></div>
+<input id="eqSpan" type="range" min="0" max="5" value="3">
+<div class="eqLine"><small id="eqAxis"></small></div>
+<div id="eqBars"></div><small id="eqLegend"></small>
+<div class="eqTotal" aria-live="polite"><small id="eqTarget"></small><strong id="eqResult">—</strong><small id="eqFx"></small></div>
+<details id="eqTrend">
+<summary><span aria-hidden="true">📊</span> <span id="trendLabel"></span></summary>
+<div id="trendPanel"><small id="trendCaption"></small><div id="trendBars" role="list" aria-labelledby="trendCaption"></div><small id="trendWarning"></small></div>
+</details>
+<small id="eqCash"></small><small id="eqNote"></small></div></dialog><dialog id="aid" aria-labelledby="aidTitle" aria-describedby="aidIntro">
+<div class="ah"><h2 id="aidTitle"></h2><span class="chip" id="aidBadge"></span><button type="button" class="leave" id="aidClose">×</button></div>
+<div class="inside"><div class="intro" id="aidIntro"></div><div id="aidContent"></div></div>
+</dialog>
+<dialog id="book" aria-labelledby="bookName">
+<header><h3 id="bookName"></h3><button id="bookClose" autofocus>×</button></header>
+<p id="bookNote"></p><div id="logList"></div><button id="bookSample" class="btn btn-primary"></button>
+</dialog><output class="renewMessage" role="status" hidden></output><aside id="hint" popover></aside><dialog id="entry" aria-labelledby="entryTitle"><h3 id="entryTitle"></h3><p id="entryMeta"></p><div id="entryItems"></div><p id="entryFoot"></p><form method="dialog"><button class="btn btn-primary" data-i18n="closeEntry">关闭</button></form></dialog><script>
+
+
+/* ================= 文案 ================= */
+const I18N={"zh":{"myAddress":"我的地址","myQuota":"个人查询估值","musBalance":"爱心权益（MUS）","totalDep":"累计存入记账","totalWit":"累计提取记账","myStats":"个人统计数据","viewDetail":"查看明细","hQuota":"估值不等于可提金额","hMus":"提供爱心援助换得的权益份额，每包单价不同","hDep":"可能包含奖励折算","hWit":"以实际转账核对到账","glossTitle":"名词解释","kStar":"连续参与计数","kMargin":"首笔记账基数","kPackDep":"我在当前包提供的援助","kPackWit":"我在当前包得到的援助","kRefundLeft":"剩余差额权益","starNote":"仅预览界面，不连接钱包或真实合约。","g1t":"MUS","g1d":"合约记账单位，14 位小数。","g2t":"存款价 / 提款价","g2d":"分别为存入与提取时每 MUS 的 ETH 报价。","g3t":"包","g3d":"当前包存满后，系统进入下一包，包号随之递增。","g4t":"整包容量 / 剩余容量","g4d":"整包容量是当前包可接收的 ETH 总额，剩余容量是当前包还能接收的 ETH 金额。","g5t":"个人估值","g5d":"仅为查询值，受实际余额与结算规则限制。","g6t":"累计返还","g6d":"合约的累计返还字段，不代表所有提款。","publicStats":"当前包进度","curPack":"当前包","nextPack":"下一包 · 公式推算","fNum":"包编号","fPct":"包进度","fTok":"剩余 MUS","fCap":"包容积","fMaxDep":"剩余容量","fSell":"存入价 / MUS","fBuy":"回购价 / MUS","detail":"合约公共统计数据","refresh":"刷新","kBal2":"当前合约余额","kBal2D":"合约地址上现存的 ETH","kRefund2":"初始存款返还金额","kRefund2D":"已扣除后续提款中的抵扣部分。","kDep2":"存入记账总额","kDep2D":"可能含奖励折算","kWit2":"整体取款","kWit2D":"合约提款记账总额","kDsp2":"核算值 DSP","kDsp2D":"合约内部指标，不代表独立托管","kHolders":"合约记录","kHoldersD":"地址数量不等于人数","viewOnChain":"链上查看 ↗","loopTitle":"周期与重启状态","loopBal":"当前合约余额","loopNeed":"核算值 DSP","loopGap":"余额 − DSP","loopEta":"等待计时","loopNote":"进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。","note1":"界面预览。报价和账面奖励不保证兑付，可能损失未收回资金。","note2":"合约地址：","heroTitle":"MUSystem：个人办公室","heroSub":"基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建","foot1":"Mutual Uniting System · 互助联合系统","foot2":"下一包按正常换包公式推算，重启时不适用。","colorTitle":"自定义底色","applyColor":"应用这个底色","colorNote":"选一个底色，面板、文字、边框会按明暗自动配好，不用逐项调。","depView":"提供援助记录","witView":"得到援助记录"},"en":{"myAddress":"Address","myQuota":"Account estimate","musBalance":"Love Equity (MUS)","totalDep":"Deposit ledger","totalWit":"Withdrawal ledger","myStats":"My statistics","viewDetail":"View details","hQuota":"Not a payout promise","hMus":"Equity earned by giving help, priced per pack","hDep":"May include reward credits","hWit":"Check transfers for receipts","glossTitle":"Glossary","kStar":"Participation count","kMargin":"First credited amount","kPackDep":"My aid given in this pack","kPackWit":"Aid received in this pack","kRefundLeft":"Remaining disparity","starNote":"Real 界面预览 transactions. Check the amount and contract. Funds can be lost.","g1t":"MUS","g1d":"Accounting unit with 14 decimals.","g2t":"Deposit / withdraw price","g2d":"ETH per MUS on entry and exit.","g3t":"Pack","g3d":"When the current pack fills, the next pack opens and the pack number increases.","g4t":"Capacity / remaining","g4d":"The ETH a pack can accept, and how much of it is still unfilled.","g5t":"Account estimate","g5d":"Subject to balance and settlement rules.","g6t":"Total returned","g6d":"Contract refund total, distinct from withdrawals.","publicStats":"Current pack","curPack":"This pack","nextPack":"Next · model","fNum":"Pack no.","fPct":"Progress","fTok":"Remaining MUS","fCap":"Capacity","fMaxDep":"Remaining capacity","fSell":"Entry / MUS","fBuy":"Buyback / MUS","detail":"Contract statistics","refresh":"Refresh","kBal2":"Current contract balance","kBal2D":"ETH currently held by the contract","kRefund2":"Initial returns to participants","kRefund2D":"Total initial deposits already returned","kDep2":"Credited deposits","kDep2D":"May include reward credits","kWit2":"Total withdrawals","kWit2D":"Withdrawal ledger total","kDsp2":"DSP","kDsp2D":"Internal metric, not segregated funds","kHolders":"Contract","kHoldersD":"Addresses are not people","viewOnChain":"View on chain ↗","loopTitle":"Cycle and restart","loopBal":"Current contract balance","loopNeed":"DSP","loopGap":"Balance − DSP","loopEta":"Waiting time","loopNote":"Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.","note1":"界面预览. Unrecovered funds are at risk.","note2":"Contract: ","heroTitle":"MUSystem: Personal Office","heroSub":"Based on Sergey Mavro’s MMM algorithm","foot1":"Mutual Uniting System","foot2":"Next pack assumes normal progression without restart.","colorTitle":"Custom background","applyColor":"Apply this color","colorNote":"Pick a background; panels, text and borders adapt to its lightness automatically.","depView":"Deposit records","witView":"Withdrawal records"}};
+let lang = "zh";
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
+
+/* ================= 主题 ================= */
+const mq = window.matchMedia("(prefers-color-scheme: light)");
+let themeMode = "paper";
+let customBg = "#f7efd2";
+
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+function hexToRgb(hex){
+  let h = hex.replace("#", "");
+  if(h.length === 3) h = h.split("").map(c => c + c).join("");
+  return { r: parseInt(h.slice(0,2),16), g: parseInt(h.slice(2,4),16), b: parseInt(h.slice(4,6),16) };
+}
+function rgbToHsl(r, g, b){
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r,g,b), min = Math.min(r,g,b);
+  let h = 0, s = 0;
+  const l = (max + min) / 2;
+  if(max !== min){
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if(max === r) h = ((g - b) / d + (g < b ? 6 : 0));
+    else if(max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return { h, s: s * 100, l: l * 100 };
+}
+function hsl(h, s, l){
+  return "hsl(" + Math.round(h) + " " + Math.round(clamp(s,0,100)) + "% " + Math.round(clamp(l,0,100)) + "%)";
+}
+
+/* 按所选底色推导整套变量：明暗自动适配 */
+function applyCustomBg(hex){
+  const { r, g, b } = hexToRgb(hex);
+  const { h, s, l } = rgbToHsl(r, g, b);
+  const dark = l < 48;
+  const root = document.documentElement;
+  const set = (k, v) => root.style.setProperty(k, v);
+
+  set("--bg", hex);
+  set("--panel", hsl(h, s * (dark ? .82 : .55), dark ? l + 5 : l + 8));
+  set("--panel2", hsl(h, s * (dark ? .78 : .50), dark ? l + 9 : l + 3));
+  set("--line", hsl(h, s * .55, dark ? l + 15 : l - 13));
+  set("--text", dark ? hsl(h, 45, 93) : hsl(h, 38, 13));
+  set("--muted", dark ? hsl(h, 22, 68) : hsl(h, 20, 40));
+  set("--ring-track", dark ? hsl(h, s * .5, l + 11) : hsl(h, s * .45, l - 9));
+  set("--accent", dark ? hsl(h, 78, 68) : hsl(215, 72, 42));
+  set("--accent2", dark ? hsl(h, 72, 58) : hsl(215, 74, 34));
+  set("--green", dark ? "#4cc46a" : "#2f8f3f");
+  set("--warn", dark ? "#e0a92e" : "#9a6a10");
+  set("--danger", dark ? "#ef6b62" : "#b8382c");
+  set("--shadow", dark ? "0 1px 3px rgba(0,0,0,.45)" : "0 1px 3px rgba(60,45,15,.12)");
+  set("--on-accent", dark ? hsl(h, 45, 12) : "#ffffff");
+}
+
+let lookMode="classic",beforeLook=null
+function applyTheme(){
+  const root = document.documentElement;
+  root.dataset.look=lookMode
+  let effective = themeMode;
+  if(themeMode === "system") effective = mq.matches ? "light" : "dark";
+
+  if(themeMode === "custom"){
+    applyCustomBg(customBg);
+    root.setAttribute("data-theme", "custom");
+  }else{
+    const stickyTop=root.style.getPropertyValue('--headH')
+    root.removeAttribute("style");
+    if(stickyTop)root.style.setProperty('--headH',stickyTop)
+    root.setAttribute("data-theme", effective);
+  }
+  document.querySelectorAll("#themeSeg button").forEach(b => {
+    b.classList.toggle("on", b.dataset.theme === themeMode);
+  });
+  if(beforeLook)return
+  try{
+    localStorage.setItem("mus_preview_look",lookMode)
+    localStorage.setItem("mus_preview_theme", themeMode);
+    localStorage.setItem("mus_preview_bg", customBg);
+  }catch(e){}
+}
+
+mq.addEventListener("change", () => { if(themeMode === "system") applyTheme(); });
+
+try{
+  themeMode = localStorage.getItem("mus_preview_theme") || "paper";
+  const savedLook=localStorage.getItem("mus_preview_look")
+  if(['classic','simple','dense'].includes(savedLook))lookMode=savedLook
+  customBg = localStorage.getItem("mus_preview_bg") || "#f7efd2";
+}catch(e){}
+
+document.querySelectorAll("#themeSeg button").forEach(b => {
+  b.onclick = () => {
+    if(b.id==="lookOpen"){
+      beforeLook={lookMode,themeMode,customBg}
+      paintSwatches()
+      document.getElementById('mColor').showModal()
+      return
+    }
+    themeMode = b.dataset.theme;
+    applyTheme();
+  };
+});
+
+/* 色板 */
+const swEls = [...document.querySelectorAll(".sw")];
+swEls.forEach(el => { el.style.background = el.dataset.bg; });
+function paintSwatches(){
+  document.getElementById("customColor").value = customBg;
+  document.getElementById("hexLab").textContent = customBg.toUpperCase();
+  swEls.forEach(el => {
+    const on=themeMode==='custom'&&el.dataset.bg.toLowerCase()===customBg.toLowerCase()
+    el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on))
+  })
+  document.querySelectorAll('.lookCards button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===lookMode)))
+  const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.']}
+  document.getElementById('lookNote').textContent=copy[lookMode][lang==='en'?1:0]
+}
+document.querySelectorAll('.lookCards button').forEach(b=>b.onclick=()=>{
+  lookMode=b.dataset.look;applyTheme();paintSwatches()
+})
+const lookSheet=document.getElementById('mColor')
+function discardLook(){
+  if(beforeLook){({lookMode,themeMode,customBg}=beforeLook);beforeLook=null;applyTheme()}
+  lookSheet.close()
+}
+document.getElementById('lookCancel').onclick=discardLook
+lookSheet.oncancel=e=>{e.preventDefault();discardLook()}
+lookSheet.onclick=e=>{if(e.target===lookSheet)discardLook()}
+swEls.forEach(el => {
+  el.onclick = () => { themeMode='custom';customBg = el.dataset.bg;applyTheme();paintSwatches(); };
+});
+document.getElementById("customColor").addEventListener("input", e => {
+  themeMode='custom';customBg = e.target.value;applyTheme();paintSwatches();
+});
+document.getElementById("btnApplyColor").onclick = () => {
+  beforeLook=null
+  applyTheme();
+  lookSheet.close()
+};
+applyTheme();
+
+/* ================= 名词解释（折叠） ================= */
+const glossBtn = document.getElementById("btnGloss");
+const glossBody = document.getElementById("glossBody");
+glossBtn.addEventListener("click", () => {
+  const open = glossBody.hidden;
+  glossBody.hidden = !open;
+  glossBtn.classList.toggle("on", open);
+});
+
+/* ================= 我的记录（折叠） ================= */
+
+function fitBrand(){
+  const el = document.querySelector(".brand-name");
+  if(!el) return;
+  const bar = el.closest(".topbar-in");
+  const logoEl = bar && bar.querySelector(".brand-logo");
+  const ctrls = bar && bar.querySelector(".ctrls");
+  if(!bar || !logoEl || !ctrls) return;
+  el.style.fontSize = "";
+  const cs = getComputedStyle(bar);
+  const gap = parseFloat(cs.columnGap || cs.gap) || 7;
+  const avail = bar.clientWidth
+    - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+    - logoEl.getBoundingClientRect().width
+    - ctrls.getBoundingClientRect().width
+    - gap * 2;
+  let size = innerWidth>=380?17:15, guard = 0;
+  el.style.fontSize = size + "px";
+  while(el.scrollWidth > avail && size > 10 && guard < 40){
+    size -= 0.25;
+    el.style.fontSize = size.toFixed(2) + "px";
+    guard++;
+  }
+}
+
+window.addEventListener("resize", () => {  fitBrand(); });
+document.querySelectorAll("#langSeg button").forEach(b => {
+  b.onclick = () => { lang = b.dataset.lang; applyLang(); };
+});
+try{ lang = localStorage.getItem("mus_preview_lang") || "zh"; }catch(e){}
+
+/* ================= 工具 ================= */
+const $ = id => document.getElementById(id);
+function openM(id){ $(id).classList.add("on"); }
+function closeM(id){ $(id).classList.remove("on"); }
+document.querySelectorAll("[data-close]").forEach(b => { b.onclick = () => closeM(b.dataset.close); });
+document.querySelectorAll(".mask").forEach(m => { m.onclick = e => { if(e.target === m) m.classList.remove("on"); }; });
+
+const contract="DEMO",unit=10n**14n,cap=50n*unit
+const scan='',fallback={block:'0x0',raw:'0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011c37937e08000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b1a2bc2ec50000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'}
+const labels={
+ lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],
+ keepColor:['只选风格会保留当前颜色。','Your color stays the same unless you pick a new one.'],saveStyle:['保存外观','Save appearance'],
+navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
+firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
+riskTitle:['模拟账户读取确认与风险提示','Wallet access and risks'],
+riskBody:['仅限 界面预览 独立测试模拟账户。请勿使用真实资产。地址、金额与测试交易公开，测试记录不迁移。','界面预览 test wallets only. No real assets. Addresses, amounts and tests are public. No migration.'],
+mutualWish:['今天帮助别人，明天也愿有人向你伸出援手。','Help someone today. May someone lend you a hand tomorrow.'],
+mutualChoice:['互助出于自愿，量力而行，尊重每个人的选择。','Help freely, within your means, and respect each person’s choice.'],
+mutualRisk:['互助是愿望，不保证兑付。合约余额不足时，未收回的资金可能全部损失。','Mutual aid is an aspiration. Payouts are not guaranteed. Insufficient funds may mean losing all unrecovered contributions.'],
+eqOpen:['打开爱心计算器 · 未来援助预估','Open calculator · Aid estimate'],riskRead:['正式站曾收到 外部钱包 风险警告。遇到警告请取消。连接只读地址，测试交易须另行确认。','The original site received a 外部钱包 warning. Cancel on warnings. Connection reads your address. Test transactions require separate confirmation.'],
+riskAllow:['同意读取模拟账户地址','Allow address access'],
+riskDismiss:['仅浏览，不选择模拟账户','Browse without connecting'],
+heroSub:['基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建','Based on Sergey Mavro’s MMM algorithm'],
+connect:['选择模拟账户','Connect wallet'],myAddress:['我的地址','My address'],myQuota:['个人查询估值','Account estimate'],hQuota:['估值不等于可提金额','Not a payout promise'],kStar:['连续参与计数','Participation count'],kMargin:['首次返还计算基数','First refund basis'],firstReturn:['首次即时返还（60%）','Initial refund (60%)'],kRefundLeft:['差额记账余量','Disparity ledger'],starNote:['仅预览界面，不连接钱包或真实合约。','界面预览 · Virtual ETH · Local simulation only.'],
+depView:['测试存入','Test deposit'],witView:['测试提取','Test withdrawal'],totalDep:['累计存入记账','Deposit ledger'],hDep:['可能包含奖励折算','May include reward credits'],totalWit:['累计提取记账','Withdrawal ledger'],hWit:['以实际转账核对到账','Check transfers for receipts'],
+g1d:['合约记账单位，14 位小数。','Accounting unit with 14 decimals.'],g2d:['分别为存入与提取时每 MUS 的 ETH 报价。','ETH per MUS on entry and exit.'],g5t:['个人估值','Account estimate'],g5d:['仅为查询值，受实际余额与结算规则限制。','Subject to balance and settlement rules.'],g6d:['合约的累计返还字段，不代表所有提款。','Contract refund total, distinct from withdrawals.'],
+fSell:['存入价 / MUS','Entry / MUS'],fBuy:['回购价 / MUS','Buyback / MUS'],nextPack:['下一包 · 公式推算','Next · model'],fTok:['剩余 MUS','Remaining MUS'],fMaxDep:['剩余容量','Remaining capacity'],
+kDep2:['存入记账总额','Credited deposits'],kDep2D:['可能含奖励折算','May include reward credits'],kWit2D:['合约提款记账总额','Withdrawal ledger total'],kDsp2:['核算值 DSP','DSP'],kDsp2D:['合约内部指标，不代表独立托管','Internal metric, not segregated funds'],kHolders:['合约记录','Contract'],kHoldersD:['地址数量不等于人数','Addresses are not people'],loopNeed:['核算值 DSP','DSP'],loopGap:['余额 − DSP','Balance − DSP'],loopEta:['等待计时','Waiting time'],loopTitle:['周期与重启状态','Cycle and restart'],loopNote:['进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。','Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.'],
+note1:['界面预览。报价和账面奖励不保证兑付，可能损失未收回资金。','界面预览. Unrecovered funds are at risk.'],foot1:['Mutual Uniting System · 互助联合系统','Mutual Uniting System'],foot2:['下一包按正常换包公式推算，重启时不适用。','Next pack assumes normal progression without restart.']}
+Object.assign(labels,{
+myQuota:['爱心估值（ETH）','Estimated value (ETH)'],history:['个人援助记录','Personal history'],rewardLabel:['累计奖励记账','Reward credits'],closeEntry:['关闭','Close'],
+
+totalDep:['累计提供援助','Deposit credits'],totalWit:['累计得到援助','Withdrawal credits'],hDep:['合约记账，含奖励折算','Includes reward credits'],hWit:['合约记账，含返还抵扣','Includes offsets']
+})
+const tr=(a,b)=>lang==='en'?b:a,put=(id,v)=>$(id).textContent=v
+function amount(n,d=18){
+ let sign=n<0n?'−':'';if(n<0n)n=-n
+ let s=n.toString().padStart(d+1,'0'),f=s.slice(-d).replace(/0+$/,'')
+ return sign+s.slice(0,-d)+(f?'.'+f:'')
+}
+function show(id,v,d=18){
+ let full=amount(v,d),[a,b='']=full.split('.')
+ put(id,a+(b?'.'+b.slice(0,8):'')+(b.length>8?'…':'')+(d===14?' MUS':' ETH'));$(id).title=full
+}
+function words(hex,n){
+ if(!new RegExp('^0x[0-9a-f]{'+n*64+'}$','i').test(hex))throw Error('ABI')
+ return hex.slice(2).match(/.{64}/g).map(x=>BigInt('0x'+x))
+}
+function future(num,sell,buy){
+ if(num<1n||num>300n)return null
+ let price=10n,back=10n,delta=0n,next=0n
+ for(let i=1n;i<=num;i++){
+ if(i===num&&(sell!==price||buy!==back))return null
+ if(i===1n){price=12n;back=12n;delta=1n;next=11n}
+ else{back=next;next=(price*11n+5n)/10n;delta+=((next-price)*101n+50n)/100n;price=next+delta}
+ }return [price,back]
+}
+let view=fallback,busy=false,error=''
+let market=null,marketBusy=false,marketError=false,chainAt=0
+function paintRates(){
+ if($('eqChart').open)drawEquity()
+ const now=Date.now(),m=market
+ const stale=m&&(marketError||now-m.at>120000)
+ const time=t=>new Date(t).toTimeString().slice(0,5)
+ const value=$('u_quota').textContent.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*ETH$/)
+ const base=account.data?Number(amount(account.data.u[5])):value?Number(value[1]):1
+ put('fxBasis',tr('测试币无兑换价值','Test tokens only'))
+ for(const k of ['CNY','BTC']){
+  const n=m?m[k]*base:0, digits=k==='CNY'?2:8
+  const shown=n>0&&n<10**(-digits)?'< '+(10**(-digits)).toFixed(digits):n.toLocaleString('en-US',{minimumFractionDigits:k==='CNY'?2:0,maximumFractionDigits:digits})
+  put('fx'+k,m?shown:'—')
+ }
+ put('fxStatus','界面预览');$('fxReload').hidden=true
+ const snap=!chainAt||view.snapshot||view===fallback
+ put('quoteStatus',tr('示例报价','Example prices'))
+}
+async function loadRates(){paintRates()}
+const renewIcon='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 9A9 9 0 0 0 4 7.8M20.6 3.6V9h-5.4M3.4 15A9 9 0 0 0 20 16.2M3.4 20.4V15h5.4"/></svg>'
+const renewLabels={
+ refreshRecords:['刷新个人记录','Refresh records'],
+ fxReload:['刷新人民币和比特币汇率','Refresh CNY and BTC rates'],
+ quoteReload:['刷新当前包报价','Refresh pack prices'],
+ packReload:['刷新当前包进度','Refresh pack progress'],
+ btnRefresh:['刷新合约公共统计','Refresh contract statistics'],
+ loopReload:['刷新周期与重启状态','Refresh cycle and restart status'],
+ restartReload:['刷新重启计时','Refresh restart timer'],
+ metricReload:['刷新合约数据','Refresh contract data'],
+ infoReload:['刷新包数据','Refresh pack data']
+}
+function paintRenew(){
+ for(const [id,names] of Object.entries(renewLabels)){
+  const button=$(id),pending=id==='fxReload'?marketBusy:busy
+  const label=pending?tr('正在刷新','Refreshing'):tr(...names)
+  button.disabled=pending
+  button.setAttribute('aria-busy',String(pending))
+  button.setAttribute('aria-label',label)
+  button.title=label
+ }
+}
+function setupRefresh(){
+ for(const id in renewLabels){
+  const button=$(id)
+  button.innerHTML=renewIcon
+  button.onclick=async()=>{
+   const fx=id==='fxReload'
+   if(fx?marketBusy:busy)return
+   const host=button.closest('dialog')||document.body
+   const out=host.querySelector(':scope > .renewMessage')
+   clearTimeout(out.timer);out.hidden=true
+   try{
+    if(id==='refreshRecords')ledger=null
+    if(fx)await loadRates();else await reload()
+    const failed=fx?marketError:!!error||!chainAt||Date.now()-chainAt>120000
+    const timerMissing=!fx&&words(view.raw,13)[12]===1n&&!view.start
+    out.textContent=failed?(fx?tr('汇率刷新失败，请稍后重试','Rates unavailable. Try again later.'):tr('未获取最新区块，显示上次数据','Block unavailable. Showing previous data.')):timerMissing?tr('区块已更新，计时数据暂不可用','Block updated. Timer unavailable.'):fx?tr('汇率已更新','Rates updated'):tr('已同步至区块 ','Synced to block ')+Number(view.block)
+   }catch{out.textContent=tr('刷新失败，请稍后重试','Refresh failed. Try again later.')}
+   out.hidden=false
+   out.timer=setTimeout(()=>{out.hidden=true},3200)
+  }
+ }
+}
+function updateQuotes(){reload();loadRates()}
+Object.assign(labels,{
+ publicStats:['当前包进度','Pack progress'],packSize:['每包 50 MUS','50 MUS per pack'],soldLabel:['净分配','Net allocated'],leftLabel:['剩余','Remaining'],
+ meterBasis:['MUS 份额进度','MUS allocation progress'],packBook:['本包存款记账净额','Net deposit credits in this pack'],packCash:['当前合约余额','Contract balance'],
+ packDistinction:['归还 MUS 时进度会下降。记账净额与可提取的 ETH 可能不同。','Returning MUS lowers the meter. Ledger credits can differ from withdrawable ETH.'],
+ packField:['项目','Metric'],curPack:['当前包','Current'],packModel:['（推算）',' (est.)'],packMotto:['自愿互助，量力而行','Voluntary aid within your means'],capacityFull:['整包容量','Full capacity'],
+ intentTitle:['提供援助意向资金','Funds committed to the current pack'],
+ intentBody:['本包结束前，您为提供援助而存入的资金称为“意向资金”。这笔钱已转入合约。关包前可按规则申请撤回，实际到账受合约余额和交易执行时的状态影响，交易还需支付网络费。关包后按后续结算规则处理。','Funds sent to provide aid have already entered the contract. Before the pack closes, you can request a withdrawal under the contract rules. Payment depends on the balance and state at execution. Network fees apply. Settlement rules change after the pack closes.'],
+ packExplain:['进度怎么算？','How progress works'],
+ packRule:['用 50 MUS 减去合约内剩余的 MUS，再除以 50，就是本包进度。退回份额时进度可能下降。这个比例只反映 MUS 份额，不能推算排队人数或实际存入的 ETH。','Progress is (50 MUS − remaining MUS) / 50 MUS, truncated to two decimals. Returns can reduce progress. It does not measure participant numbers or actual ETH deposits.'],
+ packRisk:['整包容量和剩余容量按存入价计算。两者都不能用来判断合约能支付多少 ETH。请另看合约余额和结算条件。','Capacity uses the entry price. It does not indicate available ETH for withdrawals. Check the balance and settlement rules.']
+})
+function compactPack(n,d=18){
+ const s=amount(n,d),[whole,frac='']=s.split('.')
+ if(frac.length<=4)return s
+ if(n<10n**BigInt(d-4))return '<0.0001'
+ const step=10n**BigInt(d-4),rounded=(n+step/2n)/step
+ return '≈'+(rounded/10000n)+'.'+(rounded%10000n).toString().padStart(4,'0')
+}
+function packLine(id,n){
+ const el=$(id);el.replaceChildren()
+ if(n==null){el.textContent='—';el.removeAttribute('title');return}
+ el.append(compactPack(n)+' ')
+ const u=document.createElement('small');u.textContent='ETH';el.append(u);el.title=amount(n)+' ETH'
+}
+function drawPack(num,tokens,sell,buy,left,bal,waiting){
+ const valid=tokens<=cap, sold=cap-tokens
+ const pct=valid?Number(sold*10000n/cap)/100:0
+ const progress=valid?(sold>0n&&pct===0?'<0.01':pct.toFixed(2))+'%':'—'
+ const packName=n=>tr('第'+n+'包','Pack '+n)
+ put('packPill',packName(num))
+ put('pbTxt',progress);$('packMeter').style.setProperty('--pack-progress',pct+'%')
+ if(valid)$('packMeter').setAttribute('aria-valuenow',String(pct))
+ else $('packMeter').removeAttribute('aria-valuenow')
+ put('soldValue',valid?compactPack(sold,14)+' MUS':'—')
+ put('leftValue',compactPack(tokens,14)+' MUS')
+ const book=view.packDeposits
+ const missing=tr('未读取','Unavailable')
+ put('packBook',book==null?missing:compactPack(book)+' ETH')
+ put('packCash',compactPack(bal)+' ETH')
+ $('packMeter').setAttribute('aria-labelledby','packPill meterBasis')
+ const nx=valid?future(num,sell,buy):null
+ put('p_tag',packName(num));put('n_tag',nx?packName(num+1n):tr('下一包','Next'))
+ const data=[['sell',sell*unit,nx&&nx[0]*unit],['buy',buy*unit,nx&&nx[1]*unit],['cap',cap*sell,nx&&cap*nx[0]],['maxdep',left,nx&&cap*nx[0]]]
+ for(const [id,x,y] of data){packLine('p_'+id,x);packLine('n_'+id,y)}
+ put('modelNote',!valid?tr('剩余数量超过标准包容量，暂不计算进度。','Inventory exceeds standard capacity. Progress unavailable.'):nx?tr('下一包按正常换包推算，重启时不适用。剩余容量不代表可提款金额。','Next pack assumes normal rollover, excluding restarts. Capacity is not withdrawable ETH.'):tr('当前报价与公式不符，暂不显示推算。','Prices could not be verified. Estimate unavailable.'))
+ put('packBalance',tr('重启状态','Restart status'))
+
+ $('packHelp').innerHTML=paperIcon+'<span>'+tr('进度说明','How it works')+'</span>'
+ $('packValues').innerHTML=[[tr('净分配','Net allocated'),valid?amount(sold,14)+' MUS':'—'],[tr('剩余','Remaining'),amount(tokens,14)+' MUS'],[tr('剩余容量','Remaining capacity'),amount(left)+' ETH'],[tr(...labels.packBook),book==null?missing:amount(book)+' ETH'],[tr(...labels.packCash),amount(bal)+' ETH']].map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')
+
+}
+$('packHelp').onclick=()=>$('packInfo').showModal()
+
+const waitSeconds=14*86400
+Object.assign(labels,{
+ restartTitle:['重启说明','About restarts'],
+ lampKey:['系统状态指示灯','Restart status lights'],
+ lampgreen:['绿灯 · 未进入重启等待，不代表资金充足。','Green · No restart pending. Funds may still be insufficient.'],
+ lampyellow:['黄灯 · 14 天等待期内，或刚满 14 天，正在核实。','Yellow · Waiting for 14 days or checking the next block.'],
+ lampred:['红灯 · 已超过 14 天，等待重启确认。','Red · Over 14 days. Awaiting restart confirmation.'],
+ lampgrey:['灰灯 · 数据缺失或已过期，无法确认当前状态。','Grey · Data missing or outdated. Current status unknown.'],
+ restartWhy:['合约进入重启等待后开始计时。等待期间，一笔成功的存款会取消这次计时。','The timer starts when the contract enters restart mode. A successful deposit cancels the current wait.'],
+ restartHow:['超过 14 天后，还要有一笔符合条件的提款交易成功执行，才会进入新周期。到点不会自动重启，重启也不会补足资金。','After more than 14 days, a qualifying withdrawal must succeed to start a new cycle. A restart is not automatic and does not replenish funds.'],
+ startLabel:['开始时间','Started'],endLabel:['满 14 天','14-day mark'],elapsedLabel:['已等待','Elapsed'],
+ loopNote:['上方进度条显示合约余额与 DSP 的比值。时间均为北京时间。','The bar compares the balance with DSP. Times are UTC+8.'],
+ loopEta:['重启计时','Restart timer']
+})
+function chinaClock(seconds){return new Date((seconds+28800)*1000).toISOString().slice(0,19).replace('T',' ')}
+function waitSpan(s){
+ const clock=[Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')
+ return Math.floor(s/86400)+tr(' 天 ','d ')+clock
+}
+function restartState(active,start,time,delta){
+ if(!active)return {status:tr('未进入重启等待','No restart pending'),eta:'—',lamp:'green'}
+ if(!Number.isSafeInteger(start)||start<=0||!Number.isSafeInteger(time)||time<start)return {status:tr('重启等待中','Restart pending'),eta:tr('计时数据暂不可用','Time unavailable')}
+ const end=start+waitSeconds,expired=time>end
+ const now=expired?time+delta:Math.min(time+delta,end)
+ const left=end-now
+ return {lamp:expired?'red':'yellow',status:expired?tr('等待重启确认','Awaiting restart confirmation'):left===0?tr('等待新区块核实','Awaiting a new block'):tr('重启倒计时','Restart countdown'),
+ eta:expired?tr('已超过 14 天','Over 14 days'):tr('剩余 ','Left ')+waitSpan(left),
+ from:chinaClock(start),until:chinaClock(end),elapsed:waitSpan(now-start)}
+}
+function tickRestart(){
+ const snapshot=view===fallback||view.snapshot
+ const stale=snapshot||!!error||!chainAt||Date.now()-chainAt>120000
+ const delta=0
+ const state=restartState(words(view.raw,13)[12]===1n,view.start,view.time,delta)
+ const mark=snapshot?tr('快照 · ','Snapshot · '):stale?tr('上次读取 · ','Last read · '):''
+ const lamp=stale||!state.lamp?'grey':state.lamp
+ for(const key of ['packStatus','loopState','restartSummary']){
+  const label=mark+state.status+(key==='packStatus'?' ›':'')
+  if($(key).textContent!==label)put(key,label)
+  $(key).dataset.lamp=lamp
+ }
+ $('packTimer').hidden=lamp!=='yellow'
+ put('packTimer',lamp==='yellow'?state.eta:'')
+ put('loopEta',state.eta);put('restartEta',state.eta)
+ for(const prefix of ['rs','dialogRs']){
+  $(prefix+'Times').hidden=!state.from
+  put(prefix+'Start',state.from||'—');put(prefix+'End',state.until||'—');put(prefix+'Elapsed',state.elapsed||'—')
+ }
+ put('restartSource',tr('北京时间 · 区块 ','UTC+8 · Block ')+Number(view.block))
+}
+
+Object.assign(labels,{
+ detail:['合约公共统计数据','Contract statistics'],
+ kBal2:['当前合约余额','Current contract balance'],kDsp2:['核算值 DSP','DSP'],
+ kDep2:['累计提供援助','Total aid provided'],kWit2:['累计得到援助','Total aid received'],
+ kRefund2:['初始存款返还金额','Initial deposit refunds'],kHolders:['合约交易记录','Contract transactions'],
+ kBal2D:['当前区块内合约实际持有的 ETH。','ETH held by the contract at this block.'],
+ kDsp2D:['合约计算提款额度时用的参考值，并没有另存一笔 ETH。','An accounting value, not a separate reserve.'],
+ kDep2D:['存入记账总额，含奖励折算。','Deposit credits including bonuses.'],
+ kWit2D:['提款记账总额，以实际转账核对到账。','Withdrawal credits. Check transfers for receipts.'],
+ kRefund2D:['已扣除后续提款中的抵扣部分。','Net of offsets applied during withdrawals.'],
+ kHoldersD:['在 示例记录 查看公开交易。','View public transactions on 示例记录.'],
+ g6t:['初始存款返还金额','Initial deposit refunds'],g6d:['所有参与者的首次存款返还金额合计，减去后续提款中已抵扣的部分。','Initial refunds add to this figure. Some withdrawals reduce it.'],
+ ratioTitle:['当前合约余额 ÷ DSP','Current contract balance ÷ DSP'],
+ loopNote:['比值只用于比较余额和 DSP，不能据此判断个人能提多少。时间为北京时间。','This ratio does not determine individual withdrawals. Times are UTC+8.']
+})
+const publicRows=[
+
+ ['k_bal','kBal2','合约地址在该区块持有的 ETH。个人能提取多少还受账户记录和结算规则限制。','ETH held at this block. Individual payouts also depend on account records and settlement rules.'],
+ ['k_dsp','kDsp2','当前包存入记账额，加上全系统差额记账额，减去当前包差额记账额，再减去初始存款返还金额。结果小于零时按零计算。DSP 没有单独托管，也不代表保本承诺。','Current pack deposits plus total disparity, less current pack disparity and the first-refund balance, floored at zero. DSP has no separate reserve and does not guarantee repayment.'],
+ ['k_dep','kDep2','合约把每笔计入的存款和奖励折算额相加。因此累计值可能高于实际转入的 ETH。','The contract adds credited deposits and bonus equivalents. The total can exceed actual ETH inflows.'],
+ ['k_wit','kWit2','合约把提款额、抵扣的首笔返还额和计入的奖励相加。计算实际到账时请查看对应的 ETH 转账。','The ledger adds withdrawals, first-refund offsets and credited bonuses. Check ETH transfers for actual amounts received.'],
+ ['k_refund','kRefund2','合约把所有参与者首次存款时的即时返还金额相加，再减去后续提款中已抵扣的部分。这个数会随抵扣减少，不能用来判断还能提取多少 ETH。','Immediate first refunds increase this balance. Refund offsets used during withdrawals reduce it. It is neither lifetime refunds nor available ETH.']
+]
+Object.assign(labels,{
+ altHold:['在 示例记录 查看持有地址 ↗','View holders on 示例记录 ↗'],
+ addressTitle:['参与规模','Participation'],
+ addressMinimum:['—','—'],
+ addressNote:['仅测试链','界面预览 only']
+})
+let activeMetric=null
+function paintMetric(){
+ if(!activeMetric)return
+ $('metricReload').hidden=activeMetric==='holders'
+
+ if(activeMetric==='holders'){put('metricTitle','界面预览');put('metricNumber','—');put('metricText',tr('预览页不统计真实参与人数。','No live participant counts in preview.'));put('metricBlock','界面预览');return}
+ const [id,label,zh,en]=activeMetric
+ put('metricTitle',tr(...labels[label]));put('metricNumber',$(id).title+' ETH')
+ put('metricText',tr(zh,en));put('metricBlock',$('sync').textContent)
+}
+function setupPublicStats(){
+
+ $('addressHelp').innerHTML=paperIcon
+ $('addressHelp').onclick=()=>{activeMetric='holders';paintMetric();$('metricInfo').showModal()}
+ const grid=document.querySelector('#system .kvd')
+ for(const row of publicRows){
+  const el=$(row[0]).closest('.kvr')
+  const btn=document.createElement('button')
+  btn.type='button';btn.className='paperBtn metricHelp';btn.innerHTML=paperIcon
+  btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls','metricInfo')
+  btn.onclick=()=>{activeMetric=row;paintMetric();$('metricInfo').showModal()}
+  el.append(btn);grid.insertBefore(el,$('addressRow'))
+ }
+}
+Object.assign(labels,{
+ walletTitle:['选择模拟账户查询','Connect to view'],
+ wRisk:['若模拟账户提示风险，请取消。仅查询公开地址，不签名或转账。','Cancel if warned. Address access only.'],
+ starNote:['仅预览界面，不连接钱包或真实合约。','界面预览 · Virtual ETH · Local simulation only.'],
+ wDep:['累计存入记账','Deposit credits'],wWit:['累计提取记账','Withdrawal credits'],
+ wLedger:['合约记账值含奖励或抵扣，与实际收付可能不同。','Credits may include bonuses or offsets and differ from transfers.'],
+ history:['个人援助记录','Personal history']
+})
+const wallets=new Map()
+const account={provider:null,addr:'',phase:'grey',notice:'',data:null,epoch:0,paused:false,requesting:false}
+const wNotes={
+ none:['未检测到模拟账户。请用支持以太坊的模拟账户浏览器打开，或检查扩展是否允许访问此页面。','No wallet detected. Open in a wallet browser or allow your extension to access this page.'],
+ network:['请在模拟账户中切换到界面预览。','Switch to 界面预览 in your wallet.'],
+ rejected:['已取消连接。','Connection cancelled.'],pending:['请在模拟账户中处理已有的连接请求。','Review the pending request in your wallet.'],
+ loading:['正在同步账户…','Syncing account…'],approve:['请在模拟账户里确认共享公开地址。','Approve address access in your wallet.'],
+ sync:['界面预览数据尚未同步，暂不显示个人金额。','Waiting for a current 界面预览 block. Personal amounts are hidden.'],
+ failed:['未能核对账户数据，点击重试。','Account data could not be verified. Retry.'],
+ lost:['模拟账户连接已中断。','Wallet disconnected.'],paused:['本页已停止读取。彻底撤销授权请在模拟账户内操作。','Reading stopped. Revoke site access in the wallet to remove permission.'],
+ choose:['请选择要使用的模拟账户。','Choose a wallet.']
+}
+function paintFirstAid(){
+ const start=Number(account.data?.u[12]||0n)*1000,now=(globalThis.localClock||0)*1000,offset=28800000
+ const valid=start>0&&start<=now
+ const days=valid?Math.floor((now+offset)/86400000)-Math.floor((start+offset)/86400000):0
+ const stamp=valid?new Date(start+offset).toISOString().slice(0,19).replace('T',' '):''
+ put('u_firstAid',stamp?stamp.slice(0,10):'—')
+ $('u_firstAid').title=stamp
+ put('u_daysTogether',valid?days+tr(' 天',days===1?' day':' days'):'—')
+}
+function drawAccount(){
+ paintFirstAid()
+ const a=account,d=a.data,button=$('btnConnect')
+ const name={green:['刷新账户','Connected'],yellow:['连接中','Syncing'],grey:['选择模拟账户','Connect wallet'],red:['连接异常','Check wallet']}[a.phase]
+ const info=d?tr('界面预览 · 区块 ','Ethereum · Block ')+Number(d.block):a.notice?tr(...wNotes[a.notice]):''
+ put('btnConnect',tr(...name));button.dataset.lamp=a.phase
+ drawEns(a)
+ put('myAddr',a.addr||tr('选择模拟账户后显示','Shown after connecting'))
+ put('accountHint',info);$('accountHint').dataset.problem=String(a.phase==='red')
+ $('wTotals').hidden=!d
+ for(const key of ['quota','mus','star','margin','firstReturn','refund','packDep','packWit','totalIn','totalOut']){
+  const node=$('u_'+key);node.removeAttribute('title');node.textContent=key==='quota'?'— ETH':key==='mus'?'— MUS':'—'
+ }
+ if(d){
+  const u=d.u
+  for(const [key,v] of Object.entries({quota:u[5],margin:u[0],firstReturn:u[0]*6n/10n,refund:u[7],packDep:u[8],packWit:u[9],totalIn:u[3],totalOut:u[4]}))show('u_'+key,v)
+  show('u_mus',d.mus,14)
+  for(const [id,code] of [['u_quota','ETH'],['u_mus','MUS']]){
+   const node=$(id),currency=document.createElement('span')
+   currency.textContent=code;currency.className='currency'
+   node.replaceChildren(node.textContent.split(' ')[0]+' ',currency)
+  }
+  const hearts=document.createElement('span');hearts.className='streak';hearts.setAttribute('aria-hidden','true')
+  hearts.textContent='♥'.repeat(Number(u[2]>5n?5n:u[2]));$('u_star').replaceChildren(hearts,String(u[2]))
+ }
+ put('btnConnect',tr('示例账户','Demo account'))
+ button.disabled=true
+ put('accountHint',tr('仅供查看排版 · 非真实账户','Sample values only'))
+}
+function drawEns(){}
+function render(){
+ paintRenew()
+ let [num,bal,refund,dsp,tokens,,left,sell,buy,cycle,dep,wit,waiting]=words(view.raw,13)
+ drawPack(num,tokens,sell,buy,left,bal,waiting)
+ put('quoteBasis',tr('第 '+num+' 包 · ETH / MUS','Pack '+num+' · ETH / MUS'))
+ put('quoteIn',tr('存入价','Entry'));put('quoteOut',tr('回购价','Buyback'))
+ put('quoteSell',amount(unit*sell));put('quoteBuy',amount(unit*buy))
+ for(let [id,v] of Object.entries({k_bal:bal,k_refund:refund,k_dep:dep,k_wit:wit,k_dsp:dsp,loopBal:bal,loopNeed:dsp,loopGap:bal-dsp}))show(id,v)
+ let ratio=dsp?Number(bal*10000n/dsp)/100:0
+ const cycleName=cycle===0n?tr('初始周期','Initial cycle'):tr('第'+cycle+'次重启','Restart '+cycle)
+ put('packCycle',cycleName);put('loopCycle',cycleName);put('loopPct',dsp?ratio.toFixed(2)+'%':'—');$('loopFill').style.width=Math.min(100,ratio)+'%'
+ tickRestart()
+ $('rsClose').setAttribute('aria-label',tr(...labels.closeEntry))
+ document.querySelectorAll('.rs-help').forEach(b=>{b.setAttribute('aria-label',tr(...labels.restartTitle));b.title=tr(...labels.restartTitle)})
+ put('sync',tr('界面预览 · 示例数据','Preview · Example data'))
+ for(const [id,label] of publicRows)$(id).closest('.kvr').querySelector('.metricHelp').setAttribute('aria-label',tr(...labels[label])+tr('说明',' details'))
+ paintMetric()
+ put('banner',error);$('banner').classList.toggle('on',!!error)
+ document.body.classList.toggle('noChain',!chainAt)
+ if(!chainAt)put('sync',busy?tr('正在读取界面预览…','Reading 界面预览…'):tr('界面预览数据暂不可用，请刷新。','界面预览 data unavailable. Retry.'))
+ drawAccount()
+ paintRates();renderHistory()
+
+}
+function applyLang(){
+ $('lookOpen').title=tr('界面风格与底色','Style and color')
+ $('lookCancel').setAttribute('aria-label',tr('取消','Cancel'))
+ $('customColor').setAttribute('aria-label',tr('自定义底色','Custom background'))
+ if(!['zh','en'].includes(lang))lang='zh'
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en'
+ document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;el.textContent=labels[k]?tr(...labels[k]):t(k)})
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang))
+ try{localStorage.setItem('mus_preview_lang',lang)}catch{}
+ render();fitBrand()
+}
+function reload(){chainAt=Date.now();render()}
+const aidBox=$('aid'), aidBody=$('aidContent')
+
+const eth=n=>amount(n)+' ETH'
+const statRow=(label,value)=>'<div class="arow"><span>'+label+'</span><strong>'+value+'</strong></div>'
+const actionPair=(label,button)=>'<div class="act"><button type="button" id="aidBack">'+label+'</button><button type="button" id="aidNext" class="go">'+button+'</button></div>'
+function creditEstimate(n,withdrawals,unit){
+ const deduction=withdrawals/20n
+ return {deduction,base:n>deduction&&n-deduction>=unit?n-deduction:null}
+}
+function deductionNotice(value,withdrawals,unit){
+ if(!withdrawals)return ''
+ const n=readAmount(value),{deduction,base}=creditEstimate(n||0n,withdrawals,unit)
+ let html='<strong>⚠ '+tr('本包提款后再存会扣减','Deduction after withdrawal')+'</strong><p>'+tr('您在本包已提款。每次再存，合约都会扣减本包累计提款记账额的 5%。扣减部分留在合约中，不计入您的存款。','You withdrew in this pack. Each further deposit deducts 5% of this pack’s cumulative withdrawal credits. The deduction stays in the contract and is not credited to you.')+'</p>'+
+  statRow(tr('本包累计提款记账','Pack withdrawal credits'),eth(withdrawals))+
+  statRow(tr('本次预计扣减','Expected deduction'),eth(deduction))
+ if(!value.trim())return html
+ if(!n)return html+'<p>'+tr('请输入有效的正数，最多 18 位小数。','Enter a positive amount with up to 18 decimals.')+'</p>'
+ html+=statRow(tr('本次输入金额','Amount entered'),eth(n))
+ if(!base)return html+'<p>'+tr('扣减后金额不足，本次存入无法通过，不会实际扣款。','Insufficient after deduction. This deposit cannot proceed and no deduction will be made.')+'</p>'
+ return html+statRow(tr('预计扣减后金额','After deduction'),eth(base))+'<p>'+tr('以上为估算，未计奖励、返还、容量限制和网络费。','Estimate excludes rewards, refunds, capacity limits and network fees.')+'</p>'
+}
+function readAmount(s){
+ s=s.trim()
+ if(!/^(?:[0-9]+(?:\.[0-9]{0,18})?|\.[0-9]{1,18})$/.test(s)||s.length>40)return null
+ let [a,b='']=s.split('.')
+ return BigInt(a||'0')*10n**18n+BigInt(b.padEnd(18,'0'))
+}
+let sending=false,formRound=0
+const hexValue=n=>'0x'+n.toString(16)
+
+function roomView(raw){
+ const left=raw[4],full=cap*raw[7]
+ if(left>cap)return statRow(tr('剩余容量','Remaining'),eth(raw[6]))
+ const scaled=(left*10000n+cap/2n)/cap
+ const pct=left>0n&&scaled===0n?'&lt;0.01%':left<cap&&scaled===10000n?'&gt;99.99%':(Number(scaled)/100).toFixed(2)+'%'
+ const fill=Number((cap-left)*1000000n/cap)/10000
+ const label=tr('剩余容量','Remaining capacity')
+ return '<div id="roomView"><div class="roomHead"><span>'+tr('第 '+raw[0]+' 包 · 剩余容量','Pack '+raw[0]+' · Remaining')+'</span><strong>'+eth(raw[6])+'</strong></div><div class="roomLine" role="meter" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Number(scaled)/100+'" aria-valuetext="'+pct+'"><div class="roomTrack"><i aria-hidden="true" class="'+(left===0n?'full':'')+'" style="width:'+fill+'%"></i><div class="roomSpace"><span>'+pct+'</span></div></div></div><div class="roomDetails">'+tr('已计入 ','Filled ')+eth(full-raw[6])+' / '+tr('总容量 ','Capacity ')+eth(full)+'</div></div>'
+}
+function returnEstimate(n,raw,u){
+ const net=n-u[9]/20n,price=raw[7],left=raw[6]
+ if(net<=left)return 0n
+ return (net-left+price-1n)/price*price
+}
+function openAid(isDep){
+ const raw=words(view.raw,13)
+ const limit=isDep?raw[6]:account.data.u[5]
+ aidBox.dataset.mode=isDep?'D':'W'
+ put('aidTitle',isDep?tr('提供援助','Provide aid'):tr('得到援助','Receive aid'))
+ put('aidBadge',tr('界面预览','Preview'))
+ put('aidIntro',tr('以下为示例数据，仅预览输入效果，不会提交交易。','Example data only. No transactions are sent.'))
+ $('aidClose').setAttribute('aria-label',tr('关闭','Close'))
+ const rows=statRow(tr('账户','Account'),tr('示例账户','Demo account'))+statRow(tr('合约余额','Contract balance'),eth(raw[1]))+(isDep?roomView(raw):statRow(tr('个人账面估值','Account estimate'),eth(limit))+statRow(tr('常规可用资金','Regular liquidity'),eth(0n)))
+ aidBody.innerHTML='<div class="group">'+rows+'</div><label for="aval">'+(isDep?tr('存入金额','Deposit amount'):tr('请求提款金额','Withdrawal amount'))+'</label><div class="field"><input id="aval" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="40"> ETH<div class="part"><button type="button" id="txHalf">50%</button><button type="button" id="txMax">'+tr('最多','Max')+'</button></div></div><div id="roomEstimate" aria-live="polite"></div>'+(isDep?'':'<label class="switch">'+tr('允许使用保证金（差额）','Allow disparity credit')+'<input type="checkbox" disabled></label><p>'+tr('界面预览不执行清算。','Settlement is unavailable in preview.')+'</p>')+'<button id="demoDone" class="btn btn-primary" style="width:100%;margin-top:12px">'+tr('关闭预览','Close preview')+'</button>'
+ const input=$('aval')
+ input.oninput=()=>{
+  const n=readAmount(input.value)
+  put('roomEstimate',input.value&&n===null?tr('请检查输入金额','Check amount'):isDep&&n>limit?tr('示例超出容量 ','Example excess ')+eth(returnEstimate(n,raw,account.data.u)):tr('仅演示，不会扣款或到账。','Preview only. No funds move.'))
+ }
+ const set=v=>{input.value=amount(v);input.oninput()}
+ $('txMax').onclick=()=>set(limit)
+ $('txHalf').onclick=()=>set(limit/2n)
+ if(!isDep)set(limit);else input.oninput()
+ $('demoDone').onclick=()=>aidBox.close()
+ aidBox.showModal();aidBox.scrollTop=0
+}
+$('aidClose').onclick=()=>aidBox.close()
+aidBox.addEventListener('click',e=>{if(e.target!==aidBox)return;let q=aidBox.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)aidBox.close()})
+aidBox.addEventListener('close',()=>{if(!aidBox.open)aidBody.replaceChildren()})
+$('depView').onclick=()=>openAid(true)
+$('witView').onclick=()=>openAid(false)
+
+
+const helpText=[
+ ['首笔记账基数的 60%，按合约向下取整至 wei。若同时退回超额款项，模拟账户实际收到的总额可能更高。','60% of the initial credit, rounded down to wei. Excess amounts may be returned separately within the same payment.'],
+ ['连续参与的包数由合约记录。红心最多显示五颗，完整计数以数字为准。计数不代表优先提款权。','The contract tracks consecutive packs. Up to five hearts are shown beside the full count. No withdrawal priority is implied.'],
+ ['首笔计入的存款加上计入的奖励折算额，用于计算首次返还。','The first credit may include bonuses. Check the payment and immediate refund separately.'],
+ ['当前包的存入记账值。与模拟账户的实际净支出可能不同。','Credits for this pack may differ from your net wallet outflow.'],
+ ['当前包的提取记账值。请以模拟账户实际收到的 ETH 核对。','Withdrawal credits for this pack. Check actual ETH receipts separately.'],
+ ['首笔记账基数的 70% 减去合约已抵扣的差额。这个数可能包含已即时返还的部分，不能直接当成还能提取的 ETH。','70% of the first credit less disparity offsets. This may include funds already returned. It is not a payout amount.'],
+ ['以合约查询值显示，不代表现在能取出的 ETH。','A contract estimate. Actual ETH available may be lower.'],
+ ['MUS 是合约内部记账单位，包含已记入的奖励。它与 ETH 不能等量兑换。','MUS is an accounting unit that includes credited rewards. It is not interchangeable with ETH at par.'],
+ ['合约为当前地址记录的首次存款时间，按北京时间显示。','First deposit recorded for this address, shown in Beijing time (UTC+8).'],
+ ['按北京时间计算，从首次提供援助到今天相隔的自然日数，首日为 0 天。与连续参与包数无关。','Calendar days since the recorded first deposit in Beijing time (UTC+8), starting at zero. Independent of the pack streak.']
+]
+const paperIcon='<svg aria-hidden="true" width="16" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 2h8l4 4v12H3zM11 2v5h4M6 10h6M6 14h4"/></svg>'
+const hint=$('hint')
+document.querySelectorAll('#personal .kv-list .k,#personal .hero-col .l').forEach((el,i)=>{
+ const idx=[6,7,1,8,9,2,0,3,4,5][i]
+ const holder=document.createElement('span')
+ el.before(holder);holder.className=el.className;el.className='';holder.append(el)
+ const b=document.createElement('button');b.className='paperBtn';b.innerHTML=paperIcon;holder.append(b)
+ b.setAttribute('aria-controls','hint');b.setAttribute('aria-expanded','false')
+ b.onclick=()=>{
+  const was=b.getAttribute('aria-expanded')==='true'
+  if(hint.matches(':popover-open'))hint.hidePopover()
+  if(was)return
+  const figure=holder.parentElement.querySelector('.v');hint.textContent=(figure?.title?figure.title+(idx===8?' · ':idx===7?' MUS · ':' ETH · '):'')+tr(...helpText[idx]);hint.showPopover();b.setAttribute('aria-expanded','true')
+  const r=b.getBoundingClientRect()
+  hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,r.left-30))+'px'
+  hint.style.top=(r.bottom+hint.offsetHeight+12<innerHeight?r.bottom+4:Math.max(8,r.top-hint.offsetHeight-4))+'px'
+ }
+})
+hint.addEventListener('beforetoggle',e=>{if(e.newState==='closed')document.querySelectorAll('.paperBtn').forEach(b=>b.setAttribute('aria-expanded','false'))})
+let historyOpen=''
+let ledger=null
+function ledgerRows(k){return k==='dep'?[{owner:account.addr,when:'2026-01-01 08:00:00',v:[10n**16n,6n*10n**15n,0n,0n,0n,10n*unit,0n,1n,6n*10n**15n]}]:[]}
+function liveBook(k,rows){
+ const dep=k!=='wit'
+ $('bookSample').hidden=true
+ if(!account.data)return put('bookNote',tr('请先选择模拟账户并完成界面预览读取。','Connect a wallet and wait for 界面预览 data.'))
+ if(rows===false){
+  put('bookNote',tr('记录读取失败或合计不符，请重试。','Could not load complete event history.'))
+  const b=$('bookSample');b.hidden=false;b.textContent=tr('重新读取','Retry')
+  return
+ }
+ if(!rows)return put('bookNote',tr('正在读取链上记录…','Loading events…'))
+ put('bookNote',rows.length?tr('已查到 '+rows.length+' 笔 · UTC 时间 · 事件记账金额可能与实际转账不同。','Found '+rows.length+' events · UTC · Credits can differ from transfers.'):tr('当前地址没有此类记录。','No matching records for this address.'))
+ for(const r of rows){
+  const v=r.v,pack=v[dep?7:4],b=document.createElement('button')
+  const meta=r.when+' UTC · '+tr('第 '+pack+' 包','Pack '+pack)
+  b.className='logBtn flowRow';b.setAttribute('aria-haspopup','dialog')
+  b.innerHTML='<strong>'+tr('第 '+pack+' 包','Pack '+pack)+'</strong><b>'+fmtLog(v[k==='reward'?6:0],k,true)+'</b><small>'+r.owner.slice(0,6)+'…'+r.owner.slice(-4)+'</small><time datetime="'+r.when.replace(' ','T')+'Z">'+r.when+'</time>'+paperIcon
+  b.onclick=()=>{
+   if(account.addr.toLowerCase()!==r.owner||!account.data)return
+   $('entry').dataset.owner=r.owner
+   put('entryTitle',tr(...logNames[k]));put('entryMeta',meta+' · '+r.owner)
+   const pairs=[[tr('合约记账','Contract credit'),fmtLog(v[0],k==='wit'?'wit':'dep')]]
+   if(dep)pairs.push([tr('初始返还','Initial refund'),fmtLog(v[1],'dep')],[tr('计入权益（含奖励）','MUS incl. reward'),fmtLog(v[5],'reward')],[tr('其中存款奖励','Deposit reward'),fmtLog(v[6],'reward')],[tr('合约返还总额','Total refund'),fmtLog(v[8],'dep')])
+   else pairs.push([tr('初始返还抵扣','Initial refund offset'),fmtLog(v[1],'wit')],[tr('提款奖励','Withdrawal bonus'),fmtLog(v[3],'wit')])
+   $('entryItems').innerHTML=pairs.map(([a,b])=>'<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>').join('')
+   put('entryFoot',tr('演示记录，无交易哈希。','Sample only, no transaction hash.'));
+$('entry').showModal()
+  }
+  $('logList').append(b)
+ }
+}
+const logNames={dep:['提供援助记录','Aid provided'],wit:['得到援助记录','Aid received'],reward:['奖励记录','Rewards']}
+
+function fmtLog(n,k,brief=false){
+ const raw=amount(BigInt(n),k==='reward'?14:18)
+ return (brief&&raw.split('.')[1]?.length>6?'≈ '+Number(raw).toFixed(6):raw)+(k==='reward'?' MUS':' ETH')
+}
+function renderHistory(force=false){
+ document.querySelectorAll('.paperBtn').forEach(b=>b.setAttribute('aria-label',b.previousElementSibling.textContent+tr('说明',' details')))
+ const a=account.data
+ const rows={dep:ledgerRows('dep'),wit:ledgerRows('wit'),reward:ledgerRows('reward')}
+ for(const k of ['dep','wit','reward']){
+  const list=rows[k],btn=document.querySelector('[data-detail="'+k+'Detail"]')
+  const total=k==='reward'?list?list.reduce((n,r)=>n+r.v[6],0n):null:a?a.u[k==='dep'?3:4]:null
+  put('u_'+k,total==null?'—':fmtLog(total,k,true))
+  btn.firstElementChild.textContent=tr(...logNames[k])+(list?' ('+list.length+')':'')
+  btn.lastElementChild.textContent='›'
+  btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls','book')
+  if(historyOpen===k&&(force||!$('book').open)){
+   $('logList').replaceChildren();put('bookName',tr(...logNames[k]));$('bookSample').hidden=true
+   liveBook(k,list)
+  }
+ }
+ const status=tr('示例记录 · 不读取个人账本','Sample records only')
+ put('sampleFlag',status)
+}
+$('bookSample').onclick=()=>{ledger=null;renderHistory(true)}
+$('bookClose').onclick=()=>$('book').close()
+$('book').onclick=e=>{
+ const r=$('book').getBoundingClientRect()
+ if(e.target===$('book')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))$('book').close()
+}
+$('book').addEventListener('close',()=>{if(!$('book').open)historyOpen=''})
+document.querySelectorAll('.sum-more').forEach(b=>b.onclick=()=>{
+ historyOpen=b.dataset.detail.replace('Detail','')
+ renderHistory(true);$('book').showModal();$('logList').scrollTop=0
+})
+const titleBar=document.querySelector('section.hero')
+function updateTitle(){
+ if(scrollY>85)titleBar.classList.add('compact')
+ else if(scrollY<25)titleBar.classList.remove('compact')
+ if(hint.matches(':popover-open'))hint.hidePopover()
+}
+new ResizeObserver(()=>document.documentElement.style.setProperty('--headH',document.querySelector('.topbar').offsetHeight+'px')).observe(document.querySelector('.topbar'))
+window.addEventListener('scroll',updateTitle,{passive:true});updateTitle()
+
+const navItems=Array.from(document.querySelectorAll('.office-nav a'))
+function syncNavigation(){
+ if(innerWidth<800)return
+ const y=titleBar.getBoundingClientRect().bottom+20
+ let index=0
+ navItems.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<=y)index=i})
+ if(scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-3)index=2
+ navItems.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+window.addEventListener('scroll',syncNavigation,{passive:true})
+window.addEventListener('resize',syncNavigation)
+window.addEventListener('load',syncNavigation)
+if(window.ResizeObserver)new ResizeObserver(syncNavigation).observe(document.body)
+document.querySelectorAll('.rs-help').forEach(b=>{b.innerHTML=paperIcon;b.onclick=()=>{tickRestart();$('restartInfo').showModal()}})
+// Fit the complete subtitle and account to their actual rendered widths.
+function fitOfficeLine(el,maxSize){
+ function fit(){
+  if(!el.clientWidth)return
+  el.style.fontSize=maxSize+'px'
+  const range=document.createRange()
+  range.selectNodeContents(el)
+  const width=range.getBoundingClientRect().width
+  if(width>el.clientWidth-2){
+   const size=Math.floor(maxSize*(el.clientWidth-2)/width*10)/10
+   el.style.fontSize=Math.max(9,size)+'px'
+  }
+ }
+ new MutationObserver(fit).observe(el,{childList:true,characterData:true,subtree:true})
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(el)
+ else window.addEventListener('resize',fit)
+ fit()
+}
+fitOfficeLine(document.querySelector('[data-i18n="heroSub"]'),12)
+fitOfficeLine($('myAddr'),14)
+Object.assign(labels,{
+ demoTag:['界面预览','Preview'],demoText:['示例数据 · 不连接钱包，不收付款','Sample data · No wallet or payments'],
+ depView:['提供援助','Provide aid'],witView:['得到援助','Receive aid'],
+ starNote:['仅预览界面，不连接钱包或真实合约。','Layout only. No wallet or live contract.'],
+ note1:['本页仅展示示例数据，不收款、不付款。','Example data only. No funds move.'],
+ viewOnChain:['示例记录','Sample records']
+})
+globalThis.localClock=1767254400
+const demoETH=10n**15n
+view={block:1,time:globalThis.localClock,packDeposits:30n*demoETH,raw:'0x'+[1n,12n*demoETH,18n*demoETH,12n*demoETH,20n*unit,40n,20n*demoETH,10n,10n,0n,30n*demoETH,0n,0n].map(x=>x.toString(16).padStart(64,'0')).join('')}
+Object.assign(account,{addr:'demo-01',phase:'grey',data:{block:1,mus:10n*unit,u:[10n*demoETH,6n*demoETH,1n,10n*demoETH,0n,10n*demoETH,0n,7n*demoETH,10n*demoETH,0n,0n,10n*demoETH,1767254400n]}})
+chainAt=Date.now()
+setupPublicStats();setupRefresh();applyLang();syncNavigation();
+for(const id of ['participantsLink','holderLink']){
+ const a=$(id);a.removeAttribute('target');a.href='#personal'
+ a.onclick=e=>{e.preventDefault();document.querySelector('[data-detail="depDetail"]').click()}
+}
+
+setInterval(()=>{if($('eqChart').open&&!document.hidden&&!busy&&Date.now()-chainAt>12000)reload()},15000)
+setInterval(()=>{if(!document.hidden)tickRestart()},1000)
+new MutationObserver(paintRates).observe($('u_quota'),{childList:true,characterData:true,subtree:true})
+setInterval(()=>{if(!document.hidden&&!aidBox.open&&!sending)updateQuotes()},60000)
+setInterval(()=>{if(!document.hidden)paintFirstAid()},60000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateQuotes()})
+
+
+
+$('eqTrend').ontoggle=()=>{
+ const open=$('eqTrend').open
+ put('trendLabel',open?tr('收起估值变化','Hide estimates'):tr('查看估值变化','Show estimates'))
+ if(open&&$('eqChart').open)$('eqTrend').scrollIntoView({block:'nearest'})
+}
+function drawEquity(){
+ if(!$('eqChart').open)return
+ const [num,cash,,,,,left,sell,buy]=words(view.raw,13),i=Number($('eqSpan').value)
+ const input=$('eqInput').value.trim().replace(',','.'),bars=$('eqBars')
+ const live=chainAt&&!view.snapshot&&view!==fallback&&!error&&Date.now()-chainAt<120000
+ const rate=market&&!marketError&&Date.now()-market.at<120000&&market.CNY>0&&market.BTC>0
+ const convert=v=>rate?(v*market.BTC).toFixed(6)+' BTC  ·  ¥'+(v*market.CNY).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2})+' CNY':tr('汇率暂不可用','Rates unavailable')
+ const pack=k=>tr('第 '+(Number(num)+k)+' 包','Pack '+(Number(num)+k))
+ put('eqAt',pack(i));put('eqTarget','④  '+pack(i)+tr(' · 账面估值',' · Book value'))
+ put('eqAxis',tr('包顺序 · 绿色为当前包实际进度','Pack sequence · Green shows live progress'))
+ put('eqLegend',live?tr('示例数据','Example data')+' · '+tr('当前进度 ','Progress ')+$('pbTxt').textContent:'—')
+ put('eqCash',live?tr('当前合约余额 ','Contract balance ')+amount(cash)+' ETH'+(rate?' · '+market.source:''):tr('等待界面预览更新，暂停估算','Waiting for fresh 界面预览 data'))
+ const plot=$('trendBars')
+ plot.replaceChildren()
+ put('trendCaption',live?tr('请检查输入金额和报价','Check amount and quotes'):tr('等待界面预览更新','Waiting for current data'))
+ bars.replaceChildren();put('eqResult','—');put('eqFx','');put('eqStart','—')
+ const maxEth=Math.min(250,Number(amount(left)))
+ const limit=Math.min(maxEth,Math.max(5,rate?60000/market.CNY:0))
+ const slider=$('eqMoneyRange')
+ slider.disabled=!live||!limit
+ if(document.activeElement!==slider)slider.value=limit?Math.round(1000*Math.sqrt(Number(input)/limit)):0
+ for(const b of $('eqQuick').children){
+  b.disabled=!live||!rate||Number(b.value)/market.CNY>maxEth
+  b.setAttribute('aria-pressed',String(!!rate&&Math.abs(Number(input)*market.CNY-Number(b.value))<0.01))
+ }
+ if(!live)return
+ if(!/^\d{1,6}(\.\d{1,18})?$/.test(input)||!(Number(input)>0)){put('eqStart',tr('请输入有效的 ETH 金额','Enter a positive ETH amount'));return}
+ const v=BigInt(input.split('.')[0])*10n**18n+BigInt((input.split('.')[1]||'').padEnd(18,'0'))
+ if(v>left||v>250n*10n**18n||v<sell){put('eqStart',tr('本包估算上限 ','Limit ')+maxEth.toFixed(5)+' ETH');return}
+ put('eqStart',convert(Number(input)))
+ const a=[],units=v/sell
+ let pair=[sell,buy]
+ for(let k=0;k<=i;k++){
+  if(!pair){put('eqFx',tr('报价未核实','Unverified prices'));return}
+  a.push(units*pair[1]);pair=future(num+BigInt(k),...pair)
+ }
+ bars.style.setProperty('--steps',Math.min(4,a.length));const pct=$('packMeter').getAttribute('aria-valuenow')
+ a.forEach((n,k)=>{
+  const col=document.createElement('button'),val=Number(amount(n))
+  col.type='button';col.setAttribute('aria-pressed',String(k===i))
+  col.innerHTML='<span>'+(k===0?tr('当前包','Current'):tr('后 '+k+' 包','+'+k))+'</span><em>'+pack(k)+'</em>'+(k===0&&pct!==null?'<i style="width:'+Number(pct)+'%"></i>':'')
+  col.title=pack(k)+' · '+amount(n)+' ETH'
+  col.onclick=()=>{$('eqSpan').value=k;drawEquity();bars.children[k].focus({preventScroll:true})}
+  bars.append(col)
+ })
+ put('trendCaption',tr('逐包账面估值 · ETH','Book value by pack · ETH'))
+ const peak=a.reduce((m,x)=>x>m?x:m,1n)
+ a.forEach((n,k)=>{
+  const col=document.createElement('div'),v=Number(amount(n))
+  col.setAttribute('role','listitem')
+  col.title=pack(k)+' · '+amount(n)+' ETH'
+  col.setAttribute('aria-label',col.title)
+  const label=v>0&&(v<0.001||v>=1000)?v.toExponential(1).replace('+',''):Number(v.toPrecision(a.length>4?3:4)).toString()
+  col.innerHTML='<b>'+label+'</b><i style="height:'+Number(n*88n/peak)+'px"></i><span>'+tr((Number(num)+k)+' 包','P'+(Number(num)+k))+'</span>'
+  plot.append(col)
+ })
+ const total=Number(amount(a[i]))
+ put('eqResult','≈ '+total.toLocaleString('en-US',{maximumFractionDigits:5})+' ETH')
+ put('eqFx',convert(total))
+}
+for(const n of [100,1000,5000,10000]){
+ const b=document.createElement('button');b.value=n;b.textContent='¥'+n.toLocaleString('en-US')
+ b.onclick=()=>{if(market&&!marketError&&Date.now()-market.at<120000)$('eqInput').value=(n/market.CNY).toFixed(8);drawEquity()}
+ $('eqQuick').append(b)
+}
+$('eqOpen').onclick=()=>{
+ put('eqTitle',tr('爱心估值计算器','Love valuation calculator'))
+ put('eqAmt',tr('①  ❤️ 爱心援助','①  ❤️ Aid amount'))
+ put('eqMore',tr('②  调整金额 · 人民币','②  Adjust amount · CNY'));put('eqWait',tr('③  当系统到达','③  When the system reaches'))
+ put('eqNote',tr('按本包存入价换算 MUS，再按各包回购价估值。假设持续过包且不重启，未扣首次返还，不计奖励、费用和锁定。估值不能当作可提款金额，实际到账可能为零。','Buyback estimates assume packs advance without restart. Refunds, bonuses, fees and locks excluded. Actual payout may be zero.'))
+ $('eqTrend').open=false
+ put('trendLabel',tr('查看估值变化','Show estimates'))
+ put('trendWarning',tr('估值不代表实际可提金额。','Estimates are not withdrawable balances.'))
+ $('eqChart').showModal();$('eqChart').scrollTop=0;drawEquity();if(!busy&&Date.now()-chainAt>15000)updateQuotes()
+}
+$('eqMoneyRange').oninput=e=>{
+ const limit=Math.min(250,Number(amount(words(view.raw,13)[6])),Math.max(5,market&&!marketError&&Date.now()-market.at<120000?60000/market.CNY:0))
+ $('eqInput').value=String(Math.max(0.00000001,Math.floor(limit*(e.target.value/1000)**2*1e8)/1e8).toFixed(8))
+ drawEquity()
+}
+$('eqSpan').oninput=$('eqInput').oninput=drawEquity
+</script></body></html>
