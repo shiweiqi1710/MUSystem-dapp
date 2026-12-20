@@ -1138,8 +1138,8 @@ html[data-look=dense] #logList{max-height:59dvh}
         <div class="lk"><span class="k" data-i18n="loopEta">等待计时</span><span class="v" id="loopEta">—</span></div>
       </div>
       <div class="loop-state rs-action"><span class="loop-label" data-i18n="restartLabel">重启状态</span><div class="rs-action"><span class="rs-live"><span id="loopState" data-lamp="grey">—</span><b id="packTimer" hidden></b></span><button class="paperBtn rs-help" type="button" aria-haspopup="dialog" aria-controls="restartInfo"></button></div></div><div class="rs-times" id="rsTimes" hidden><div><span data-i18n="startLabel"></span><b id="rsStart"></b></div><div><span data-i18n="endLabel"></span><b id="rsEnd"></b></div><div><span data-i18n="elapsedLabel"></span><b id="rsElapsed"></b></div></div>
-      <div class="loop-note" data-i18n="loopNote">进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。</div>
-      <div class="contract-addr"><span data-i18n="note2">合约地址：</span><a id="scanLink" href="#" target="_blank" rel="noopener">0x9bDF…9364</a></div>
+      <div class="loop-note" data-i18n="loopNote">进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。存款能否取消等待，以结算后的合约余额和普通 DSP 为准。</div>
+      <div class="contract-addr"><span data-i18n="note2">合约地址：</span><a id="scanLink" href="#" target="_blank" rel="noopener">0x8227…08fD</a></div>
     </div>
   </div>
   </section>
@@ -1324,7 +1324,7 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
 
 
 /* ================= 文案 ================= */
-const I18N={"zh":{"myAddress":"我的地址","myQuota":"个人查询估值","musBalance":"爱心权益（MUS）","totalDep":"累计存入记账","totalWit":"累计提取记账","myStats":"个人统计数据","viewDetail":"查看明细","hQuota":"估值不等于可提金额","hMus":"提供爱心援助换得的权益份额，每包单价不同","hDep":"可能包含奖励折算","hWit":"以实际转账核对到账","glossTitle":"名词解释","kStar":"连续参与计数","kMargin":"首笔记账基数","kPackDep":"我在当前包提供的援助","kPackWit":"我在当前包得到的援助","kRefundLeft":"剩余差额权益","starNote":"Sepolia 测试网 · 钱包只读连接。仅供预检，不请求签名或提交交易。","g1t":"MUS","g1d":"合约记账单位，14 位小数。","g2t":"存款价 / 提款价","g2d":"分别为存入与提取时每 MUS 的 ETH 报价。","g3t":"包","g3d":"当前包存满后，系统进入下一包，包号随之递增。","g4t":"整包容量 / 剩余容量","g4d":"整包容量是当前包可接收的 ETH 总额，剩余容量是当前包还能接收的 ETH 金额。","g5t":"个人估值","g5d":"仅为查询值，受实际余额与结算规则限制。","g6t":"累计返还","g6d":"合约的累计返还字段，不代表所有提款。","publicStats":"当前包进度","curPack":"当前包","nextPack":"下一包 · 公式推算","fNum":"包编号","fPct":"包进度","fTok":"剩余 MUS","fCap":"包容积","fMaxDep":"剩余容量","fSell":"存入价 / MUS","fBuy":"回购价 / MUS","detail":"合约公共统计数据","refresh":"刷新","kBal2":"当前合约余额","kBal2D":"合约地址上现存的 ETH","kRefund2":"初始存款返还金额","kRefund2D":"已扣除后续提款中的抵扣部分。","kDep2":"存入记账总额","kDep2D":"可能含奖励折算","kWit2":"整体取款","kWit2D":"合约提款记账总额","kDsp2":"核算值 DSP","kDsp2D":"合约内部指标，不代表独立托管","kHolders":"合约记录","kHoldersD":"地址数量不等于人数","viewOnChain":"链上查看 ↗","loopTitle":"周期与重启状态","loopBal":"当前合约余额","loopNeed":"核算值 DSP","loopGap":"余额 − DSP","loopEta":"等待计时","loopNote":"进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。","note1":"Sepolia 测试网。报价和账面奖励不保证兑付，可能损失未收回资金。","note2":"合约地址：","heroTitle":"MUSystem：个人办公室","heroSub":"基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建","foot1":"Mutual Uniting System · 互助联合系统","foot2":"下一包按正常换包公式推算，重启时不适用。","colorTitle":"自定义底色","applyColor":"应用这个底色","colorNote":"选一个底色，面板、文字、边框会按明暗自动配好，不用逐项调。","depView":"提供援助记录","witView":"得到援助记录"},"en":{"myAddress":"Address","myQuota":"Account estimate","musBalance":"Love Equity (MUS)","totalDep":"Deposit ledger","totalWit":"Withdrawal ledger","myStats":"My statistics","viewDetail":"View details","hQuota":"Not a payout promise","hMus":"Equity earned by giving help, priced per pack","hDep":"May include reward credits","hWit":"Check transfers for receipts","glossTitle":"Glossary","kStar":"Participation count","kMargin":"First credited amount","kPackDep":"My aid given in this pack","kPackWit":"Aid received in this pack","kRefundLeft":"Remaining disparity","starNote":"Real mainnet transactions. Check the amount and contract. Funds can be lost.","g1t":"MUS","g1d":"Accounting unit with 14 decimals.","g2t":"Deposit / withdraw price","g2d":"ETH per MUS on entry and exit.","g3t":"Pack","g3d":"When the current pack fills, the next pack opens and the pack number increases.","g4t":"Capacity / remaining","g4d":"The ETH a pack can accept, and how much of it is still unfilled.","g5t":"Account estimate","g5d":"Subject to balance and settlement rules.","g6t":"Total returned","g6d":"Contract refund total, distinct from withdrawals.","publicStats":"Current pack","curPack":"This pack","nextPack":"Next · model","fNum":"Pack no.","fPct":"Progress","fTok":"Remaining MUS","fCap":"Capacity","fMaxDep":"Remaining capacity","fSell":"Entry / MUS","fBuy":"Buyback / MUS","detail":"Contract statistics","refresh":"Refresh","kBal2":"Current contract balance","kBal2D":"ETH currently held by the contract","kRefund2":"Initial returns to participants","kRefund2D":"Total initial deposits already returned","kDep2":"Credited deposits","kDep2D":"May include reward credits","kWit2":"Total withdrawals","kWit2D":"Withdrawal ledger total","kDsp2":"DSP","kDsp2D":"Internal metric, not segregated funds","kHolders":"Contract","kHoldersD":"Addresses are not people","viewOnChain":"View on chain ↗","loopTitle":"Cycle and restart","loopBal":"Current contract balance","loopNeed":"DSP","loopGap":"Balance − DSP","loopEta":"Waiting time","loopNote":"Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.","note1":"Sepolia testnet only; no real ETH.","note2":"Contract: ","heroTitle":"MUSystem: Personal Office","heroSub":"Based on Sergey Mavro’s MMM algorithm","foot1":"Mutual Uniting System","foot2":"Next pack assumes normal progression without restart.","colorTitle":"Custom background","applyColor":"Apply this color","colorNote":"Pick a background; panels, text and borders adapt to its lightness automatically.","depView":"Deposit records","witView":"Withdrawal records"}};
+const I18N={"zh":{"myAddress":"我的地址","myQuota":"个人查询估值","musBalance":"爱心权益（MUS）","totalDep":"累计存入记账","totalWit":"累计提取记账","myStats":"个人统计数据","viewDetail":"查看明细","hQuota":"估值不等于可提金额","hMus":"提供爱心援助换得的权益份额，每包单价不同","hDep":"可能包含奖励折算","hWit":"以实际转账核对到账","glossTitle":"名词解释","kStar":"连续参与计数","kMargin":"首笔记账基数","kPackDep":"我在当前包提供的援助","kPackWit":"我在当前包得到的援助","kRefundLeft":"剩余差额权益","starNote":"Sepolia 测试网 · 钱包只读连接。仅供预检，不请求签名或提交交易。","g1t":"MUS","g1d":"合约记账单位，14 位小数。","g2t":"存款价 / 提款价","g2d":"分别为存入与提取时每 MUS 的 ETH 报价。","g3t":"包","g3d":"当前包存满后，系统进入下一包，包号随之递增。","g4t":"整包容量 / 剩余容量","g4d":"整包容量是当前包可接收的 ETH 总额，剩余容量是当前包还能接收的 ETH 金额。","g5t":"个人估值","g5d":"仅为查询值，受实际余额与结算规则限制。","g6t":"累计返还","g6d":"合约的累计返还字段，不代表所有提款。","publicStats":"当前包进度","curPack":"当前包","nextPack":"下一包 · 公式推算","fNum":"包编号","fPct":"包进度","fTok":"剩余 MUS","fCap":"包容积","fMaxDep":"剩余容量","fSell":"存入价 / MUS","fBuy":"回购价 / MUS","detail":"合约公共统计数据","refresh":"刷新","kBal2":"当前合约余额","kBal2D":"合约地址上现存的 ETH","kRefund2":"初始存款返还金额","kRefund2D":"已扣除后续提款中的抵扣部分。","kDep2":"存入记账总额","kDep2D":"可能含奖励折算","kWit2":"整体取款","kWit2D":"合约提款记账总额","kDsp2":"核算值 DSP","kDsp2D":"合约内部指标，不代表独立托管","kHolders":"合约记录","kHoldersD":"地址数量不等于人数","viewOnChain":"链上查看 ↗","loopTitle":"周期与重启状态","loopBal":"当前合约余额","loopNeed":"核算值 DSP","loopGap":"余额 − DSP","loopEta":"等待计时","loopNote":"进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。存款能否取消等待，以结算后的合约余额和普通 DSP 为准。","note1":"Sepolia 测试网。报价和账面奖励不保证兑付，可能损失未收回资金。","note2":"合约地址：","heroTitle":"MUSystem：个人办公室","heroSub":"基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建","foot1":"Mutual Uniting System · 互助联合系统","foot2":"下一包按正常换包公式推算，重启时不适用。","colorTitle":"自定义底色","applyColor":"应用这个底色","colorNote":"选一个底色，面板、文字、边框会按明暗自动配好，不用逐项调。","depView":"提供援助记录","witView":"得到援助记录"},"en":{"myAddress":"Address","myQuota":"Account estimate","musBalance":"Love Equity (MUS)","totalDep":"Deposit ledger","totalWit":"Withdrawal ledger","myStats":"My statistics","viewDetail":"View details","hQuota":"Not a payout promise","hMus":"Equity earned by giving help, priced per pack","hDep":"May include reward credits","hWit":"Check transfers for receipts","glossTitle":"Glossary","kStar":"Participation count","kMargin":"First credited amount","kPackDep":"My aid given in this pack","kPackWit":"Aid received in this pack","kRefundLeft":"Remaining disparity","starNote":"Real mainnet transactions. Check the amount and contract. Funds can be lost.","g1t":"MUS","g1d":"Accounting unit with 14 decimals.","g2t":"Deposit / withdraw price","g2d":"ETH per MUS on entry and exit.","g3t":"Pack","g3d":"When the current pack fills, the next pack opens and the pack number increases.","g4t":"Capacity / remaining","g4d":"The ETH a pack can accept, and how much of it is still unfilled.","g5t":"Account estimate","g5d":"Subject to balance and settlement rules.","g6t":"Total returned","g6d":"Contract refund total, distinct from withdrawals.","publicStats":"Current pack","curPack":"This pack","nextPack":"Next · model","fNum":"Pack no.","fPct":"Progress","fTok":"Remaining MUS","fCap":"Capacity","fMaxDep":"Remaining capacity","fSell":"Entry / MUS","fBuy":"Buyback / MUS","detail":"Contract statistics","refresh":"Refresh","kBal2":"Current contract balance","kBal2D":"ETH currently held by the contract","kRefund2":"Initial returns to participants","kRefund2D":"Total initial deposits already returned","kDep2":"Credited deposits","kDep2D":"May include reward credits","kWit2":"Total withdrawals","kWit2D":"Withdrawal ledger total","kDsp2":"DSP","kDsp2D":"Internal metric, not segregated funds","kHolders":"Contract","kHoldersD":"Addresses are not people","viewOnChain":"View on chain ↗","loopTitle":"Cycle and restart","loopBal":"Current contract balance","loopNeed":"DSP","loopGap":"Balance − DSP","loopEta":"Waiting time","loopNote":"Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.","note1":"Sepolia testnet only; no real ETH.","note2":"Contract: ","heroTitle":"MUSystem: Personal Office","heroSub":"Based on Sergey Mavro’s MMM algorithm","foot1":"Mutual Uniting System","foot2":"Next pack assumes normal progression without restart.","colorTitle":"Custom background","applyColor":"Apply this color","colorNote":"Pick a background; panels, text and borders adapt to its lightness automatically.","depView":"Deposit records","witView":"Withdrawal records"}};
 let lang = "zh";
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
 
@@ -1543,7 +1543,7 @@ connect:['连接钱包','Connect wallet'],myAddress:['我的地址','My address'
 depView:['测试存款','Test deposit'],witView:['测试提款','Test withdrawal'],totalDep:['累计存入记账','Deposit ledger'],hDep:['可能包含奖励折算','May include reward credits'],totalWit:['累计提取记账','Withdrawal ledger'],hWit:['以实际转账核对到账','Check transfers for receipts'],
 g1d:['合约记账单位，14 位小数。','Accounting unit with 14 decimals.'],g2d:['分别为存入与提取时每 MUS 的 ETH 报价。','ETH per MUS on entry and exit.'],g5t:['个人估值','Account estimate'],g5d:['仅为查询值，受实际余额与结算规则限制。','Subject to balance and settlement rules.'],g6d:['合约的累计返还字段，不代表所有提款。','Contract refund total, distinct from withdrawals.'],
 fSell:['存入价 / MUS','Entry / MUS'],fBuy:['回购价 / MUS','Buyback / MUS'],nextPack:['下一包 · 公式推算','Next · model'],fTok:['剩余 MUS','Remaining MUS'],fMaxDep:['剩余容量','Remaining capacity'],
-kDep2:['存入记账总额','Credited deposits'],kDep2D:['可能含奖励折算','May include reward credits'],kWit2D:['合约提款记账总额','Withdrawal ledger total'],kDsp2:['核算值 DSP','DSP'],kDsp2D:['合约内部指标，不代表独立托管','Internal metric, not segregated funds'],kHolders:['合约记录','Contract'],kHoldersD:['地址数量不等于人数','Addresses are not people'],loopNeed:['核算值 DSP','DSP'],loopGap:['余额 − DSP','Balance − DSP'],loopEta:['等待计时','Waiting time'],loopTitle:['周期与重启状态','Cycle and restart'],loopNote:['进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。','Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.'],restartLabel:['重启状态','Restart status'],
+kDep2:['存入记账总额','Credited deposits'],kDep2D:['可能含奖励折算','May include reward credits'],kWit2D:['合约提款记账总额','Withdrawal ledger total'],kDsp2:['核算值 DSP','DSP'],kDsp2D:['合约内部指标，不代表独立托管','Internal metric, not segregated funds'],kHolders:['合约记录','Contract'],kHoldersD:['地址数量不等于人数','Addresses are not people'],loopNeed:['核算值 DSP','DSP'],loopGap:['余额 − DSP','Balance − DSP'],loopEta:['等待计时','Waiting time'],loopTitle:['周期与重启状态','Cycle and restart'],loopNote:['进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。存款能否取消等待，以结算后的合约余额和普通 DSP 为准。','Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.'],restartLabel:['重启状态','Restart status'],
 note1:['Sepolia 测试网，只使用测试币。请勿发送主网 ETH。','Sepolia testnet only; no real ETH.'],foot1:['Mutual Uniting System · 互助联合系统','Mutual Uniting System'],foot2:['下一包按正常换包公式推算，重启时不适用。','Next pack assumes normal progression without restart.']}
 Object.assign(labels,{
 myQuota:['爱心估值（ETH）','Estimated value (ETH)'],history:['个人援助记录','Personal history'],rewardLabel:['累计奖励记账','Reward credits'],closeEntry:['关闭','Close'],
@@ -1766,7 +1766,7 @@ Object.assign(labels,{
  altHold:['在 Etherscan 查看持有地址 ↗','View holders on Etherscan ↗'],
  addressTitle:['参与规模','Participation'],
  addressMinimum:['未核实','Unverified'],
- addressNote:['区块 26638222 · 部分统计，地址数不等于人数。','Partial count at block 26638222, not a live user count.']
+ addressNote:['测试网持有地址数未核实，所以不显示人数。','Testnet holder count is not verified; no participant count is shown.']
 })
 let activeMetric=null
 function paintMetric(){
@@ -1868,7 +1868,7 @@ function drawAccount(){
 function drawWalletBox(){
  const a=account
  put('wClose','×');$('wClose').setAttribute('aria-label',tr('关闭','Close'))
- put('wIntro',tr('使用您选择的钱包节点查询Sepolia 测试网。已获授权的地址会在打开页面时自动识别。','Read Ethereum data through your chosen wallet. Previously authorized accounts are detected automatically.'))
+ put('wIntro',tr('使用您选择的钱包节点查询 Sepolia 测试网。已获授权的地址会在打开页面时自动识别。','Read Sepolia data through your chosen wallet. Previously authorized accounts are detected automatically.'))
  const hn=$('accountHint');const ht=hn?hn.textContent:'';put('wStatus',[a.addr,ht||(!wallets.size?tr(...wNotes.none):tr(...wNotes.choose))].filter(Boolean).join(' · '))
  $('wStatus').dataset.lamp=a.phase
  const choices=$('wChoices');choices.replaceChildren()
@@ -2087,7 +2087,8 @@ async function reload(){
 }
 
 $('scanLink').href=$('holderLink').href=scan+'/address/'+contract
-// Ethereum mainnet: review before requesting a wallet transaction.
+$('scanLink').textContent=contract.slice(0,6)+'…'+contract.slice(-4)
+// Sepolia only: review before requesting a wallet transaction.
 const aidBox=$('aid'), aidBody=$('aidContent')
 
 const eth=n=>amount(n)+' ETH'
@@ -2349,7 +2350,7 @@ function ledgerRows(k){
 function liveBook(k,rows){
  const dep=k!=='wit'
  $('bookSample').hidden=true
- if(!account.data)return put('bookNote',tr('请先连接钱包并完成主网读取。','Connect a wallet and wait for Sepolia data.'))
+ if(!account.data)return put('bookNote',tr('请先连接钱包并完成 Sepolia 读取。','Connect a wallet and wait for Sepolia data.'))
  if(rows===false){
   put('bookNote',tr('记录读取失败或合计不符，请重试。','Could not load complete event history.'))
   const b=$('bookSample');b.hidden=false;b.textContent=tr('重新读取','Retry')
@@ -2398,7 +2399,7 @@ function renderHistory(force=false){
    liveBook(k,list)
   }
  }
- const status=!a?tr('授权并读取主网后显示个人记录。','Connect to view records.'):rows.dep===false||rows.wit===false?tr('部分流水读取失败或合计不符，未核实的清单已隐藏。点击 ↻ 重试。','Some records could not be verified. Retry with ↻.'):!rows.dep||!rows.wit?tr('正在核对主网交易回执…','Checking Sepolia receipts…'):tr('存取款记账合计已核对 · 区块 ','Ledger totals matched · Block ')+ledger.block
+ const status=!a?tr('授权并读取 Sepolia 后显示个人记录。','Connect to view records.'):rows.dep===false||rows.wit===false?tr('部分流水读取失败或合计不符，未核实的清单已隐藏。点击 ↻ 重试。','Some records could not be verified. Retry with ↻.'):!rows.dep||!rows.wit?tr('正在核对 Sepolia 交易回执…','Checking Sepolia receipts…'):tr('存取款记账合计已核对 · 区块 ','Ledger totals matched · Block ')+ledger.block
  const sf=$('sampleFlag');if(sf)put('sampleFlag',status)
 }
 $('bookSample').onclick=()=>{ledger=null;renderHistory(true)}
@@ -2490,10 +2491,10 @@ function drawEquity(){
  put('eqAt',pack(i));put('eqTarget','④  '+pack(i)+tr(' · 账面估值',' · Book value'))
  put('eqAxis',tr('包顺序 · 绿色为当前包实际进度','Pack sequence · Green shows live progress'))
  put('eqLegend',live?tr('区块 ','Block ')+Number(view.block)+' · '+tr('当前进度 ','Progress ')+$('pbTxt').textContent:'—')
- put('eqCash',live?tr('当前合约余额 ','Contract balance ')+amount(cash)+' ETH'+(rate?' · '+market.source:''):tr('等待主网更新，暂停估算','Waiting for fresh mainnet data'))
+ put('eqCash',live?tr('当前合约余额 ','Contract balance ')+amount(cash)+' ETH'+(rate?' · '+market.source:''):tr('等待 Sepolia 更新，暂停估算','Waiting for fresh Sepolia data'))
  const plot=$('trendBars')
  plot.replaceChildren()
- put('trendCaption',live?tr('请检查输入金额和报价','Check amount and quotes'):tr('等待主网更新','Waiting for current data'))
+ put('trendCaption',live?tr('请检查输入金额和报价','Check amount and quotes'):tr('等待 Sepolia 更新','Waiting for current data'))
  bars.replaceChildren();put('eqResult','—');put('eqFx','');put('eqStart','—')
  const maxEth=Math.min(250,Number(amount(left)))
  const limit=Math.min(maxEth,Math.max(5,rate?60000/market.CNY:0))
