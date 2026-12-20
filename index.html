@@ -140,7 +140,7 @@ body{
 .me-addr .ad{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-all}
 .me-addr a{color:var(--accent);text-decoration:none}
 
-.me-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.me-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
 .me-item{
   background:var(--panel2);border:1px solid var(--line);border-radius:11px;
   padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;
@@ -165,7 +165,10 @@ body{
 .loop-kv .lk{display:flex;flex-direction:column;gap:2px;min-width:0}
 .loop-kv .k{font-size:10.5px;color:var(--muted)}
 .loop-kv .v{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
-.loop-state{margin-top:10px;font-size:11.5px;font-weight:600;padding:7px 9px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.loop-state{margin-top:10px;font-size:12px;font-weight:600;padding:9px 12px;border-radius:9px;background:var(--panel2);border:1px solid var(--line)}
+.loop-label{color:var(--text);font-weight:600}
+.loop-state .rs-action{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.loop-state .rs-live{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:nowrap}
 .loop-state.ok{color:#3f7237;border-color:#bcd8b0}
 .loop-state.warn{color:#a8701a;border-color:#e5cc92}
 .loop-state.bad{color:#b5483c;border-color:#e2b7b0}
@@ -188,7 +191,7 @@ body{
 .kv-list.tight .kv .v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
 .stars{color:#d99a12;letter-spacing:1px}
 .detail-note{font-size:10.5px;color:var(--muted);opacity:.8;line-height:1.5;margin-top:6px}
-#eqOpen.calc-open{display:block;width:100%;min-height:44px;font:inherit;font-size:clamp(13px,3.6vw,15px);font-weight:650;line-height:1.4;text-align:center;padding:10px 6px;margin-top:16px;box-sizing:border-box;letter-spacing:.02em}#eqOpen:hover{border-color:var(--accent)!important}
+#eqOpen.calc-open{display:block;width:100%;min-height:44px;font:inherit;font-size:clamp(13px,3.6vw,15px);font-weight:650;line-height:1.4;text-align:center;padding:10px 6px;margin-top:10px;box-sizing:border-box;letter-spacing:.02em}#eqOpen:hover{border-color:var(--accent)!important}
 .calc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .calc-l{font-size:12.5px;color:var(--muted)}
 .calc-inp{margin:0;width:44%;padding:9px 10px;font-size:14px}
@@ -255,7 +258,7 @@ html[data-theme="custom"] .btn.loading::after{border-color:rgba(0,0,0,.2);border
 .sum-more.on b{transform:rotate(180deg)}
 .sum-detail{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:11.5px;color:var(--muted)}
 .sum-detail[hidden]{display:none}
-.me-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.me-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
 .me-actions .btn{padding:13px}
 
 /* ================= 圆环 ================= */
@@ -393,7 +396,7 @@ html[data-theme="custom"] .btn.loading::after{border-color:rgba(0,0,0,.2);border
 @media(min-width:800px) and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 <style>
-.me-actions .btn{min-height:55px;font-size:16px;padding:12px 6px}
+.me-actions .btn{min-height:64px;font-size:16px;padding:15px 12px}
 body:has(#aid[open]){overflow:hidden}
 #aid{--tone:var(--dep-bg);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;width:min(448px,94vw);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;box-shadow:0 18px 70px #0004;font-size:15px;text-align:left}
 #aid[data-mode="W"]{--tone:var(--wit-bg)}
@@ -404,7 +407,7 @@ body:has(#aid[open]){overflow:hidden}
 #aid button{font-family:inherit;cursor:pointer}
 #aid button:focus-visible,#aid input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #aid .chip{border:1px solid #ffffff80;border-radius:100px;font-size:12px;padding:2px 9px}
-#aid .leave{color:white;font-size:23px;background:#fff2;border:0;width:32px;height:32px;border-radius:50%;line-height:1}
+#aid .leave{color:white;font-size:0;line-height:1;background:#fff2;border:0;width:32px;height:32px;border-radius:50%}
 #aid .inside{padding:19px 21px 21px}
 #aid .intro{font-size:14px;border-left:3px solid var(--tone);border-radius:6px;background:var(--panel2);padding:11px 12px;margin-bottom:14px}
 #aid .arow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;margin:8px 0}
@@ -597,7 +600,6 @@ html:has(#book[open]){overflow:hidden}
 #restartSummary{display:block;color:var(--accent);font-size:15px}
 #restartEta{font-size:13px}
 #loopEta{word-break:normal}
-.loop-state.rs-action{padding:3px 5px 3px 10px}
 @media(max-width:540px){#restartInfo{width:100%;margin:auto auto 0;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 </style><style>
 [data-lamp]{--lamp:#90959d}
@@ -628,15 +630,19 @@ html:has(#book[open]){overflow:hidden}
 }
 </style><style>
 #system .card-h{margin-bottom:4px}
-#system .kvr{grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:2px 5px;padding:9px 0}
-#system .kvr .k{font-size:12px;font-weight:600;color:var(--text)}
-#system .kvr .v{font-size:13px;max-width:100%;overflow-wrap:anywhere}
+#pack,#restart{padding:0;margin-top:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#restart .loop-box{margin-top:0}
+.pack-sep{border-top:1px dashed var(--inset-dash);margin:18px 0}
+.contract-addr{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.contract-addr a{color:var(--accent);text-decoration:none;font-weight:600}
+#system .kvr{display:flex;align-items:center;gap:6px 8px;padding:9px 0}
+#system .kvr .k{flex:0 1 auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text);min-width:0;order:1}
+#system .kvr .v{flex:1;display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;font-size:13px;max-width:100%;overflow-wrap:anywhere;order:3}
 #system .kvr .d{font-size:11px;opacity:1}
-.metricHelp{grid-column:3;grid-row:1}
-#system .kvr:last-child .v{grid-column:2/-1}
+.metricHelp{flex:none;order:2;margin-left:0}
 #holderLink,#participantsLink{color:var(--accent);text-decoration:none}
 #addressRow .d{display:flex;align-items:center;justify-content:space-between;gap:3px 10px;flex-wrap:wrap}
-#participantsLink{font-size:13px;font-weight:600;white-space:nowrap;margin-left:auto;display:inline-flex;align-items:center;min-height:30px}
+#participantsLink{font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center}
 #participantsLink:hover,#holderLink:hover{text-decoration:underline}
 #system .loop-bar{height:9px}
 .ratioLine{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--muted)}
@@ -685,6 +691,21 @@ dialog .renewMessage{margin:4px 0;background:var(--panel2)}
 #walletBox p,#wStatus{font-size:13px;line-height:1.6;overflow-wrap:anywhere;margin:12px 0}
 #wStatus{padding:12px;background:var(--panel2);border-radius:10px}
 #wClose{height:32px;width:32px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:50%;font-size:22px;cursor:pointer}
+/* 关闭叉：伪元素几何居中，避免字符排版偏移 */
+.sheet-h .x,#bookClose,#restartInfo #rsClose,#eqChart form .leave,#aidClose,#wClose{
+  position:relative;display:inline-flex;place-items:center;
+  font-size:0;letter-spacing:0;line-height:0;
+}
+.sheet-h .x::before,.sheet-h .x::after,
+#bookClose::before,#bookClose::after,
+#restartInfo #rsClose::before,#restartInfo #rsClose::after,
+#eqChart form .leave::before,#eqChart form .leave::after,
+#aidClose::before,#aidClose::after,
+#wClose::before,#wClose::after{
+  content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:2px;background:currentColor;
+}
+.sheet-h .x::before,#bookClose::before,#restartInfo #rsClose::before,#eqChart form .leave::before,#aidClose::before,#wClose::before{transform:translate(-50%,-50%) rotate(45deg)}
+.sheet-h .x::after,#bookClose::after,#restartInfo #rsClose::after,#eqChart form .leave::after,#aidClose::after,#wClose::after{transform:translate(-50%,-50%) rotate(-45deg)}
 #walletBox .btn{width:100%;margin-top:8px;overflow-wrap:anywhere}
 #walletBox [hidden]{display:none}
 #btnConnect{background:var(--panel2);color:var(--text);border:1px solid var(--line);min-height:36px;font-weight:600;display:inline-flex;align-items:center;padding:7px 10px}
@@ -715,6 +736,42 @@ html[data-theme=paper]{
 }
 html[data-theme=dark]{--bg:#101720;--panel:#192330;--panel2:#202f40;--line:#354557;--muted:#b5c1cf;--accent:#91beff;--accent2:#b5d2ff;--on-accent:#0e2541;--glint:#ffffff12;--danger:#ff9b90;--engrave:.09}
 html[data-theme=light]{--glint:#fff;--muted:#53637a;--accent:#245cb0}
+/* ===== 理念主题：爱心（珊瑚粉·亮） ===== */
+html[data-theme=care]{
+ --bg:#fbeeee;--panel:#fff6f6;--panel2:#fbeeee;--line:#ecd3d3;
+ --text:#3a2628;--muted:#8c6a6d;--accent:#d4576a;--accent2:#b23e51;
+ --green:#3f8a5c;--warn:#b07a1e;--danger:#c0392b;--ring-track:#f0dada;
+ --glint:#fff;--engrave:.09;--on-accent:#ffffff;
+ --dep-bg:#3f8a5c;--dep-bd:#2f6f49;--wit-bg:#9a6230;--wit-bd:#7a4c24;
+ --lift:0 1px 2px #5a202014,0 4px 7px -4px #7a283026,0 13px 28px -16px #5a1f2836;
+}
+/* ===== 理念主题：互助（青碧·亮） ===== */
+html[data-theme=mutual]{
+ --bg:#eef6f3;--panel:#f6fbf9;--panel2:#e9f3ef;--line:#cfe2da;
+ --text:#1f352c;--muted:#5d7d70;--accent:#1f8a72;--accent2:#166d5a;
+ --green:#2f8f3f;--warn:#9a7a14;--danger:#b8382c;--ring-track:#d6e8e0;
+ --glint:#fff;--engrave:.09;--on-accent:#ffffff;
+ --dep-bg:#1f8a72;--dep-bd:#166d5a;--wit-bg:#8a6230;--wit-bd:#6b4c24;
+ --lift:0 1px 2px #10402f14,0 4px 7px -4px #165a4426,0 13px 28px -16px #124a3836;
+}
+/* ===== 理念主题：正义（藏青·深） ===== */
+html[data-theme=justice]{
+ --bg:#0e1622;--panel:#162231;--panel2:#1d2c3e;--line:#2d3f55;
+ --text:#e6eef6;--muted:#93a8bd;--accent:#5b9bd5;--accent2:#82b6e3;
+ --green:#4cc46a;--warn:#e0a92e;--danger:#ef6b62;--ring-track:#26384c;
+ --glint:#ffffff12;--engrave:.09;--on-accent:#0e2541;
+ --dep-bg:#2f6f5a;--dep-bd:#245746;--wit-bg:#8a6230;--wit-bd:#6b4c24;
+ --lift:0 1px 3px rgba(0,0,0,.45),0 10px 24px -14px rgba(0,0,0,.5);
+}
+/* ===== 理念主题：善意（墨绿·深） ===== */
+html[data-theme=hope]{
+ --bg:#101a14;--panel:#18271d;--panel2:#203326;--line:#2f4635;
+ --text:#e9f2ea;--muted:#93ac98;--accent:#6fb47e;--accent2:#8dc99a;
+ --green:#5cc46a;--warn:#e0a92e;--danger:#ef6b62;--ring-track:#263d2d;
+ --glint:#ffffff12;--engrave:.09;--on-accent:#0e2515;
+ --dep-bg:#2f6f49;--dep-bd:#245746;--wit-bg:#8a6230;--wit-bd:#6b4c24;
+ --lift:0 1px 3px rgba(0,0,0,.45),0 10px 24px -14px rgba(0,0,0,.5);
+}
 body{font-variant-numeric:tabular-nums}
 .topbar{box-shadow:0 1px 0 var(--glint),0 4px 12px -9px #15110e55;background:linear-gradient(180deg,var(--panel),var(--bg))}
 .topbar .seg{box-shadow:inset 0 1px 3px #291e1112,0 1px var(--glint)}
@@ -732,8 +789,16 @@ body{font-variant-numeric:tabular-nums}
 #personal .card-h .t,#system .card-h .t,.sampleBar strong{display:inline-flex;align-items:center;gap:8px}
 #personal .card-h .t:before,#system .card-h .t:before,.sampleBar strong:before{content:"";height:15px;width:4px;border-radius:4px;background:var(--accent);box-shadow:inset 0 1px 1px #ffffff50}
 #btnConnect,.sum-more,.pack-health,#wTotals,.rs-summary,.loop-box,#aid .part button{box-shadow:inset 0 1px var(--glint),0 1px 2px #2315060d}
-#personal .card-h{margin-bottom:10px}
+#personal .card-h{margin-bottom:12px}
+#personal .card-h,#system .card-h{
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;
+}
 .me-addr .ad{font-weight:600}
+.head-actions{display:flex;align-items:center;gap:8px;min-width:0}
+.head-addr{display:none;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw;font-variant-numeric:tabular-nums}
+@media(min-width:768px){.head-addr{display:inline-flex}}
+.head-addr:empty{display:none}
 #personal .me-item.hero.dual{position:relative;isolation:isolate;border-radius:15px;box-shadow:inset 0 1px 1px var(--glint),0 3px 5px -4px #32200840;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 11%,var(--panel2)),var(--panel) 58%,var(--panel2))}
 #personal .dual:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--accent);opacity:var(--engrave);-webkit-mask:var(--weave) center top/100% 100% no-repeat;mask:var(--weave) center top/100% 100% no-repeat}
 #personal .hero-col{gap:4px;align-items:stretch}
@@ -745,7 +810,9 @@ body{font-variant-numeric:tabular-nums}
 .quotes b{font-weight:650}
 #personal .hero-col+.hero-col{box-shadow:inset 1px 0 var(--glint)}
 #personal .detail-block{border:0;margin-top:9px;padding-top:0}
-#personal .kv-list .kv,#system .kvr{border-bottom:1px solid var(--inset-line)}
+#personal .sum-wrap{border-top:1px dashed var(--inset-dash);margin-top:4px;padding-top:8px}
+#personal .kv-list .kv{border-bottom:1px solid var(--inset-line)}
+#system .kvr{border-bottom:1px dashed var(--line)}
 #personal .kv-list .k{color:var(--muted)}
 #personal .kv-list .v,#system .kvr .v{color:var(--text);font-weight:650}
 #personal #previewNote{margin-top:12px;background:color-mix(in srgb,var(--danger) 6%,var(--panel));border-left:3px solid var(--danger);border-radius:5px;padding:9px 10px;font-size:12px;font-weight:550;line-height:1.6;color:var(--text);opacity:1}
@@ -836,6 +903,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 #mColor .lookCards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .lookCards button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:9px 6px;cursor:pointer;font:inherit;font-size:13px}
 .lookCards button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent2)}
+.ideaCards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.ideaCards button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:9px 6px;cursor:pointer;font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ideaCards button .dot{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--sw-bg,#ccc)}
+.ideaCards button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent2)}
+.ideaCards button b{font-weight:600}
 .mini{display:flex;flex-direction:column;justify-content:space-between;height:60px;margin:0 auto 8px;padding:7px;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
 .mini:before{content:"";display:block;width:52%;height:5px;border-radius:3px;background:var(--accent)}
 .mini i{display:block;height:3px;background:linear-gradient(to right,var(--line) 45%,transparent 45% 68%,var(--muted) 68%);opacity:.8}
@@ -875,11 +947,10 @@ html[data-look=dense] #logList{max-height:59dvh}
 :is(#eqOpen,#eqTitle,#aidTitle,#bookName,#entryTitle,#packHelpTitle,[data-i18n="totalDep"],[data-i18n="totalWit"],[data-i18n="kDep2"],[data-i18n="kWit2"])::before,.sampleBar strong[data-i18n="history"]::before{content:"❤️";display:inline-block;flex:none;line-height:1;font-size:.86em;vertical-align:baseline;margin-inline-end:.3em;width:auto;height:auto;background:none;box-shadow:none}
 .sampleBar strong[data-i18n="history"]::before{margin:0}
 </style><style>
-#mutualFooter{padding:18px 8px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.75;text-wrap:balance}
-#mutualFooter p{margin:3px auto}
-#mutualFooter .mutualWish{font-size:clamp(13px,3.5vw,16px);font-weight:650;color:var(--text)}
-#mutualFooter .mutualRisk{margin:12px auto;color:var(--text);max-width:36em}
-#mutualFooter small{font-size:11px}
+#mutualFooter{padding:16px 8px calc(16px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;text-wrap:balance}
+#mutualFooter p{margin:4px auto}
+#mutualFooter .mutualWish{font-size:clamp(13px,3.5vw,15px);font-weight:650;color:var(--text)}
+#mutualFooter p:last-child{color:var(--muted);font-size:11.5px}
 </style></head>
 <body>
 
@@ -919,12 +990,12 @@ html[data-look=dense] #logList{max-height:59dvh}
       <div class="t-wrap">
         <span class="t" data-i18n="myStats">个人统计数据</span>
       </div>
-      <button class="btn btn-sm" id="btnConnect" type="button" aria-haspopup="dialog" aria-controls="walletBox" data-lamp="grey" aria-describedby="accountHint">连接钱包</button>
+      <div class="head-actions">
+        <span id="headAddr" class="head-addr" hidden></span>
+        <button class="btn btn-sm" id="btnConnect" type="button" aria-haspopup="dialog" aria-controls="walletBox" data-lamp="grey">连接钱包</button>
+      </div>
     </div>
-    <div class="me-addr">
-      <span class="lb" data-i18n="myAddress">我的地址</span>
-      <div><bdi id="ensPrimary" hidden style="font-size:16px;overflow-wrap:anywhere;color:var(--accent)"></bdi></div><span class="ad" style="color:var(--accent)" id="myAddr">连接钱包后显示</span><small id="accountHint" role="status"></small>
-    </div>
+    <div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助预检</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助预检</button></div>
 
     <div class="me-grid">
       <div class="me-item hero dual">
@@ -951,8 +1022,8 @@ html[data-look=dense] #logList{max-height:59dvh}
       </div>
     </div>
 
-    <div class="detail-block">
-      <div class="kv-list tight">
+  <div class="detail-block">
+    <div class="kv-list tight">
         <div class="kv"><span class="k" data-i18n="kStar">连续参与计数</span><span class="v stars" id="u_star">—</span></div>
         <div class="kv"><span class="k" data-i18n="firstAid">首次提供援助</span><span class="v" id="u_firstAid">—</span></div>
         <div class="kv"><span class="k" data-i18n="daysTogether">相伴天数</span><span class="v" id="u_daysTogether">—</span></div>
@@ -962,11 +1033,9 @@ html[data-look=dense] #logList{max-height:59dvh}
         <div class="kv"><span class="k" data-i18n="kPackWit">我在当前包得到的援助</span><span class="v" id="u_packWit">—</span></div>
         <div class="kv"><span class="k" data-i18n="kRefundLeft">剩余差额权益</span><span class="v" id="u_refund">—</span></div>
       </div>
-      <div id="wTotals" hidden><div><span data-i18n="wDep"></span><b id="u_totalIn"></b></div><div><span data-i18n="wWit"></span><b id="u_totalOut"></b></div><small data-i18n="wLedger"></small></div><div class="detail-note" id="previewNote" data-i18n="starNote">以太坊主网 · 钱包只读连接。仅供预检，不请求签名或提交交易。</div>
-    </div>
-
-<button class="calc-open" id="eqOpen" aria-haspopup="dialog" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer" data-i18n="eqOpen">打开爱心计算器 · 未来援助预估</button><div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助预检</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助预检</button></div>
-    <div id="txState" role="status" style="overflow-wrap:anywhere"></div><div class="sampleBar"><strong data-i18n="history">个人援助记录</strong><button class="renew" id="refreshRecords" type="button"></button></div><p id="sampleFlag" role="status"></p><div class="sum-wrap">
+    <div id="wTotals" hidden><div><span data-i18n="wDep"></span><b id="u_totalIn"></b></div><div><span data-i18n="wWit"></span><b id="u_totalOut"></b></div><small data-i18n="wLedger"></small></div>
+  </div>
+  <div class="sum-wrap">
       <div class="sum-col">
         <div class="sum-head">
           <span class="l" data-i18n="totalDep">累计存入记账</span>
@@ -985,7 +1054,10 @@ html[data-look=dense] #logList{max-height:59dvh}
         <button class="sum-more" data-detail="witDetail"><span data-i18n="viewDetail">查看明细</span><b>▾</b></button>
         
       </div>
-<div class="sum-col rewardCol"><div class="sum-head"><span class="l" data-i18n="rewardLabel"></span><span class="v" id="u_reward">—</span></div><button class="sum-more" data-detail="rewardDetail"><span></span><b>▾</b></button></div></div>
+  </div>
+  <div id="txState" role="status" style="overflow-wrap:anywhere"></div>
+  <button class="calc-open" id="eqOpen" aria-haspopup="dialog" style="background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer" data-i18n="eqOpen">打开爱心计算器 · 未来援助预估</button>
+
 <div class="gloss">
       <button class="gloss-t" id="btnGloss"><span data-i18n="glossTitle">名词解释</span><b id="glossArrow">▾</b></button>
       <div class="gloss-b" id="glossBody" hidden>
@@ -1000,7 +1072,25 @@ html[data-look=dense] #logList{max-height:59dvh}
   </section>
 
   <!-- ===== 三个圆环 ===== -->
-  <section class="card" id="pack" aria-labelledby="packTitle">
+  <section class="card" id="system">
+    <div class="card-h">
+      <span class="t" data-i18n="detail">合约公共统计数据</span>
+      <button type="button" class="renew" id="btnRefresh"></button>
+    </div>
+    <div class="kv-list kvd">
+      <div class="kvr"><span class="k" data-i18n="kBal2">当前合约余额</span><span class="v" id="k_bal">—</span></div>
+      <div class="kvr"><span class="k" data-i18n="kRefund2">初始存款返还金额</span><span class="v" id="k_refund">—</span></div>
+      <div class="kvr"><span class="k" data-i18n="kDsp2">核算值 DSP</span><span class="v" id="k_dsp">—</span></div>
+      <div class="kvr" id="addressRow"><span class="k" id="addressTitle" data-i18n="addressTitle"></span><span class="v"><span id="addressCount" data-i18n="addressMinimum"></span><a id="participantsLink" href="https://eth.blockscout.com/token/0x9bdf81e6066d32764b7e75a1b5577237e06d9364?tab=holders" target="_blank" rel="noopener noreferrer" aria-labelledby="addressTitle participantsLink" data-i18n="viewOnChain">链上查看 ↗</a></span><button type="button" class="paperBtn metricHelp" id="addressHelp" aria-haspopup="dialog" aria-controls="metricInfo" aria-labelledby="addressCount addressTitle"></button></div>
+      <div class="kvr"><span class="k" data-i18n="kHolders">合约记录</span><span class="v"><a id="holderLink" href="#" target="_blank" rel="noopener" data-i18n="viewOnChain">链上查看 ↗</a></span></div>
+    </div>
+    <div class="sum-wrap help-wrap">
+      <div class="sum-col"><div class="sum-head"><span class="l"><span class="heart-ico">❤️</span><span data-i18n="helpDep">累计提供帮助</span></span><span class="v" id="k_dep">—</span></div></div>
+      <div class="sum-col"><div class="sum-head"><span class="l"><span class="heart-ico">❤️</span><span data-i18n="helpWit">累计得到帮助</span></span><span class="v" id="k_wit">—</span></div></div>
+    </div>
+
+  <div class="pack-sep"></div>
+  <div id="pack">
     <div class="card-h">
       <div class="pack-intro"><div class="progress-heading"><span aria-hidden="true" class="pack-heart">❤️</span><span class="t" id="packTitle" data-i18n="publicStats">当前包进度</span><span id="packCycle" class="pill"></span><span id="packPill" class="pill">—</span></div><p data-i18n="packMotto"></p></div>
       <button type="button" id="packHelp" class="paperBtn" aria-haspopup="dialog" aria-controls="packInfo"></button>
@@ -1030,14 +1120,31 @@ html[data-look=dense] #logList{max-height:59dvh}
         <tr><th scope="row" data-i18n="fMaxDep"></th><td id="p_maxdep">—</td><td id="n_maxdep">—</td></tr>
       </tbody>
     </table>
-    <p class="pack-note" id="modelNote"></p>
-    <div class="pack-health"><span id="packBalance"></span><div class="rs-action"><div class="rs-live"><a href="#system" id="packStatus"></a><b id="packTimer" hidden></b></div><button class="paperBtn rs-help" type="button" aria-haspopup="dialog" aria-controls="restartInfo"></button></div></div>
-    <div class="pack-meta"><span id="sync" role="status"></span><button type="button" class="renew" id="packReload"></button></div>
+  </div>
+  <div class="pack-sep"></div>
+  <div id="restart">
+    <div class="loop-box">
+      <div class="loop-h">
+        <span class="lt" data-i18n="loopTitle">周期与重启状态</span>
+        <div class="renewPair"><span class="pill" id="loopCycle">—</span><button type="button" class="renew" id="loopReload"></button></div>
+      </div>
+      <div class="ratioLine"><span data-i18n="ratioTitle"></span><b id="loopPct">—</b></div><div class="loop-bar"><div class="loop-fill" id="loopFill"></div></div>
+      <div class="loop-kv">
+        <div class="lk"><span class="k" data-i18n="loopBal">当前合约余额</span><span class="v" id="loopBal">—</span></div>
+        <div class="lk"><span class="k" data-i18n="loopNeed">核算值 DSP</span><span class="v" id="loopNeed">—</span></div>
+        <div class="lk"><span class="k" data-i18n="loopGap">余额 − DSP</span><span class="v" id="loopGap">—</span></div>
+        <div class="lk"><span class="k" data-i18n="loopEta">等待计时</span><span class="v" id="loopEta">—</span></div>
+      </div>
+      <div class="loop-state rs-action"><span class="loop-label" data-i18n="restartLabel">重启状态</span><div class="rs-action"><span class="rs-live"><span id="loopState" data-lamp="grey">—</span><b id="packTimer" hidden></b></span><button class="paperBtn rs-help" type="button" aria-haspopup="dialog" aria-controls="restartInfo"></button></div></div><div class="rs-times" id="rsTimes" hidden><div><span data-i18n="startLabel"></span><b id="rsStart"></b></div><div><span data-i18n="endLabel"></span><b id="rsEnd"></b></div><div><span data-i18n="elapsedLabel"></span><b id="rsElapsed"></b></div></div>
+      <div class="loop-note" data-i18n="loopNote">进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。</div>
+      <div class="contract-addr"><span data-i18n="note2">合约地址：</span><a id="scanLink" href="#" target="_blank" rel="noopener">0x9bDF…9364</a></div>
+    </div>
+  </div>
   </section>
 <style>
 #riskNotice{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:21px;width:min(410px,93vw);max-height:88dvh;overflow:auto}
 #riskNotice::backdrop{background:#16130e77}
-body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasis,body.noChain #quoteIn,body.noChain #quoteSell,body.noChain #quoteOut,body.noChain #quoteBuy,body.noChain #quoteStatus{display:none!important}
+body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,body.noChain #quoteBasis,body.noChain #quoteIn,body.noChain #quoteSell,body.noChain #quoteOut,body.noChain #quoteBuy,body.noChain #quoteStatus{display:none!important}
 #entryMeta,#txState,#sampleFlag{overflow-wrap:anywhere}
 #aid #txInfo,#txState:not(:empty){margin:10px 0;font-size:14px;line-height:1.5}
 #aid button:disabled{opacity:.55;cursor:default}
@@ -1081,52 +1188,13 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
   </dialog>
 
   <!-- ===== 合约详情 ===== -->
-  <section class="card" id="system">
-    <div class="card-h">
-      <span class="t" data-i18n="detail">合约公共统计数据</span>
-      <button type="button" class="renew" id="btnRefresh"></button>
-    </div>
-    <div class="kv-list kvd">
-      <div class="kvr"><span class="k" data-i18n="kBal2">当前合约余额</span><span class="v" id="k_bal">—</span><span class="d" data-i18n="kBal2D">合约地址上现存的 ETH</span></div>
-      <div class="kvr"><span class="k" data-i18n="kRefund2">初始存款返还金额</span><span class="v" id="k_refund">—</span><span class="d" data-i18n="kRefund2D">已扣除后续提款中的抵扣部分。</span></div>
-      <div class="kvr"><span class="k" data-i18n="kDep2">存入记账总额</span><span class="v" id="k_dep">—</span><span class="d" data-i18n="kDep2D">可能含奖励折算</span></div>
-      <div class="kvr"><span class="k" data-i18n="kWit2">整体取款</span><span class="v" id="k_wit">—</span><span class="d" data-i18n="kWit2D">合约提款记账总额</span></div>
-      <div class="kvr"><span class="k" data-i18n="kDsp2">核算值 DSP</span><span class="v" id="k_dsp">—</span><span class="d" data-i18n="kDsp2D">合约内部指标，不代表独立托管</span></div>
-      <div class="kvr" id="addressRow"><span class="k" id="addressTitle" data-i18n="addressTitle"></span><span class="v" id="addressCount" data-i18n="addressMinimum"></span><span class="d"><span data-i18n="addressNote"></span><a id="participantsLink" href="https://eth.blockscout.com/token/0x9bdf81e6066d32764b7e75a1b5577237e06d9364?tab=holders" target="_blank" rel="noopener noreferrer" aria-labelledby="addressTitle participantsLink" data-i18n="viewOnChain">链上查看 ↗</a></span><button type="button" class="paperBtn metricHelp" id="addressHelp" aria-haspopup="dialog" aria-controls="metricInfo" aria-labelledby="addressCount addressTitle"></button></div>
-      <div class="kvr"><span class="k" data-i18n="kHolders">合约记录</span><span class="v"><a id="holderLink" href="#" target="_blank" rel="noopener" data-i18n="viewOnChain">链上查看 ↗</a></span><span class="d" data-i18n="kHoldersD">地址数量不等于人数</span></div>
-    </div>
-
-    <div class="loop-box">
-      <div class="loop-h">
-        <span class="lt" data-i18n="loopTitle">周期与重启状态</span>
-        <div class="renewPair"><span class="pill" id="loopCycle">—</span><button type="button" class="renew" id="loopReload"></button></div>
-      </div>
-      <div class="ratioLine"><span data-i18n="ratioTitle"></span><b id="loopPct">—</b></div><div class="loop-bar"><div class="loop-fill" id="loopFill"></div></div>
-      <div class="loop-kv">
-        <div class="lk"><span class="k" data-i18n="loopBal">当前合约余额</span><span class="v" id="loopBal">—</span></div>
-        <div class="lk"><span class="k" data-i18n="loopNeed">核算值 DSP</span><span class="v" id="loopNeed">—</span></div>
-        <div class="lk"><span class="k" data-i18n="loopGap">余额 − DSP</span><span class="v" id="loopGap">—</span></div>
-        <div class="lk"><span class="k" data-i18n="loopEta">等待计时</span><span class="v" id="loopEta">—</span></div>
-      </div>
-      <div class="loop-state rs-action"><span id="loopState">—</span><button class="paperBtn rs-help" type="button" aria-haspopup="dialog" aria-controls="restartInfo"></button></div><div class="rs-times" id="rsTimes" hidden><div><span data-i18n="startLabel"></span><b id="rsStart"></b></div><div><span data-i18n="endLabel"></span><b id="rsEnd"></b></div><div><span data-i18n="elapsedLabel"></span><b id="rsElapsed"></b></div></div>
-      <div class="loop-note" data-i18n="loopNote">进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。</div>
-    </div>
-    <div class="note">
-      <span data-i18n="note1">以太坊主网。报价和账面奖励不保证兑付，可能损失未收回资金。</span>
-      <br>
-      <span data-i18n="note2">合约地址：</span>
-      <a id="scanLink" href="#" target="_blank" rel="noopener">0x9bDF…9364</a>
-    </div>
-  </section>
 
 
 
   <footer class="foot" id="mutualFooter">
   <p class="mutualWish"><span aria-hidden="true">❤️</span> <span data-i18n="mutualWish">今天帮助别人，明天也愿有人向你伸出援手。</span></p>
-  <p data-i18n="mutualChoice">互助出于自愿，量力而行，尊重每个人的选择。</p>
-  <p class="mutualRisk" data-i18n="mutualRisk">互助是愿望，不保证兑付。合约余额不足时，未收回的资金可能全部损失。</p>
+  <p data-i18n="mutualChoice">互助出于自愿，量力而行。</p>
   <p data-i18n="foot1">Mutual Uniting System · 互助联合系统</p>
-  <small data-i18n="foot2"></small>
 </footer>
 </div>
 
@@ -1140,6 +1208,13 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
       <button data-look="dense"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b data-i18n="styleDense">紧凑</b></button>
     </div>
     <p id="lookNote" class="sw-note" aria-live="polite"></p>
+    <strong class="ideaTitle" data-i18n="ideaTitle">理念主题</strong>
+    <div class="ideaCards" id="ideaCards">
+      <button data-theme="care" aria-pressed="false"><span class="dot" style="--sw-bg:#d4576a"></span><b data-i18n="themeCare">爱心</b></button>
+      <button data-theme="mutual" aria-pressed="false"><span class="dot" style="--sw-bg:#1f8a72"></span><b data-i18n="themeMutual">互助</b></button>
+      <button data-theme="justice" aria-pressed="false"><span class="dot" style="--sw-bg:#5b9bd5"></span><b data-i18n="themeJustice">正义</b></button>
+      <button data-theme="hope" aria-pressed="false"><span class="dot" style="--sw-bg:#6fb47e"></span><b data-i18n="themeHope">善意</b></button>
+    </div>
     <strong data-i18n="colorTitle">自定义底色</strong>
     <div class="sw-note" data-i18n="keepColor">只选风格会保留当前颜色。</div>
     <div class="swatches" id="swatches">
@@ -1186,7 +1261,7 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #quoteBasi
 #eqAt{color:var(--accent);font-weight:700}
 #eqStart{text-align:right}
 @media(max-width:420px){#eqChart .eqBody{padding:12px 13px;gap:8px}#eqChart #eqBars button{font-size:10px}}
-#eqChart{margin:auto}#eqChart form .leave{background:var(--panel);border-radius:50%;border:1px solid var(--line);width:30px;height:30px;font:20px/1 sans-serif;display:grid;place-items:center}#eqChart form .leave:focus-visible{outline:1px solid var(--accent)}#eqChart #eqBars{background-position:0 8px}#eqChart #eqBars{display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));height:auto;background:none;gap:4px}
+#eqChart{margin:auto}#eqChart form .leave{background:var(--panel);border-radius:50%;border:1px solid var(--line);width:30px;height:30px;font:0/1 sans-serif;display:grid;place-items:center}#eqChart form .leave:focus-visible{outline:1px solid var(--accent)}#eqChart #eqBars{background-position:0 8px}#eqChart #eqBars{display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));height:auto;background:none;gap:4px}
 #eqChart #eqBars button{position:relative;isolation:isolate;overflow:hidden;min-height:36px;border:1px solid var(--line);border-radius:5px;justify-content:center;padding:2px 1px;gap:0;line-height:13px;background:var(--panel2);font-size:11px}
 #eqChart #eqBars button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 #eqChart #eqBars i{position:absolute;inset:0 auto 0 0;background:#46a56a;opacity:.34!important;z-index:-1;border-radius:0}
@@ -1366,11 +1441,17 @@ function paintSwatches(){
     el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on))
   })
   document.querySelectorAll('.lookCards button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===lookMode)))
+  document.querySelectorAll('#ideaCards button').forEach(b=>{
+    b.setAttribute('aria-pressed',String(b.dataset.theme===themeMode))
+  })
   const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.']}
   document.getElementById('lookNote').textContent=copy[lookMode][lang==='en'?1:0]
 }
 document.querySelectorAll('.lookCards button').forEach(b=>b.onclick=()=>{
   lookMode=b.dataset.look;applyTheme();paintSwatches()
+})
+document.querySelectorAll('#ideaCards button').forEach(b=>{
+  b.onclick=()=>{ themeMode=b.dataset.theme; applyTheme(); paintSwatches(); };
 })
 const lookSheet=document.getElementById('mColor')
 function discardLook(){
@@ -1444,14 +1525,14 @@ const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
  lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],
+ ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],
  keepColor:['只选风格会保留当前颜色。','Your color stays the same unless you pick a new one.'],saveStyle:['保存外观','Save appearance'],
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
 firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
 riskTitle:['钱包读取确认与风险提示','Wallet access and risks'],
 riskBody:['参与完全自愿。系统不保证本金或收益。可提取金额取决于合约余额和其他参与者的资金流入，您可能损失全部投入。请勿使用生活费、应急资金或借款。','Participation is voluntary. Neither principal nor returns are guaranteed. Withdrawals depend on available funds and participant inflows. You could lose everything you contribute. Do not use living expenses, emergency funds or borrowed money.'],
 mutualWish:['今天帮助别人，明天也愿有人向你伸出援手。','Help someone today. May someone lend you a hand tomorrow.'],
-mutualChoice:['互助出于自愿，量力而行，尊重每个人的选择。','Help freely, within your means, and respect each person’s choice.'],
-mutualRisk:['互助是愿望，不保证兑付。合约余额不足时，未收回的资金可能全部损失。','Mutual aid is an aspiration. Payouts are not guaranteed. Insufficient funds may mean losing all unrecovered contributions.'],
+mutualChoice:['互助出于自愿，量力而行。','Help freely, within your means.'],
 eqOpen:['打开爱心计算器 · 未来援助预估','Open calculator · Aid estimate'],riskRead:['本站曾触发 MetaMask 风险警告，原因仍在核查。请选「仅浏览」，不要忽略钱包警告。若同意读取，页面将查询公开地址及 ENS 主名称，不请求签名或提交交易。','MetaMask flagged this site. Choose Browse only. Never bypass wallet warnings. Address access includes ENS lookup. No signing or transactions.'],
 riskAllow:['同意读取钱包地址','Allow address access'],
 riskDismiss:['仅浏览，不连接钱包','Browse without connecting'],
@@ -1460,7 +1541,7 @@ connect:['连接钱包','Connect wallet'],myAddress:['我的地址','My address'
 depView:['提供 ❤️ 援助预检','Deposit check'],witView:['得到 ❤️ 援助预检','Withdrawal check'],totalDep:['累计存入记账','Deposit ledger'],hDep:['可能包含奖励折算','May include reward credits'],totalWit:['累计提取记账','Withdrawal ledger'],hWit:['以实际转账核对到账','Check transfers for receipts'],
 g1d:['合约记账单位，14 位小数。','Accounting unit with 14 decimals.'],g2d:['分别为存入与提取时每 MUS 的 ETH 报价。','ETH per MUS on entry and exit.'],g5t:['个人估值','Account estimate'],g5d:['仅为查询值，受实际余额与结算规则限制。','Subject to balance and settlement rules.'],g6d:['合约的累计返还字段，不代表所有提款。','Contract refund total, distinct from withdrawals.'],
 fSell:['存入价 / MUS','Entry / MUS'],fBuy:['回购价 / MUS','Buyback / MUS'],nextPack:['下一包 · 公式推算','Next · model'],fTok:['剩余 MUS','Remaining MUS'],fMaxDep:['剩余容量','Remaining capacity'],
-kDep2:['存入记账总额','Credited deposits'],kDep2D:['可能含奖励折算','May include reward credits'],kWit2D:['合约提款记账总额','Withdrawal ledger total'],kDsp2:['核算值 DSP','DSP'],kDsp2D:['合约内部指标，不代表独立托管','Internal metric, not segregated funds'],kHolders:['合约记录','Contract'],kHoldersD:['地址数量不等于人数','Addresses are not people'],loopNeed:['核算值 DSP','DSP'],loopGap:['余额 − DSP','Balance − DSP'],loopEta:['等待计时','Waiting time'],loopTitle:['周期与重启状态','Cycle and restart'],loopNote:['进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。','Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.'],
+kDep2:['存入记账总额','Credited deposits'],kDep2D:['可能含奖励折算','May include reward credits'],kWit2D:['合约提款记账总额','Withdrawal ledger total'],kDsp2:['核算值 DSP','DSP'],kDsp2D:['合约内部指标，不代表独立托管','Internal metric, not segregated funds'],kHolders:['合约记录','Contract'],kHoldersD:['地址数量不等于人数','Addresses are not people'],loopNeed:['核算值 DSP','DSP'],loopGap:['余额 − DSP','Balance − DSP'],loopEta:['等待计时','Waiting time'],loopTitle:['周期与重启状态','Cycle and restart'],loopNote:['进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。','Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.'],restartLabel:['重启状态','Restart status'],
 note1:['以太坊主网。报价和账面奖励不保证兑付，可能损失未收回资金。','Mainnet. Unrecovered funds are at risk.'],foot1:['Mutual Uniting System · 互助联合系统','Mutual Uniting System'],foot2:['下一包按正常换包公式推算，重启时不适用。','Next pack assumes normal progression without restart.']}
 Object.assign(labels,{
 myQuota:['爱心估值（ETH）','Estimated value (ETH)'],history:['个人援助记录','Personal history'],rewardLabel:['累计奖励记账','Reward credits'],closeEntry:['关闭','Close'],
@@ -1543,6 +1624,7 @@ const renewLabels={
 function paintRenew(){
  for(const [id,names] of Object.entries(renewLabels)){
   const button=$(id),pending=id==='fxReload'?marketBusy:busy
+  if(!button) continue
   const label=pending?tr('正在刷新','Refreshing'):tr(...names)
   button.disabled=pending
   button.setAttribute('aria-busy',String(pending))
@@ -1553,6 +1635,7 @@ function paintRenew(){
 function setupRefresh(){
  for(const id in renewLabels){
   const button=$(id)
+  if(!button) continue
   button.innerHTML=renewIcon
   button.onclick=async()=>{
    const fx=id==='fxReload'
@@ -1617,9 +1700,6 @@ function drawPack(num,tokens,sell,buy,left,bal,waiting){
  put('p_tag',packName(num));put('n_tag',nx?packName(num+1n):tr('下一包','Next'))
  const data=[['sell',sell*unit,nx&&nx[0]*unit],['buy',buy*unit,nx&&nx[1]*unit],['cap',cap*sell,nx&&cap*nx[0]],['maxdep',left,nx&&cap*nx[0]]]
  for(const [id,x,y] of data){packLine('p_'+id,x);packLine('n_'+id,y)}
- put('modelNote',!valid?tr('剩余数量超过标准包容量，暂不计算进度。','Inventory exceeds standard capacity. Progress unavailable.'):nx?tr('下一包按正常换包推算，重启时不适用。剩余容量不代表可提款金额。','Next pack assumes normal rollover, excluding restarts. Capacity is not withdrawable ETH.'):tr('当前报价与公式不符，暂不显示推算。','Prices could not be verified. Estimate unavailable.'))
- put('packBalance',tr('重启状态','Restart status'))
-
  $('packHelp').innerHTML=paperIcon+'<span>'+tr('进度说明','How it works')+'</span>'
  $('packValues').innerHTML=[[tr('净分配','Net allocated'),valid?amount(sold,14)+' MUS':'—'],[tr('剩余','Remaining'),amount(tokens,14)+' MUS'],[tr('剩余容量','Remaining capacity'),amount(left)+' ETH'],[tr(...labels.packBook),book==null?missing:amount(book)+' ETH'],[tr(...labels.packCash),amount(bal)+' ETH']].map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')
 
@@ -1662,8 +1742,8 @@ function tickRestart(){
  const state=restartState(words(view.raw,13)[12]===1n,view.start,view.time,delta)
  const mark=snapshot?tr('快照 · ','Snapshot · '):stale?tr('上次读取 · ','Last read · '):''
  const lamp=stale||!state.lamp?'grey':state.lamp
- for(const key of ['packStatus','loopState','restartSummary']){
-  const label=mark+state.status+(key==='packStatus'?' ›':'')
+ for(const key of ['loopState','restartSummary']){
+  const label=mark+state.status+(key==='loopState'?' ›':'')
   if($(key).textContent!==label)put(key,label)
   $(key).dataset.lamp=lamp
  }
@@ -1681,6 +1761,7 @@ Object.assign(labels,{
  detail:['合约公共统计数据','Contract statistics'],
  kBal2:['当前合约余额','Current contract balance'],kDsp2:['核算值 DSP','DSP'],
  kDep2:['累计提供援助','Total aid provided'],kWit2:['累计得到援助','Total aid received'],
+ helpDep:['累计提供帮助','Help given'],helpWit:['累计得到帮助','Help received'],
  kRefund2:['初始存款返还金额','Initial deposit refunds'],kHolders:['合约交易记录','Contract transactions'],
  kBal2D:['当前区块内合约实际持有的 ETH。','ETH held by the contract at this block.'],
  kDsp2D:['合约计算提款额度时用的参考值，并没有另存一笔 ETH。','An accounting value, not a separate reserve.'],
@@ -1695,8 +1776,6 @@ Object.assign(labels,{
 const publicRows=[
  ['k_bal','kBal2','合约地址在该区块持有的 ETH。个人能提取多少还受账户记录和结算规则限制。','ETH held at this block. Individual payouts also depend on account records and settlement rules.'],
  ['k_dsp','kDsp2','当前包存入记账额，加上全系统差额记账额，减去当前包差额记账额，再减去初始存款返还金额。结果小于零时按零计算。DSP 不代表保本承诺。','Current pack deposits plus total disparity, less current pack disparity and the first-refund balance, floored at zero. DSP does not guarantee repayment.'],
- ['k_dep','kDep2','合约把每笔计入的存款和奖励折算额相加。因此累计值可能高于实际转入的 ETH。','The contract adds credited deposits and bonus equivalents. The total can exceed actual ETH inflows.'],
- ['k_wit','kWit2','合约把提款额、抵扣的首笔返还额和计入的奖励相加。计算实际到账时请查看对应的 ETH 转账。','The ledger adds withdrawals, first-refund offsets and credited bonuses. Check ETH transfers for actual amounts received.'],
  ['k_refund','kRefund2','合约把所有参与者首次存款时的即时返还金额相加，再减去后续提款中已抵扣的部分。这个数会随抵扣减少，不能用来判断还能提取多少 ETH。','Immediate first refunds increase this balance. Refund offsets used during withdrawals reduce it. It is neither lifetime refunds nor available ETH.']
 ]
 Object.assign(labels,{
@@ -1718,7 +1797,7 @@ function paintMetric(){
  }
  const [id,label,zh,en]=activeMetric
  put('metricTitle',tr(...labels[label]));put('metricNumber',$(id).title+' ETH')
- put('metricText',tr(zh,en));put('metricBlock',$('sync').textContent)
+ put('metricText',tr(zh,en));{const se=$('sync');if(se)put('metricBlock',se.textContent)}
 }
 function setupPublicStats(){
  $('participantsLink').href='https://eth.blockscout.com/token/'+contract+'?tab=holders'
@@ -1763,15 +1842,27 @@ function paintFirstAid(){
  $('u_firstAid').title=stamp
  put('u_daysTogether',valid?days+tr(' 天',days===1?' day':' days'):'—')
 }
+function refreshHeadAddr(ensName=''){
+ const el=$('headAddr');if(!el)return
+ const addr=account.addr||''
+ const wide=window.matchMedia('(min-width:768px)').matches
+ if(!addr||!wide){el.hidden=true;el.textContent='';return}
+ el.textContent=ensName||addr.slice(0,6)+'…'+addr.slice(-4)
+ el.title=addr;el.hidden=false
+}
 function drawAccount(){
  paintFirstAid()
  const a=account,d=a.data,button=$('btnConnect')
- const name={green:['已连接','Connected'],yellow:['连接中','Syncing'],grey:['连接钱包','Connect wallet'],red:['连接异常','Check wallet']}[a.phase]
+ const status={green:['已连接','Connected'],yellow:['连接中','Syncing'],grey:['连接钱包','Connect wallet'],red:['连接异常','Check wallet']}[a.phase]
  const info=d?tr('以太坊主网 · 区块 ','Ethereum · Block ')+Number(d.block):a.notice?tr(...wNotes[a.notice]):''
- put('btnConnect',tr(...name));button.dataset.lamp=a.phase
+ const ensEl=$('ensPrimary');const ensName=ensEl&&!ensEl.hidden?ensEl.textContent.trim():''
+ const addr=a.addr||''
+ const short=addr?addr.slice(0,6)+'…'+addr.slice(-4):''
+ button.textContent=addr?(ensName||short):tr(...status)
+ button.dataset.lamp=a.phase
  drawEns(a)
- put('myAddr',a.addr||tr('连接钱包后显示','Shown after connecting'))
- put('accountHint',info);$('accountHint').dataset.problem=String(a.phase==='red')
+ refreshHeadAddr(ensName)
+ const hint=$('accountHint');if(hint){hint.textContent=info;hint.dataset.problem=String(a.phase==='red')}
  $('wTotals').hidden=!d
  for(const key of ['quota','mus','star','margin','firstReturn','refund','packDep','packWit','totalIn','totalOut']){
   const node=$('u_'+key);node.removeAttribute('title');node.textContent=key==='quota'?'— ETH':key==='mus'?'— MUS':'—'
@@ -1794,7 +1885,7 @@ function drawWalletBox(){
  const a=account
  put('wClose','×');$('wClose').setAttribute('aria-label',tr('关闭','Close'))
  put('wIntro',tr('使用您选择的钱包节点查询以太坊主网。已获授权的地址会在打开页面时自动识别。','Read Ethereum data through your chosen wallet. Previously authorized accounts are detected automatically.'))
- put('wStatus',[a.addr,$('accountHint').textContent||(!wallets.size?tr(...wNotes.none):tr(...wNotes.choose))].filter(Boolean).join(' · '))
+ const hn=$('accountHint');const ht=hn?hn.textContent:'';put('wStatus',[a.addr,ht||(!wallets.size?tr(...wNotes.none):tr(...wNotes.choose))].filter(Boolean).join(' · '))
  $('wStatus').dataset.lamp=a.phase
  const choices=$('wChoices');choices.replaceChildren()
  for(const [provider,name] of wallets){
@@ -1807,10 +1898,11 @@ function drawWalletBox(){
  put('wStop',tr('停止本页读取','Stop reading on this page'))
 }
 async function drawEns(a){
- const el=$('ensPrimary'),owner=a.addr.toLowerCase()
+ const el=$('ensPrimary');if(!el)return
+ const owner=a.addr.toLowerCase()
  const key=a.phase==='green'&&owner?owner+':'+a.epoch:''
  if(el.dataset.key===key)return
- el.dataset.key=key;el.hidden=true;el.textContent=''
+ el.dataset.key=key;el.hidden=true;el.textContent='';refreshHeadAddr()
  if(!key)return
  try{
   // ENS Universal Resolver.reverse(bytes,uint256) verifies forward resolution.
@@ -1822,7 +1914,7 @@ async function drawEns(a){
   if(!n||n>255||r.length<258+n*2)return
   const name=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(r.slice(258,258+n*2).match(/../g),v=>parseInt(v,16)))
   if(!name.includes('.')||/[\s\u0000-\u001f\u007f-\u009f\u200b\u202a-\u202e\u2066-\u2069<>]/u.test(name))return
-  el.textContent=name;el.hidden=false
+  el.textContent=name;el.hidden=false;refreshHeadAddr(name)
  }catch{}
 }
 function showPhase(phase,notice='',data=null){
@@ -1960,12 +2052,13 @@ function render(){
  tickRestart()
  $('rsClose').setAttribute('aria-label',tr(...labels.closeEntry))
  document.querySelectorAll('.rs-help').forEach(b=>{b.setAttribute('aria-label',tr(...labels.restartTitle));b.title=tr(...labels.restartTitle)})
- put('sync',(view===fallback||view.snapshot?tr('历史快照','Snapshot'):error||Date.now()-chainAt>120000?tr('上次读取','Last read'):tr('已读取主网','Mainnet'))+' · '+tr('区块 ','Block ')+Number(view.block)+(busy?tr(' · 查询中',' · Loading'):''))
+ const syncEl=$('sync');
+ if(syncEl)put('sync',(view===fallback||view.snapshot?tr('历史快照','Snapshot'):error||Date.now()-chainAt>120000?tr('上次读取','Last read'):tr('已读取主网','Mainnet'))+' · '+tr('区块 ','Block ')+Number(view.block)+(busy?tr(' · 查询中',' · Loading'):''))
  for(const [id,label] of publicRows)$(id).closest('.kvr').querySelector('.metricHelp').setAttribute('aria-label',tr(...labels[label])+tr('说明',' details'))
  paintMetric()
  put('banner',error);$('banner').classList.toggle('on',!!error)
  document.body.classList.toggle('noChain',!chainAt)
- if(!chainAt)put('sync',busy?tr('正在读取主网…','Reading mainnet…'):tr('主网数据暂不可用，请刷新。','Mainnet data unavailable. Retry.'))
+ if(!chainAt){const se=$('sync');if(se)put('sync',busy?tr('正在读取主网…','Reading mainnet…'):tr('主网数据暂不可用，请刷新。','Mainnet data unavailable. Retry.'))}
  drawAccount()
  paintRates();renderHistory()
 
@@ -2299,9 +2392,9 @@ function renderHistory(force=false){
  document.querySelectorAll('.paperBtn').forEach(b=>b.setAttribute('aria-label',b.previousElementSibling.textContent+tr('说明',' details')))
  const a=account.data
  const rows={dep:ledgerRows('dep'),wit:ledgerRows('wit'),reward:ledgerRows('reward')}
- for(const k of ['dep','wit','reward']){
+ for(const k of ['dep','wit']){
   const list=rows[k],btn=document.querySelector('[data-detail="'+k+'Detail"]')
-  const total=k==='reward'?list?list.reduce((n,r)=>n+r.v[6],0n):null:a?a.u[k==='dep'?3:4]:null
+  const total=a?a.u[k==='dep'?3:4]:null
   put('u_'+k,total==null?'—':fmtLog(total,k,true))
   btn.firstElementChild.textContent=tr(...logNames[k])+(list?' ('+list.length+')':'')
   btn.lastElementChild.textContent='›'
@@ -2312,7 +2405,7 @@ function renderHistory(force=false){
   }
  }
  const status=!a?tr('授权并读取主网后显示个人记录。','Connect to view records.'):rows.dep===false||rows.wit===false?tr('部分流水读取失败或合计不符，未核实的清单已隐藏。点击 ↻ 重试。','Some records could not be verified. Retry with ↻.'):!rows.dep||!rows.wit?tr('正在核对主网交易回执…','Checking mainnet receipts…'):tr('存取款记账合计已核对 · 区块 ','Ledger totals matched · Block ')+ledger.block
- put('sampleFlag',status)
+ const sf=$('sampleFlag');if(sf)put('sampleFlag',status)
 }
 $('bookSample').onclick=()=>{ledger=null;renderHistory(true)}
 $('bookClose').onclick=()=>$('book').close()
@@ -2367,7 +2460,7 @@ function fitOfficeLine(el,maxSize){
  fit()
 }
 fitOfficeLine(document.querySelector('[data-i18n="heroSub"]'),12)
-fitOfficeLine($('myAddr'),14)
+const ma=$('myAddr');if(ma)fitOfficeLine(ma,14)
 setupPublicStats();setupRefresh();applyLang();syncNavigation();updateQuotes()
 const notice=$('riskNotice')
 function requestReadConsent(){
