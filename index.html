@@ -795,9 +795,13 @@ body{font-variant-numeric:tabular-nums}
 }
 .me-addr .ad{font-weight:600}
 .head-actions{display:flex;align-items:center;gap:8px;min-width:0}
-.head-addr{display:none;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw;font-variant-numeric:tabular-nums}
-@media(min-width:768px){.head-addr{display:inline-flex}}
-.head-addr:empty{display:none}
+.wallet-identity[hidden]{display:none!important}
+.wallet-identity{display:flex;flex-direction:column;gap:7px;margin:-4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text)}
+.wallet-id-row,.wallet-id-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wallet-full-address{font-size:12px;line-height:1.5;min-width:0;flex:1;overflow-wrap:anywhere;word-break:break-all;user-select:all;font-variant-numeric:tabular-nums}
+.wallet-identity .btn{flex:0 0 auto;white-space:nowrap}
+#walletCopyFeedback{font-size:12px;color:var(--muted);flex:1;min-width:0}
+#btnConnect{max-width:min(56vw,320px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #personal .me-item.hero.dual{position:relative;isolation:isolate;border-radius:15px;box-shadow:inset 0 1px 1px var(--glint),0 3px 5px -4px #32200840;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 11%,var(--panel2)),var(--panel) 58%,var(--panel2))}
 #personal .dual:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--accent);opacity:var(--engrave);-webkit-mask:var(--weave) center top/100% 100% no-repeat;mask:var(--weave) center top/100% 100% no-repeat}
 #personal .hero-col{gap:4px;align-items:stretch}
@@ -990,9 +994,13 @@ html[data-look=dense] #logList{max-height:59dvh}
         <span class="t" data-i18n="myStats">个人统计数据</span>
       </div>
       <div class="head-actions">
-        <span id="headAddr" class="head-addr" hidden></span>
+        <span id="ensPrimary" hidden aria-hidden="true" style="display:none"></span>
         <button class="btn btn-sm" id="btnConnect" type="button" aria-haspopup="dialog" aria-controls="walletBox" data-lamp="grey">连接钱包</button>
       </div>
+    </div>
+    <div id="walletIdentity" class="wallet-identity" hidden>
+      <div class="wallet-id-row"><span id="walletFullAddress" class="wallet-full-address" dir="ltr"></span><button id="walletCopy" type="button" class="btn btn-sm">复制</button></div>
+      <div class="wallet-id-footer"><span id="walletCopyFeedback" role="status" aria-live="polite"></span><button id="walletManage" type="button" class="btn btn-sm btn-ghost">钱包设置</button></div>
     </div>
     <div class="me-actions"><button class="btn btn-dep" id="depView" aria-haspopup="dialog" data-i18n="depView">提供 ❤️ 援助预检</button><button class="btn btn-wit" id="witView" aria-haspopup="dialog" data-i18n="witView">得到 ❤️ 援助预检</button></div>
 
@@ -1841,26 +1849,69 @@ function paintFirstAid(){
  $('u_firstAid').title=stamp
  put('u_daysTogether',valid?days+tr(' 天',days===1?' day':' days'):'—')
 }
-function refreshHeadAddr(ensName=''){
- const el=$('headAddr');if(!el)return
- const addr=account.addr||''
- const wide=window.matchMedia('(min-width:768px)').matches
- if(!addr||!wide){el.hidden=true;el.textContent='';return}
- el.textContent=ensName||addr.slice(0,6)+'…'+addr.slice(-4)
- el.title=addr;el.hidden=false
+function identityAddress(){
+ const a=account,addr=a.addr||''
+ return a.provider&&!a.paused&&a.phase==='green'&&/^0x[0-9a-f]{40}$/i.test(addr)?addr:''
+}
+function closeWalletIdentity(){
+ const panel=$('walletIdentity'),button=$('btnConnect')
+ panel.hidden=true;panel.dataset.owner=''
+ button.setAttribute('aria-expanded','false')
+ put('walletCopyFeedback','')
+}
+function refreshHeadAddr(){
+ const button=$('btnConnect'),panel=$('walletIdentity')
+ if(!button||!panel)return
+ const addr=account.addr||'',active=identityAddress(),ensEl=$('ensPrimary')
+ const key=active?active.toLowerCase()+':'+account.epoch:''
+ const name=key&&ensEl&&ensEl.dataset.key===key&&!ensEl.hidden?ensEl.textContent.trim():''
+ if(addr)button.textContent=name||addr.slice(0,6)+'…'+addr.slice(-4)
+ button.setAttribute('aria-controls',active?'walletIdentity':'walletBox')
+ if(active)button.removeAttribute('aria-haspopup');else button.setAttribute('aria-haspopup','dialog')
+ if(!active||(!panel.hidden&&panel.dataset.owner!==active.toLowerCase()))closeWalletIdentity()
+ button.setAttribute('aria-expanded',String(!!active&&!panel.hidden))
+ if(!panel.hidden){put('walletFullAddress',active);put('walletCopy',tr('复制','Copy'));put('walletManage',tr('钱包设置','Wallet settings'))}
+}
+function openWalletDialog(){
+ detectWallet();drawWalletBox();$('walletBox').showModal()
+}
+function handleWalletIdentityClick(){
+ const addr=identityAddress(),panel=$('walletIdentity')
+ if(!addr){closeWalletIdentity();openWalletDialog();return}
+ if(!panel.hidden){closeWalletIdentity();return}
+ panel.dataset.owner=addr.toLowerCase();panel.hidden=false
+ put('walletFullAddress',addr);put('walletCopy',tr('复制','Copy'));put('walletManage',tr('钱包设置','Wallet settings'))
+ put('walletCopyFeedback','');$('btnConnect').setAttribute('aria-expanded','true')
+}
+async function copyWalletIdentity(){
+ const addr=identityAddress(),panel=$('walletIdentity')
+ if(!addr||panel.hidden||panel.dataset.owner!==addr.toLowerCase())return
+ try{
+  try{
+   if(!navigator.clipboard?.writeText)throw Error('clipboard')
+   await navigator.clipboard.writeText(addr)
+  }catch{
+   const temp=document.createElement('textarea'),focus=document.activeElement
+   temp.value=addr;temp.readOnly=true;temp.style.cssText='position:fixed;left:-9999px;top:0;opacity:0'
+   document.body.appendChild(temp)
+   try{temp.focus();temp.select();temp.setSelectionRange(0,addr.length);if(!document.execCommand('copy'))throw Error('clipboard')}finally{temp.remove();if(focus?.focus)focus.focus()}
+  }
+  if(identityAddress()===addr&&!panel.hidden&&panel.dataset.owner===addr.toLowerCase())put('walletCopyFeedback',tr('已复制','Copied'))
+ }catch{
+  if(identityAddress()===addr&&!panel.hidden&&panel.dataset.owner===addr.toLowerCase())put('walletCopyFeedback',tr('请长按地址复制','Press and hold the address to copy'))
+ }
 }
 function drawAccount(){
  paintFirstAid()
  const a=account,d=a.data,button=$('btnConnect')
  const status={green:['已连接','Connected'],yellow:['连接中','Syncing'],grey:['连接钱包','Connect wallet'],red:['连接异常','Check wallet']}[a.phase]
  const info=d?tr('以太坊主网 · 区块 ','Ethereum · Block ')+Number(d.block):a.notice?tr(...wNotes[a.notice]):''
- const ensEl=$('ensPrimary');const ensName=ensEl&&!ensEl.hidden?ensEl.textContent.trim():''
  const addr=a.addr||''
  const short=addr?addr.slice(0,6)+'…'+addr.slice(-4):''
- button.textContent=addr?(ensName||short):tr(...status)
+ button.textContent=addr?short:tr(...status)
  button.dataset.lamp=a.phase
  drawEns(a)
- refreshHeadAddr(ensName)
+ refreshHeadAddr()
  const hint=$('accountHint');if(hint){hint.textContent=info;hint.dataset.problem=String(a.phase==='red')}
  $('wTotals').hidden=!d
  for(const key of ['quota','mus','star','margin','firstReturn','refund','packDep','packWit','totalIn','totalOut']){
@@ -1913,7 +1964,7 @@ async function drawEns(a){
   if(!n||n>255||r.length<258+n*2)return
   const name=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(r.slice(258,258+n*2).match(/../g),v=>parseInt(v,16)))
   if(!name.includes('.')||/[\s\u0000-\u001f\u007f-\u009f\u200b\u202a-\u202e\u2066-\u2069<>]/u.test(name))return
-  el.textContent=name;el.hidden=false;refreshHeadAddr(name)
+  el.textContent=name;el.hidden=false;refreshHeadAddr()
  }catch{}
 }
 function showPhase(phase,notice='',data=null){
@@ -2026,7 +2077,9 @@ function setupWallet(){
  }
  window.addEventListener('eip6963:announceProvider',e=>registerWallet(e.detail?.provider,e.detail?.info?.name))
  window.addEventListener('ethereum#initialized',auto)
- $('btnConnect').onclick=()=>{detectWallet();drawWalletBox();$('walletBox').showModal()}
+ $('btnConnect').onclick=handleWalletIdentityClick
+ $('walletCopy').onclick=copyWalletIdentity
+ $('walletManage').onclick=()=>{closeWalletIdentity();openWalletDialog()}
  $('wStop').onclick=()=>{
   useWallet(null);account.paused=true;account.requesting=false
   $('walletBox').close();showPhase('grey','paused')
