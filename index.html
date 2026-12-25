@@ -439,7 +439,8 @@ body:has(#aid[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#aid[open]{animation:none}}
 </style>
 <style>.topbar-in{padding-block:2px}
-.topbar-in>.brand-logo,.topbar-in>.ctrls{align-self:end}
+.topbar-in>.brand-logo{align-self:end}
+.topbar-in>.ctrls{align-self:center}
 #aid .part button:disabled,#aid .switch input:disabled{opacity:.5;cursor:not-allowed}
 #aid .part button{white-space:nowrap;font-size:12px;padding-inline:8px}
 #aid .field{gap:5px;padding-inline:8px}
@@ -447,7 +448,7 @@ body:has(#aid[open]){overflow:hidden}
 #aid #txHint,#aid #useNote{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
 #aid #aval{min-width:0}
 .topbar .seg{border-radius:8px;align-items:center;padding:1px;gap:1px}
-.topbar #langSeg button,.topbar .seg.icon button{position:relative;display:grid;place-items:center;height:20px;padding-block:0;border-radius:5px;line-height:1}
+.topbar #langSeg button,.topbar .seg.icon button{position:relative;display:grid;place-items:center;height:24px;padding-block:0;border-radius:5px;line-height:1}
 .topbar .seg button::after{content:"";position:absolute;inset:-4px 0}
 .topbar #langSeg button{font-size:12px;padding-inline:6px;min-width:26px}
 .topbar .seg.icon button{font-size:13px;min-width:22px;padding-inline:3px}
@@ -459,7 +460,7 @@ body:has(#aid[open]){overflow:hidden}
 @media(max-width:365px){
  .topbar .ctrls{gap:3px}
  .topbar .seg{gap:1px}
- .topbar #langSeg button,.topbar .seg.icon button{height:18px;font-size:11px}
+ .topbar #langSeg button,.topbar .seg.icon button{height:22px;font-size:11px}
  .topbar .seg.icon button{min-width:18px;padding-inline:2px}
  .topbar #langSeg button{min-width:24px;padding-inline:4px}
 }
@@ -707,7 +708,7 @@ dialog .renewMessage{margin:4px 0;background:var(--panel2)}
 .sheet-h .x::after,#bookClose::after,#restartInfo #rsClose::after,#eqChart form .leave::after,#aidClose::after,#wClose::after{transform:translate(-50%,-50%) rotate(-45deg)}
 #walletBox .btn{width:100%;margin-top:8px;overflow-wrap:anywhere}
 #walletBox [hidden]{display:none}
-#btnConnect{background:var(--panel2);color:var(--text);border:1px solid var(--line);min-height:36px;font-weight:600;display:inline-flex;align-items:center;padding:7px 10px}
+#btnConnect{background:var(--panel2);color:var(--text);border:1px solid var(--line);min-height:32px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;padding:5px 7px}
 #btnConnect::before{display:block;margin-left:2px}
 #accountHint{font-size:11px;color:var(--muted);line-height:1.5}
 #accountHint:empty{display:none}
@@ -793,6 +794,7 @@ body{font-variant-numeric:tabular-nums}
   background:var(--panel2);border:1px solid var(--line);border-radius:12px;
   padding:10px 12px;
 }
+#personal .card-h{padding-inline-end:8px}
 .me-addr .ad{font-weight:600}
 .head-actions{display:flex;align-items:center;gap:8px;min-width:0}
 .wallet-identity[hidden]{display:none!important}
@@ -801,7 +803,7 @@ body{font-variant-numeric:tabular-nums}
 .wallet-full-address{font-size:12px;line-height:1.5;min-width:0;flex:1;overflow-wrap:anywhere;word-break:break-all;user-select:all;font-variant-numeric:tabular-nums}
 .wallet-identity .btn{flex:0 0 auto;white-space:nowrap}
 #walletCopyFeedback{font-size:12px;color:var(--muted);flex:1;min-width:0}
-#btnConnect{max-width:min(56vw,320px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btnConnect{max-width:min(44vw,240px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #personal .me-item.hero.dual{position:relative;isolation:isolate;border-radius:15px;box-shadow:inset 0 1px 1px var(--glint),0 3px 5px -4px #32200840;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 11%,var(--panel2)),var(--panel) 58%,var(--panel2))}
 #personal .dual:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--accent);opacity:var(--engrave);-webkit-mask:var(--weave) center top/100% 100% no-repeat;mask:var(--weave) center top/100% 100% no-repeat}
 #personal .hero-col{gap:4px;align-items:stretch}
