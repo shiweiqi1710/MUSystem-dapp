@@ -982,6 +982,15 @@ html[data-theme="dark"] .topbar-in>.brand-logo{filter:brightness(1.35)}
 @media(min-width:760px){.wrap>section.hero,.wrap>section.hero.compact,.wrap>section.hero:not(.compact){padding:22px 0 12px}.wrap>section.hero h1,.wrap>section.hero.compact h1,.wrap>section.hero:not(.compact) h1{font-size:24px}#personal,#pack,#system{scroll-margin-top:calc(var(--headH,39px) + 86px)}}
 html[data-look=dense] .wrap>section.hero,html[data-look=dense] .wrap>section.hero.compact,html[data-look=dense] .wrap>section.hero:not(.compact){padding-block:6px}
 </style>
+<style id="hero-caption-scroll-2027">
+/* 说明行随正文滚动，标题固定且尺寸不变。 */
+.wrap>section.hero,.wrap>section.hero.compact,.wrap>section.hero:not(.compact){padding-bottom:4px;border-bottom:1px solid transparent;box-shadow:none}
+.wrap>.hero-caption{font-size:min(12px,2.8vw);color:var(--muted);line-height:1.65;letter-spacing:-.1px;text-align:center;white-space:nowrap;overflow-x:auto;margin:0 auto;padding-bottom:6px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(min-width:541px){.wrap>.hero-caption{padding-bottom:10px}}
+@media(min-width:760px){.wrap>section.hero,.wrap>section.hero.compact,.wrap>section.hero:not(.compact){padding-bottom:4px}.wrap>.hero-caption{padding-bottom:12px}#personal,#pack,#system{scroll-margin-top:calc(var(--headH,39px) + 66px)}}
+html[data-look=dense] .wrap>section.hero,html[data-look=dense] .wrap>section.hero.compact,html[data-look=dense] .wrap>section.hero:not(.compact){padding-bottom:4px}
+html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
+</style>
 </head>
 <body>
 
@@ -1011,8 +1020,8 @@ html[data-look=dense] .wrap>section.hero,html[data-look=dense] .wrap>section.her
 
   <section class="hero">
     <h1 data-i18n="heroTitle">MUSystem：个人办公室</h1>
-    <p class="sub" data-i18n="heroSub">基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建</p>
   </section>
+  <p class="sub hero-caption" data-i18n="heroSub">基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建</p>
 
   <!-- ===== 个人数据 ===== -->
   <section class="card" id="personal">
