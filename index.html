@@ -1028,15 +1028,17 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
   <section class="card" id="personal">
     <div class="card-h">
       <div class="t-wrap">
-        <span class="t" data-i18n="myStats">个人统计数据</span>
+        <button type="button" id="personalRefreshToggle" aria-expanded="false" aria-controls="personalRefreshPanel"><span class="t" data-i18n="myStats">个人统计数据</span><span class="personal-chevron" aria-hidden="true">⌄</span></button>
       </div>
       <div class="head-actions">
-        <button type="button" class="renew" id="personalRefresh"></button>
         <span id="ensPrimary" hidden aria-hidden="true" style="display:none"></span>
         <button class="btn btn-sm" id="btnConnect" type="button" aria-haspopup="dialog" aria-controls="walletBox" data-lamp="grey">连接钱包</button>
       </div>
+      <div id="personalRefreshPanel" hidden role="group" aria-labelledby="personalRefreshToggle">
+        <div class="personal-refresh-info"><small id="personalReadAt"></small><small id="personalLastTime"></small></div>
+        <button type="button" class="renew" id="personalRefresh"></button>
+      </div>
     </div>
-    <small id="personalReadAt" class="manual-read-at"></small>
     <div id="walletIdentity" class="wallet-identity" hidden>
       <div class="wallet-id-row"><span id="walletFullAddress" class="wallet-full-address" dir="ltr"></span><button id="walletCopy" type="button" class="btn btn-sm">复制</button></div>
       <div class="wallet-id-footer"><span id="walletCopyFeedback" role="status" aria-live="polite"></span><button id="walletManage" type="button" class="btn btn-sm btn-ghost">钱包设置</button></div>
@@ -1966,10 +1968,13 @@ async function copyWalletIdentity(){
   if(identityAddress()===addr&&!panel.hidden&&panel.dataset.owner===addr.toLowerCase())put('walletCopyFeedback',tr('请长按地址复制','Press and hold the address to copy'))
  }
 }
+let lastPersonalRecord=null,lastPersonalAt=0;
 function drawAccount(){
  paintFirstAid()
  const a=account,d=a.data,button=$('btnConnect')
+ if(d&&d!==lastPersonalRecord){lastPersonalRecord=d;lastPersonalAt=Date.now()}
  put('personalReadAt',d?tr('已读取区块 #','Read block #')+Number(d.block):tr('尚未读取个人数据','No account data yet'))
+ put('personalLastTime',tr('最后读取：','Last read: ')+(d&&lastPersonalAt?new Date(lastPersonalAt).toLocaleString(effectiveLocale(),{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'))
  const status={green:['已连接','Connected'],yellow:['连接中','Syncing'],grey:['连接钱包','Connect wallet'],red:['连接异常','Check wallet']}[a.phase]
  const info=d?tr('以太坊主网 · 区块 ','Ethereum · Block ')+Number(d.block):a.notice?tr(...wNotes[a.notice]):''
  const addr=a.addr||''
@@ -2599,7 +2604,29 @@ function fitOfficeLine(el,maxSize){
 }
 fitOfficeLine(document.querySelector('[data-i18n="heroSub"]'),12)
 const ma=$('myAddr');if(ma)fitOfficeLine(ma,14)
-setupPublicStats();setupRefresh();applyLang();syncNavigation();updateQuotes()
+function setupPersonalRefreshPanel(){
+ const toggle=$('personalRefreshToggle'),panel=$('personalRefreshPanel'),refresh=$('personalRefresh');
+ let timer=0;
+ const hide=()=>{
+  clearTimeout(timer);timer=0;
+  if(panel.contains(document.activeElement))toggle.focus({preventScroll:true});
+  panel.hidden=true;toggle.setAttribute('aria-expanded','false');
+ };
+ const arm=()=>{
+  clearTimeout(timer);timer=0;
+  if(!panel.hidden&&!refresh.disabled)timer=setTimeout(hide,5000);
+ };
+ toggle.onclick=()=>{
+  if(!panel.hidden){if(!refresh.disabled)hide();return}
+  panel.hidden=false;toggle.setAttribute('aria-expanded','true');arm();
+ };
+ panel.addEventListener('pointerdown',arm);
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!refresh.disabled){e.preventDefault();hide()}else arm()});
+ refresh.addEventListener('click',()=>{clearTimeout(timer);timer=0;queueMicrotask(arm)});
+ new MutationObserver(arm).observe(refresh,{attributes:true,attributeFilter:['disabled']});
+ document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!refresh.disabled&&!panel.contains(e.target)&&!toggle.contains(e.target))hide()});
+}
+setupPublicStats();setupRefresh();setupPersonalRefreshPanel();applyLang();syncNavigation();updateQuotes()
 const notice=$('riskNotice')
 function requestReadConsent(){
  notice.returnValue=''
@@ -2707,7 +2734,16 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
 #langSeg button[hidden]{display:none!important}
 #personal>.card-h{padding:5px 5px 5px 10px}
 #personal>.card-h .head-actions{gap:4px;align-items:center}
-#personalRefresh{height:26px;width:26px}
+#personal>.card-h{position:relative}
+#personalRefreshToggle{display:inline-flex;align-items:center;gap:4px;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#personalRefreshToggle .personal-chevron{font-size:13px;color:var(--muted);transition:transform .18s}
+#personalRefreshToggle[aria-expanded=true] .personal-chevron{transform:rotate(180deg)}
+#personalRefreshToggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+#personalRefreshPanel{position:absolute;right:0;top:calc(100% + 5px);z-index:28;width:min(270px,100%);box-sizing:border-box;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 7px 24px #0003;}
+#personalRefreshPanel[hidden]{display:none!important}
+.personal-refresh-info{display:grid;gap:3px;min-width:0}
+.personal-refresh-info small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#personalRefresh{height:32px;width:32px;border:1px solid var(--line);background:var(--panel2)}
 #btnConnect::before{margin-block:0;align-self:center}
 #wTotals>div{display:none}
 #wTotals{background:none;border:0;box-shadow:none;margin:5px 0 0;padding:0}
