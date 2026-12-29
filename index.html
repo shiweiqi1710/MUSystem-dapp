@@ -1523,7 +1523,7 @@ function visibleSeason(date){
 function weatherInfo(){
  const labels={idle:['未读取天气','Weather not loaded'],waiting:['正在等待设备授权','Waiting for location permission'],needs:['开启后授权定位','Location permission needed'],reading:['正在读取附近天气','Reading nearby weather'],done:['本次打开已读取天气','Weather read this session'],denied:['定位未授权，仍显示时令','Location not authorized; seasonal effect only'],failed:['天气暂不可用，仍显示时令','Weather unavailable; seasonal effect only']};
  const text=document.getElementById('weatherStatus'),button=document.getElementById('weatherPermit'),revoke=document.getElementById('weatherRevoke');
- if(text)text.textContent=(labels[weatherStatus]||labels.idle)[lang==='en'?1:0];
+ if(text)text.textContent=(labels[weatherStatus]||labels.idle)[document.documentElement.lang.toLowerCase().startsWith('en')?1:0];
  if(button)button.hidden=ambienceMode!=='auto'||(beforeLook&&beforeLook.ambienceMode!=='auto')||['reading','waiting','done'].includes(weatherStatus);
  if(revoke)revoke.hidden=!weatherConsent||ambienceMode!=='auto';
 }
@@ -1661,12 +1661,12 @@ document.querySelectorAll('#seasonChoices button').forEach(b=>b.onclick=()=>{amb
 document.querySelectorAll('#weatherChoices button').forEach(b=>b.onclick=()=>{ambienceMode='demo';weatherMode=b.dataset.weather;applyTheme();paintSwatches()})
 document.querySelectorAll('#ambienceChoices button').forEach(b=>b.onclick=()=>{ambienceMode=b.dataset.ambience;applyTheme();paintSwatches()})
 document.querySelectorAll('#motionChoices button').forEach(b=>b.onclick=()=>{motionMode=b.dataset.motion;applyTheme();paintSwatches()})
-$('weatherPermit').onclick=()=>{if(ambienceMode==='auto')askWeatherConsent()};
-$('weatherRevoke').onclick=()=>{stopLocationWeather();paintSwatches()};
-const weatherConsentDialog=$('weatherConsentDialog');
+document.getElementById('weatherPermit').onclick=()=>{if(ambienceMode==='auto')askWeatherConsent()};
+document.getElementById('weatherRevoke').onclick=()=>{stopLocationWeather();paintSwatches()};
+const weatherConsentDialog=document.getElementById('weatherConsentDialog');
 function rejectWeatherConsent(){weatherConsentDialog.close();stopLocationWeather()}
-$('weatherConsentYes').onclick=()=>{weatherConsentDialog.close();saveWeatherConsent(true);requestDeviceWeather(true)};
-$('weatherConsentNo').onclick=rejectWeatherConsent;
+document.getElementById('weatherConsentYes').onclick=()=>{weatherConsentDialog.close();saveWeatherConsent(true);requestDeviceWeather(true)};
+document.getElementById('weatherConsentNo').onclick=rejectWeatherConsent;
 weatherConsentDialog.oncancel=e=>{e.preventDefault();rejectWeatherConsent()};
 const lookSheet=document.getElementById('mColor')
 function discardLook(){
@@ -1691,7 +1691,7 @@ document.getElementById("btnApplyColor").onclick = () => {
   if(justEnabled){saveWeatherConsent(false);askWeatherConsent()}
 };
 applyTheme();
-if(ambienceMode==='auto'&&weatherConsent)requestDeviceWeather(false);
+document.addEventListener('DOMContentLoaded',()=>{if(ambienceMode==='auto'&&weatherConsent)requestDeviceWeather(false)},{once:true});
 
 /* ================= 名词解释（折叠） ================= */
 const glossBtn = document.getElementById("btnGloss");
