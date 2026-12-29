@@ -1261,6 +1261,9 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
       <button data-look="classic"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleClassic">立体</b></button>
       <button data-look="simple"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleSimple">简洁</b></button>
       <button data-look="dense"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b data-i18n="styleDense">紧凑</b></button>
+      <button type="button" data-look="soft"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleSoft">柔光</b></button>
+      <button type="button" data-look="outline"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleOutline">线描</b></button>
+      <button type="button" data-look="matte"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleMatte">磨砂</b></button>
     </div>
     <p id="lookNote" class="sw-note" aria-live="polite"></p>
     <strong class="ideaTitle" data-i18n="ideaTitle">理念主题</strong>
@@ -1269,6 +1272,10 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
       <button data-theme="mutual" aria-pressed="false"><span class="dot" style="--sw-bg:#1f8a72"></span><b data-i18n="themeMutual">互助</b></button>
       <button data-theme="justice" aria-pressed="false"><span class="dot" style="--sw-bg:#5b9bd5"></span><b data-i18n="themeJustice">正义</b></button>
       <button data-theme="hope" aria-pressed="false"><span class="dot" style="--sw-bg:#6fb47e"></span><b data-i18n="themeHope">善意</b></button>
+      <button type="button" data-theme="tender" aria-pressed="false"><span class="dot" style="--sw-bg:#9278af"></span><b data-i18n="themeTender">温柔</b></button>
+      <button type="button" data-theme="warmth" aria-pressed="false"><span class="dot" style="--sw-bg:#c27b58"></span><b data-i18n="themeWarmth">温暖</b></button>
+      <button type="button" data-theme="companion" aria-pressed="false"><span class="dot" style="--sw-bg:#6198b6"></span><b data-i18n="themeCompanion">陪伴</b></button>
+      <button type="button" data-theme="gratitude" aria-pressed="false"><span class="dot" style="--sw-bg:#a77b86"></span><b data-i18n="themeGratitude">感恩</b></button>
     </div>
     <strong data-i18n="colorTitle">自定义底色</strong>
     <div class="sw-note" data-i18n="keepColor">只选风格会保留当前颜色。</div>
@@ -1481,7 +1488,7 @@ mq.addEventListener("change", () => { if(themeMode === "system") applyTheme(); }
 try{
   themeMode = localStorage.getItem("mus_theme") || "paper";
   const savedLook=localStorage.getItem("mus_look")
-  if(['classic','simple','dense'].includes(savedLook))lookMode=savedLook
+  if(['classic','simple','dense','soft','outline','matte'].includes(savedLook))lookMode=savedLook
   customBg = localStorage.getItem("mus_bg") || "#f7efd2";
 }catch(e){}
 
@@ -1512,7 +1519,7 @@ function paintSwatches(){
   document.querySelectorAll('#ideaCards button').forEach(b=>{
     b.setAttribute('aria-pressed',String(b.dataset.theme===themeMode))
   })
-  const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.']}
+  const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.'],soft:['柔和的光泽和圆润边角，保留原布局。','Soft highlights and rounded edges.'],outline:['精细的双线描边，保留原布局。','Refined double-line borders.'],matte:['低反光的细微磨砂质感，保留原布局。','Subtle low-gloss matte finish.']}
   document.getElementById('lookNote').textContent=copy[lookMode][lang==='en'?1:0]
 }
 document.querySelectorAll('.lookCards button').forEach(b=>b.onclick=()=>{
@@ -1598,8 +1605,8 @@ document.querySelectorAll(".mask").forEach(m => { m.onclick = e => { if(e.target
 const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50n*unit
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
- lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],
- ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],
+ lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],styleSoft:['柔光','Soft glow'],styleOutline:['线描','Outline'],styleMatte:['磨砂','Matte'],
+ ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],themeTender:['温柔','Tenderness'],themeWarmth:['温暖','Warmth'],themeCompanion:['陪伴','Companionship'],themeGratitude:['感恩','Gratitude'],
  keepColor:['只选风格会保留当前颜色。','Your color stays the same unless you pick a new one.'],saveStyle:['保存外观','Save appearance'],
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
 firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
@@ -2775,5 +2782,47 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
  #personal>.card-h .head-actions{gap:2px}
  #btnConnect{max-width:min(40vw,180px)}
 }
+</style>
+<!-- Optional material finishes and palette colors; no geometry or data changes -->
+<style id="mobile-material-study">
+html[data-theme=tender]{
+ --bg:#eee9f5;--panel:#fcf9ff;--panel2:#f3edf8;--line:#d8cbe6;--text:#382943;--muted:#73617e;--accent:#76588f;--accent2:#604376;--green:#397e58;--warn:#936424;--danger:#a64046;--ring-track:#e3d8ed;--glint:#fff;--engrave:.085;--on-accent:#fff;--dep-bg:#39745b;--dep-bd:#2b5a45;--wit-bg:#986944;--wit-bd:#7b5233;--lift:0 1px 2px #513b6612,0 12px 26px -18px #513b663b;
+}
+html[data-theme=warmth]{
+ --bg:#f8e8dc;--panel:#fff9f3;--panel2:#fbeee2;--line:#e3c9b5;--text:#4a3025;--muted:#80604d;--accent:#a45d3c;--accent2:#834326;--green:#397c54;--warn:#92601e;--danger:#af3b30;--ring-track:#ecd7c6;--glint:#fff8f0;--engrave:.08;--on-accent:#fff;--dep-bg:#39735a;--dep-bd:#2c5945;--wit-bg:#a36f45;--wit-bd:#805334;--lift:0 1px 2px #63412712,0 12px 26px -18px #6341273b;
+}
+html[data-theme=companion]{
+ --bg:#e4eff5;--panel:#f9fcff;--panel2:#edf5fa;--line:#c6dbe8;--text:#243b4b;--muted:#516c7d;--accent:#376f91;--accent2:#285976;--green:#387a54;--warn:#92601e;--danger:#a63f39;--ring-track:#d6e7f0;--glint:#fff;--engrave:.08;--on-accent:#fff;--dep-bg:#356c53;--dep-bd:#285541;--wit-bg:#8c643e;--wit-bd:#71502f;--lift:0 1px 2px #22485e12,0 12px 26px -18px #22485e3b;
+}
+html[data-theme=gratitude]{
+ --bg:#f0e7ea;--panel:#fffbfc;--panel2:#f7eff1;--line:#dfccd2;--text:#473038;--muted:#7c626c;--accent:#945e70;--accent2:#754456;--green:#397d54;--warn:#94621b;--danger:#ae3d40;--ring-track:#eadce1;--glint:#fff;--engrave:.08;--on-accent:#fff;--dep-bg:#376e54;--dep-bd:#295640;--wit-bg:#95663e;--wit-bd:#785030;--lift:0 1px 2px #5f354712,0 12px 26px -18px #5f35473b;
+}
+.lookCards [data-look=soft]>.mini{border-radius:10px;background:linear-gradient(150deg,var(--panel),var(--panel2));box-shadow:inset 0 1px var(--glint),0 3px 7px -3px #0003}
+.lookCards [data-look=soft]>.mini:before{width:100%;height:8px;background:linear-gradient(130deg,var(--accent),color-mix(in srgb,var(--accent) 45%,var(--panel)))}
+.lookCards [data-look=outline]>.mini{border-radius:5px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--panel),inset 0 0 0 2px var(--accent)}
+.lookCards [data-look=outline]>.mini:before{width:90%;height:5px;background:var(--accent)}
+.lookCards [data-look=matte]>.mini{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--text) 7%,transparent) .6px,transparent .85px) 0 0/4px 4px,var(--panel2);box-shadow:none}
+.lookCards [data-look=matte]>.mini:before{width:100%;height:9px;background:var(--line)}
+/* Only backgrounds, highlights, outline colors and corner radius change. */
+html[data-look=soft] :is(.card,#personal .dual,.sum-col,.loop-box){
+ background:linear-gradient(150deg,var(--panel) 15%,color-mix(in srgb,var(--panel2) 46%,var(--panel)));
+ box-shadow:inset 0 1px 1px var(--glint),0 2px 5px -4px color-mix(in srgb,var(--text) 30%,transparent),0 12px 26px -19px color-mix(in srgb,var(--text) 32%,transparent);
+}
+html[data-look=soft] .card{border-radius:22px}
+html[data-look=soft] :is(#personal .dual,.sum-col,.loop-box){border-radius:16px}
+html[data-look=soft] #personal .dual:before{opacity:.025}
+html[data-look=soft] :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h){background:linear-gradient(180deg,var(--panel),var(--panel2));box-shadow:inset 0 1px 0 var(--glint)}
+html[data-look=soft] .me-actions .btn{box-shadow:inset 0 1px 2px #ffffff40,0 5px 12px -6px #0005;border-radius:16px}
+html[data-look=outline] :is(.card,#personal .dual,.sum-col,.loop-box){background:var(--panel);border-color:color-mix(in srgb,var(--accent) 46%,var(--line));box-shadow:inset 0 0 0 2px var(--panel),inset 0 0 0 3px color-mix(in srgb,var(--accent) 16%,var(--line))}
+html[data-look=outline] .card{border-radius:12px}
+html[data-look=outline] :is(#personal .dual,.sum-col,.loop-box){border-radius:9px}
+html[data-look=outline] #personal .dual:before{display:none}
+html[data-look=outline] :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h){background:var(--panel2);border-color:color-mix(in srgb,var(--accent) 54%,var(--line));box-shadow:none;border-radius:7px}
+html[data-look=outline] .me-actions .btn{background-image:none;box-shadow:inset 0 0 0 2px #ffffff20;border-radius:9px}
+html[data-look=matte]{--matte-grain:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--text) 5%,transparent) .45px,transparent .65px)}
+html[data-look=matte] :is(.card,#personal .dual,.sum-col,.loop-box){background:var(--matte-grain) 0 0/4px 4px,var(--panel);box-shadow:none;border-color:var(--line)}
+html[data-look=matte] #personal .dual:before{display:none}
+html[data-look=matte] :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h){background:var(--matte-grain) 0 0/4px 4px,var(--panel2);box-shadow:none}
+html[data-look=matte] .me-actions .btn{background-image:none;box-shadow:inset 0 0 0 1px #00000013;border-radius:11px}
 </style>
 </body></html>
