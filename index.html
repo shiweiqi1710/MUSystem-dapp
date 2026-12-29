@@ -1285,6 +1285,7 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
     <div class="seasonHint" data-i18n="weatherPrivacy">天气使用粗略网格位置查询，不保存坐标，不持续追踪。</div>
     <div class="weatherRead"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <span id="weatherStatus"></span></div>
     <button type="button" class="seasonPermit" id="weatherPermit" data-i18n="weatherPermit">授权天气定位</button>
+    <button type="button" class="seasonPermit" id="weatherRevoke" data-i18n="weatherRevoke" hidden>关闭定位天气</button>
     <strong data-i18n="motionTitle">动态效果</strong>
     <div class="seasonChoices" id="motionChoices">
       <button type="button" data-motion="on" aria-pressed="false"><b data-i18n="motionOn">开启</b></button>
@@ -1325,6 +1326,14 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
   </div>
 </dialog>
 
+<dialog id="weatherConsentDialog" aria-labelledby="weatherConsentTitle" aria-describedby="weatherConsentText">
+  <div class="weatherConsentBody">
+    <h3 id="weatherConsentTitle" data-i18n="weatherConsentTitle">是否允许定位天气？</h3>
+    <p id="weatherConsentText" data-i18n="weatherConsentText">开启动态天气需要设备定位权限。仅将粗略网格坐标发给 Open-Meteo 查询本地天气，每次打开最多读取一次，不保存位置，不持续追踪。你可以选择只使用时令。</p>
+    <button type="button" class="btn btn-primary" id="weatherConsentYes" data-i18n="weatherConsentYes">允许定位天气</button>
+    <button type="button" class="btn" id="weatherConsentNo" data-i18n="weatherConsentNo">只使用时令</button>
+  </div>
+</dialog>
 <dialog id="eqChart" aria-labelledby="eqTitle">
 <style>
 #eqChart{width:min(94vw,490px);max-width:none;max-height:94dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:0;font-size:14px;text-align:left;box-shadow:0 20px 60px #0003}
@@ -1486,7 +1495,7 @@ function applyCustomBg(hex){
   set("--on-accent", dark ? hsl(h, 45, 12) : "#ffffff");
 }
 
-let lookMode="classic",beforeLook=null,seasonMode="off",weatherMode="off",ambienceMode="off",motionMode="on",liveWeather="off",weatherStatus="idle",weatherRequestId=0;
+let lookMode="classic",beforeLook=null,seasonMode="off",weatherMode="off",ambienceMode="off",motionMode="on",liveWeather="off",weatherStatus="idle",weatherRequestId=0,weatherConsent=false,weatherAbort=null;
 function visibleSeason(date){
  const locale=(navigator.language||'').toLowerCase(),zh=locale.startsWith('zh');
  let y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();
@@ -1513,17 +1522,27 @@ function visibleSeason(date){
 }
 function weatherInfo(){
  const labels={idle:['未读取天气','Weather not loaded'],waiting:['正在等待设备授权','Waiting for location permission'],needs:['开启后授权定位','Location permission needed'],reading:['正在读取附近天气','Reading nearby weather'],done:['本次打开已读取天气','Weather read this session'],denied:['定位未授权，仍显示时令','Location not authorized; seasonal effect only'],failed:['天气暂不可用，仍显示时令','Weather unavailable; seasonal effect only']};
- const text=document.getElementById('weatherStatus'),button=document.getElementById('weatherPermit');
+ const text=document.getElementById('weatherStatus'),button=document.getElementById('weatherPermit'),revoke=document.getElementById('weatherRevoke');
  if(text)text.textContent=(labels[weatherStatus]||labels.idle)[lang==='en'?1:0];
- if(button)button.hidden=ambienceMode!=='auto'||['reading','waiting','done'].includes(weatherStatus);
+ if(button)button.hidden=ambienceMode!=='auto'||(beforeLook&&beforeLook.ambienceMode!=='auto')||['reading','waiting','done'].includes(weatherStatus);
+ if(revoke)revoke.hidden=!weatherConsent||ambienceMode!=='auto';
 }
 function weatherAppearance(code,wind){
  if([71,73,75,77,85,86].includes(code))return 'snow';
  if([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(code))return 'rain';
  return wind>=25?'wind':'off';
 }
+function saveWeatherConsent(allow){weatherConsent=allow;try{localStorage.setItem('mus_weather_consent',allow?'yes':'no')}catch(e){}}
+function stopLocationWeather(){
+ weatherRequestId++;if(weatherAbort){weatherAbort.abort();weatherAbort=null}
+ liveWeather='off';weatherStatus='idle';saveWeatherConsent(false);applyTheme();weatherInfo();
+}
+function askWeatherConsent(){
+ if(ambienceMode!=='auto')return;
+ const d=document.getElementById('weatherConsentDialog');if(!d.open)d.showModal()
+}
 async function requestDeviceWeather(explicit=false){
- if(ambienceMode!=='auto'||weatherStatus==='reading'||weatherStatus==='waiting')return;
+ if(!weatherConsent||ambienceMode!=='auto'||weatherStatus==='reading'||weatherStatus==='waiting')return;
  const id=++weatherRequestId;
  if(!navigator.geolocation){weatherStatus='failed';weatherInfo();return}
  if(!explicit&&navigator.permissions){
@@ -1536,7 +1555,10 @@ async function requestDeviceWeather(explicit=false){
   const lat=Math.round(pos.coords.latitude*10)/10,lon=Math.round(pos.coords.longitude*10)/10;
   weatherStatus='reading';weatherInfo();
   try{
-   const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=weather_code,wind_speed_10m&wind_speed_unit=kmh&timezone=auto',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(8000):undefined});
+   const controller=new AbortController();weatherAbort=controller;
+   const timeout=setTimeout(()=>controller.abort(),8000);
+   let res;
+   try{res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=weather_code,wind_speed_10m&wind_speed_unit=kmh&timezone=auto',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout);if(weatherAbort===controller)weatherAbort=null}
    if(!res.ok)throw Error('weather unavailable');
    const data=await res.json();if(id!==weatherRequestId||ambienceMode!=='auto')return;
    liveWeather=weatherAppearance(Number(data.current.weather_code),Number(data.current.wind_speed_10m));
@@ -1586,6 +1608,7 @@ try{
   if(["off","newyear","spring","summer","autumn","moon","winter"].includes(savedSeason))seasonMode=savedSeason
   if(["off","rain","snow","wind"].includes(savedWeather))weatherMode=savedWeather
   const savedAmbience=localStorage.getItem("mus_ambience"),savedMotion=localStorage.getItem("mus_motion");
+  weatherConsent=localStorage.getItem("mus_weather_consent")==="yes";
   if(["off","auto","demo"].includes(savedAmbience))ambienceMode=savedAmbience
   if(["on","off"].includes(savedMotion))motionMode=savedMotion
   const savedLook=localStorage.getItem("mus_look")
@@ -1638,7 +1661,13 @@ document.querySelectorAll('#seasonChoices button').forEach(b=>b.onclick=()=>{amb
 document.querySelectorAll('#weatherChoices button').forEach(b=>b.onclick=()=>{ambienceMode='demo';weatherMode=b.dataset.weather;applyTheme();paintSwatches()})
 document.querySelectorAll('#ambienceChoices button').forEach(b=>b.onclick=()=>{ambienceMode=b.dataset.ambience;applyTheme();paintSwatches()})
 document.querySelectorAll('#motionChoices button').forEach(b=>b.onclick=()=>{motionMode=b.dataset.motion;applyTheme();paintSwatches()})
-$('weatherPermit').onclick=()=>{if(ambienceMode==='auto')requestDeviceWeather(true)}
+$('weatherPermit').onclick=()=>{if(ambienceMode==='auto')askWeatherConsent()};
+$('weatherRevoke').onclick=()=>{stopLocationWeather();paintSwatches()};
+const weatherConsentDialog=$('weatherConsentDialog');
+function rejectWeatherConsent(){weatherConsentDialog.close();stopLocationWeather()}
+$('weatherConsentYes').onclick=()=>{weatherConsentDialog.close();saveWeatherConsent(true);requestDeviceWeather(true)};
+$('weatherConsentNo').onclick=rejectWeatherConsent;
+weatherConsentDialog.oncancel=e=>{e.preventDefault();rejectWeatherConsent()};
 const lookSheet=document.getElementById('mColor')
 function discardLook(){
   if(beforeLook){({lookMode,themeMode,customBg,seasonMode,weatherMode,ambienceMode,motionMode}=beforeLook);beforeLook=null;applyTheme()}
@@ -1656,13 +1685,13 @@ document.getElementById("customColor").addEventListener("input", e => {
 document.getElementById("btnApplyColor").onclick = () => {
   const justEnabled=ambienceMode==='auto'&&beforeLook?.ambienceMode!=='auto';
   beforeLook=null;
-  if(ambienceMode!=='auto'){weatherRequestId++;weatherStatus='idle';liveWeather='off'}
+  if(ambienceMode!=='auto')stopLocationWeather();
   applyTheme();
   lookSheet.close();
-  if(justEnabled)requestDeviceWeather(true);
+  if(justEnabled){saveWeatherConsent(false);askWeatherConsent()}
 };
 applyTheme();
-if(ambienceMode==='auto')requestDeviceWeather(false);
+if(ambienceMode==='auto'&&weatherConsent)requestDeviceWeather(false);
 
 /* ================= 名词解释（折叠） ================= */
 const glossBtn = document.getElementById("btnGloss");
@@ -1721,7 +1750,7 @@ const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
  lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],styleSoft:['柔光','Soft glow'],styleOutline:['浮雕','Relief'],styleMatte:['磨砂','Matte'],styleGlass:['雾玻璃','Frosted glass'],
- ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],themeTender:['温柔','Tenderness'],themeWarmth:['温暖','Warmth'],themeCompanion:['陪伴','Companionship'],themeGratitude:['感恩','Gratitude'],seasonTitle:['时令与天气氛围','Season and weather'],seasonHint:['开启后按设备日期切换时令；天气需设备授权才查询。','Season follows device date. Weather lookup requires location permission.'],ambienceAuto:['自动','Auto'],weatherPrivacy:['天气使用粗略网格位置查询，不保存坐标，不持续追踪。','Weather uses approximate coordinates, never stored or continuously tracked.'],weatherPermit:['授权天气定位','Allow weather location'],motionTitle:['动态效果','Motion'],motionOn:['开启','On'],seasonDemo:['效果试看（不查天气）','Try effects (no lookup)'],seasonSummer:['夏','Summer'],seasonAutumn:['秋','Autumn'],weatherWind:['微风','Wind'],seasonOff:['关闭','Off'],seasonNewyear:['春节','Lunar New Year'],seasonSpring:['春','Spring'],seasonMoon:['中秋','Mid-Autumn'],seasonWinter:['冬','Winter'],weatherTitle:['天气氛围','Weather atmosphere'],weatherRain:['轻雨','Light rain'],weatherSnow:['飘雪','Snow'],
+ ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],themeTender:['温柔','Tenderness'],themeWarmth:['温暖','Warmth'],themeCompanion:['陪伴','Companionship'],themeGratitude:['感恩','Gratitude'],seasonTitle:['时令与天气氛围','Season and weather'],seasonHint:['开启后按设备日期切换时令；天气需设备授权才查询。','Season follows device date. Weather lookup requires location permission.'],ambienceAuto:['自动','Auto'],weatherPrivacy:['天气使用粗略网格位置查询，不保存坐标，不持续追踪。','Weather uses approximate coordinates, never stored or continuously tracked.'],weatherPermit:['授权天气定位','Allow weather location'],weatherRevoke:['关闭定位天气','Turn off weather location'],weatherConsentTitle:['是否允许定位天气？','Allow location for weather?'],weatherConsentText:['开启动态天气需要设备定位权限。仅将粗略网格坐标发给 Open-Meteo 查询本地天气，每次打开最多读取一次，不保存位置，不持续追踪。你可以选择只使用时令。','Dynamic weather needs device location permission. Approximate grid coordinates are sent to Open-Meteo only for one weather lookup per opening; location is neither stored nor continuously tracked. You can use seasons alone.'],weatherConsentYes:['允许定位天气','Allow weather location'],weatherConsentNo:['只使用时令','Seasons only'],motionTitle:['动态效果','Motion'],motionOn:['开启','On'],seasonDemo:['效果试看（不查天气）','Try effects (no lookup)'],seasonSummer:['夏','Summer'],seasonAutumn:['秋','Autumn'],weatherWind:['微风','Wind'],seasonOff:['关闭','Off'],seasonNewyear:['春节','Lunar New Year'],seasonSpring:['春','Spring'],seasonMoon:['中秋','Mid-Autumn'],seasonWinter:['冬','Winter'],weatherTitle:['天气氛围','Weather atmosphere'],weatherRain:['轻雨','Light rain'],weatherSnow:['飘雪','Snow'],
  keepColor:['只选风格会保留当前颜色。','Your color stays the same unless you pick a new one.'],saveStyle:['保存外观','Save appearance'],
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
 firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
@@ -3055,5 +3084,14 @@ html[data-weather=wind] .wrap>section.hero{animation-name:weather-wind-hero}
 @keyframes weather-wind{from{background-position:0 0}to{background-position:120px 0}}
 @keyframes weather-wind-hero{from{background-position:0 0,0 0,0 0}to{background-position:120px 0,0 0,0 0}}
 @media(prefers-reduced-motion:reduce){html:is([data-weather=rain],[data-weather=snow],[data-weather=wind]) :is(body,.wrap>section.hero){animation:none}}
+</style>
+<!-- Explicit opt-in dialogue; location requests are not made before consent -->
+<style id="weather-consent-style">
+#weatherConsentDialog{margin:auto;width:min(92vw,420px);max-height:88dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:17px;padding:0;box-shadow:0 12px 40px #0004}
+#weatherConsentDialog::backdrop{background:#14131766}
+#weatherConsentDialog .weatherConsentBody{padding:17px;display:grid;gap:10px}
+#weatherConsentDialog h3{font-size:17px;margin:0;color:var(--text)}
+#weatherConsentDialog p{font-size:13px;line-height:1.65;color:var(--muted)}
+#weatherConsentDialog .btn{width:100%;min-height:42px}
 </style>
 </body></html>
