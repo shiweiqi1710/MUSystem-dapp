@@ -1262,7 +1262,6 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
       <button type="button" data-look="soft"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleSoft">柔光</b></button>
       <button type="button" data-look="outline"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleOutline">浮雕</b></button>
       <button type="button" data-look="matte"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleMatte">磨砂</b></button>
-      <button type="button" data-look="glass"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleGlass">雾玻璃</b></button>
     </div>
     <p id="lookNote" class="sw-note" aria-live="polite"></p>
     <div id="glassAdjust" class="glassAdjust">
@@ -1597,7 +1596,6 @@ function applyTheme(){
   root.dataset.panelTransparency=glassTransparency>0?"on":"off";
   root.style.setProperty("--glass-opacity",`${100-glassTransparency}%`);
   root.style.setProperty("--glass-head-opacity",`${100-Math.round(glassTransparency*.65)}%`);
-  root.style.setProperty("--glass-blur",`${(4-glassTransparency/26).toFixed(2)}px`);
   document.querySelectorAll("#themeSeg button").forEach(b => {
     b.classList.toggle("on", b.dataset.theme === themeMode);
   });
@@ -1627,7 +1625,7 @@ try{
   if(["on","off"].includes(savedMotion))motionMode=savedMotion
   glassTransparency=normalizeGlassTransparency(localStorage.getItem("mus_glass_transparency"))
   const savedLook=localStorage.getItem("mus_look")
-  if(['classic','soft','outline','matte','glass'].includes(savedLook))lookMode=savedLook
+  if(['classic','soft','outline','matte'].includes(savedLook))lookMode=savedLook
   customBg = localStorage.getItem("mus_bg") || "#f7efd2";
 }catch(e){}
 
@@ -1665,7 +1663,7 @@ function paintSwatches(){
   document.querySelectorAll('#ambienceChoices button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ambience===ambienceMode)))
   document.querySelectorAll('#motionChoices button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.motion===motionMode)))
   weatherInfo()
-  const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.'],soft:['柔和的光泽和圆润边角，保留原布局。','Soft highlights and rounded edges.'],outline:['微微凸起的双线浮雕边框，保留原布局。','Raised double-line relief.'],matte:['细腻磨砂与浅浮起边缘，保留原布局。','Subtle matte grain with a raised rim.'],glass:['轻微通透的雾面玻璃，背景若隐若现。','Translucent frosted panels with clear text.']}
+  const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.'],soft:['柔和的光泽和圆润边角，保留原布局。','Soft highlights and rounded edges.'],outline:['微微凸起的双线浮雕边框，保留原布局。','Raised double-line relief.'],matte:['细腻磨砂与浅浮起边缘，保留原布局。','Subtle matte grain with a raised rim.']}
   document.getElementById('lookNote').textContent=copy[lookMode][lang==='en'?1:0]
 }
 document.getElementById('glassTransparency').addEventListener('input',e=>{
@@ -1769,7 +1767,7 @@ document.querySelectorAll(".mask").forEach(m => { m.onclick = e => { if(e.target
 const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50n*unit
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
- lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],styleSoft:['柔光','Soft glow'],styleOutline:['浮雕','Relief'],styleMatte:['磨砂','Matte'],styleGlass:['雾玻璃','Frosted glass'],glassTransparency:['背板透明度（全部主题）','Panel transparency (all styles)'],glassSolid:['不透明','Solid'],glassSeeThrough:['更通透','More transparent'],glassTransparencyHint:['适用于所有外观，文字和按钮保持清晰。','Applies to all styles while keeping text and controls clear.'],glassPreview:['透明度预览','Transparency preview'],
+ lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],styleSoft:['柔光','Soft glow'],styleOutline:['浮雕','Relief'],styleMatte:['磨砂','Matte'],glassTransparency:['背板透明度（全部主题）','Panel transparency (all styles)'],glassSolid:['不透明','Solid'],glassSeeThrough:['更通透','More transparent'],glassTransparencyHint:['适用于所有外观，文字和按钮保持清晰。','Applies to all styles while keeping text and controls clear.'],glassPreview:['透明度预览','Transparency preview'],
  ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],themeTender:['温柔','Tenderness'],themeWarmth:['温暖','Warmth'],themeCompanion:['陪伴','Companionship'],themeGratitude:['感恩','Gratitude'],seasonTitle:['时令与天气氛围','Season and weather'],seasonHint:['开启后按设备日期切换时令；天气需设备授权才查询。','Season follows device date. Weather lookup requires location permission.'],ambienceAuto:['自动','Auto'],weatherPrivacy:['天气使用粗略网格位置查询，不保存坐标，不持续追踪。','Weather uses approximate coordinates, never stored or continuously tracked.'],weatherPermit:['授权天气定位','Allow weather location'],weatherRevoke:['关闭定位天气','Turn off weather location'],weatherConsentTitle:['是否允许定位天气？','Allow location for weather?'],weatherConsentText:['开启动态天气需要设备定位权限。仅将粗略网格坐标发给 Open-Meteo 查询本地天气，每次打开最多读取一次，不保存位置，不持续追踪。你可以选择只使用时令。','Dynamic weather needs device location permission. Approximate grid coordinates are sent to Open-Meteo only for one weather lookup per opening; location is neither stored nor continuously tracked. You can use seasons alone.'],weatherConsentYes:['允许定位天气','Allow weather location'],weatherConsentNo:['只使用时令','Seasons only'],motionTitle:['动态效果','Motion'],motionOn:['开启','On'],seasonDemo:['效果试看（不查天气）','Try effects (no lookup)'],seasonSummer:['夏','Summer'],seasonAutumn:['秋','Autumn'],weatherWind:['微风','Wind'],seasonOff:['关闭','Off'],seasonNewyear:['春节','Lunar New Year'],seasonSpring:['春','Spring'],seasonMoon:['中秋','Mid-Autumn'],seasonWinter:['冬','Winter'],weatherTitle:['天气氛围','Weather atmosphere'],weatherRain:['轻雨','Light rain'],weatherSnow:['飘雪','Snow'],
  keepColor:['只选风格会保留当前颜色。','Your color stays the same unless you pick a new one.'],saveStyle:['保存外观','Save appearance'],
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
@@ -3094,15 +3092,6 @@ html[data-weather]:not([data-weather=off]) .glassPreview{background-image:var(--
 .weatherRead a{color:var(--accent)}
 .seasonPermit{font:inherit;font-size:12px;color:var(--text);padding:5px 9px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;margin-bottom:7px;cursor:pointer}
 .seasonPermit[hidden]{display:none}
-.lookCards button[data-look=glass]{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;gap:13px;text-align:left}
-.lookCards [data-look=glass]>.mini{width:46%;margin:0;background:linear-gradient(135deg,color-mix(in srgb,var(--panel) var(--glass-opacity,85%),transparent),color-mix(in srgb,var(--panel2) var(--glass-head-opacity,90%),transparent)),repeating-linear-gradient(135deg,var(--line) 0 9px,var(--panel) 9px 18px);border-color:var(--line);box-shadow:inset 0 1px 0 var(--glint),0 3px 7px -4px #0004}
-html[data-look=glass] :is(.card,#personal .dual,.sum-col,.loop-box){
- background:var(--panel);
- background:linear-gradient(150deg,color-mix(in srgb,var(--panel) var(--glass-opacity,85%),transparent),color-mix(in srgb,var(--panel2) var(--glass-opacity,85%),transparent));
- border-color:color-mix(in srgb,var(--line) 70%,#ffffff);box-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 0 #ffffff38,0 5px 14px -7px #0004;backdrop-filter:blur(var(--glass-blur,4px));-webkit-backdrop-filter:blur(var(--glass-blur,4px))
-}
-html[data-look=glass] #personal .dual:before{opacity:.025}
-html[data-look=glass] :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h){background:color-mix(in srgb,var(--panel2) var(--glass-head-opacity,90%),transparent);box-shadow:inset 0 1px 0 var(--glint)}
 html[data-season=summer]{--season-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20124%2068%22%3E%3Cg%20fill%3D%22%2384AD93%22%20opacity%3D%22.85%22%3E%3Cellipse%20cx%3D%2227%22%20cy%3D%2246%22%20rx%3D%2222%22%20ry%3D%228%22%20transform%3D%22rotate(-12%2027%2046)%22%2F%3E%3Cellipse%20cx%3D%2265%22%20cy%3D%2252%22%20rx%3D%2228%22%20ry%3D%229%22%20transform%3D%22rotate(8%2065%2052)%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23D88B9D%22%20opacity%3D%22.8%22%20stroke%3D%22%23B46C80%22%20stroke-width%3D%22.6%22%3E%3Cpath%20d%3D%22M42%2035Q17%2023%2021%2010Q40%2010%2046%2029Q47%204%2057%208Q68%2020%2056%2033Q79%2013%2090%2019Q82%2036%2054%2038Z%22%2F%3E%3Cpath%20d%3D%22M44%2035Q31%2014%2044%208Q58%2020%2049%2035Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M6%2058q23%205%2039%200t38-1m-41%207q18-4%2033%200%22%20stroke%3D%22%237BA6A7%22%20fill%3D%22none%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");--season-color:#8BAF93}
 html[data-season=autumn]{--season-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20124%2068%22%3E%3Cpath%20d%3D%22M-3%2067Q28%2039%2058%2025Q79%2016%20108%206M35%2037l-6-25M56%2026l15%2018%22%20fill%3D%22none%22%20stroke%3D%22%23A77B54%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23CA965B%22%20opacity%3D%22.9%22%3E%3Cpath%20d%3D%22M26%208l6%207%208-3%200%208%2010%203-7%207-3%2010-7-6-9%201%202-9-6-7%209-3z%22%2F%3E%3Cpath%20d%3D%22M72%2029l5%206%208-2-2%208%208%204-7%205-1%209-7-4-8%202%201-8-7-4%208-4z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23B86B55%22%20opacity%3D%22.74%22%3E%3Cpath%20d%3D%22M87%209l5%205%207-3-1%207%207%204-6%205-2%207-6-4-8%201%202-7-5-5%207-2z%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2237%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--season-color:#C58B58}
 html[data-weather=rain]{--weather-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20stroke%3D%22%236C97B8%22%20stroke-width%3D%221.7%22%20opacity%3D%22.43%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M17%207l-7%2019M56%2035l-7%2019M83%2013l-7%2019M29%2067l-7%2019M71%2087l-7%2019M114%2061l-7%2019M6%20112l-5%2014M110%2010l-4%2010%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--weather-speed:2.8s}
@@ -3132,7 +3121,6 @@ html[data-panel-transparency=on][data-look=classic] .sum-col{background:linear-g
 html[data-panel-transparency=on][data-look=soft] :is(#personal,#system,#personal .me-item.hero.dual,.sum-col,.loop-box){background:linear-gradient(150deg,var(--transparent-panel) 15%,color-mix(in srgb,var(--transparent-panel2) 46%,var(--transparent-panel)))}
 html[data-panel-transparency=on][data-look=outline] :is(#personal,#system,#personal .me-item.hero.dual,.sum-col,.loop-box){background:linear-gradient(145deg,var(--transparent-panel),color-mix(in srgb,var(--transparent-panel2) 35%,var(--transparent-panel)))}
 html[data-panel-transparency=on][data-look=matte] :is(#personal,#system,#personal .me-item.hero.dual,.sum-col,.loop-box){background:var(--matte-grain) 0 0/4px 4px,var(--transparent-panel)}
-html[data-panel-transparency=on][data-look=glass] :is(#personal,#system,#personal .me-item.hero.dual,.sum-col,.loop-box){background:linear-gradient(145deg,color-mix(in srgb,var(--transparent-panel) 94%,#ffffff12),var(--transparent-panel2) 58%,var(--transparent-panel))}
 html[data-panel-transparency=on] .pack-matrix tbody td:nth-child(2){background:color-mix(in srgb,color-mix(in srgb,var(--accent) 4%,var(--panel)) var(--glass-opacity),transparent)}
 html[data-panel-transparency=on][data-look=matte] :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h){background:var(--matte-grain) 0 0/4px 4px,var(--transparent-heading)}
 html[data-panel-transparency=on][data-look=soft] :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h),
