@@ -908,7 +908,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 #mColor .sheet{border-radius:inherit;padding:18px}
 #mColor strong{font-size:14px}
 #mColor .sw{aspect-ratio:1.35}
-#mColor .lookCards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#mColor .lookCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .lookCards button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:9px 6px;cursor:pointer;font:inherit;font-size:13px}
 .lookCards button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent2)}
 .ideaCards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
@@ -1259,8 +1259,6 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
     <div class="sheet-h"><span class="t" id="lookTitle" data-i18n="lookTitle">界面风格与底色</span><button class="x" id="lookCancel" aria-label="取消">×</button></div>
     <div class="lookCards">
       <button data-look="classic"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleClassic">立体</b></button>
-      <button data-look="simple"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleSimple">简洁</b></button>
-      <button data-look="dense"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b data-i18n="styleDense">紧凑</b></button>
       <button type="button" data-look="soft"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleSoft">柔光</b></button>
       <button type="button" data-look="outline"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleOutline">线描</b></button>
       <button type="button" data-look="matte"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleMatte">磨砂</b></button>
@@ -1488,7 +1486,7 @@ mq.addEventListener("change", () => { if(themeMode === "system") applyTheme(); }
 try{
   themeMode = localStorage.getItem("mus_theme") || "paper";
   const savedLook=localStorage.getItem("mus_look")
-  if(['classic','simple','dense','soft','outline','matte'].includes(savedLook))lookMode=savedLook
+  if(['classic','soft','outline','matte'].includes(savedLook))lookMode=savedLook
   customBg = localStorage.getItem("mus_bg") || "#f7efd2";
 }catch(e){}
 
