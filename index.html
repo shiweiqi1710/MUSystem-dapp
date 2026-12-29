@@ -2655,4 +2655,39 @@ $('eqMoneyRange').oninput=e=>{
  drawEquity()
 }
 $('eqSpan').oninput=$('eqInput').oninput=drawEquity
-</script></body></html>
+</script>
+<!-- Desktop data layout preview: presentation only -->
+<style id="desktop-data-layout">
+@media (min-width: 1100px) {
+  .wrap,.topbar-in{max-width:1420px}
+  .wrap{padding-inline:24px}
+  .topbar-in{padding-inline:24px}
+  #personal,#system{display:grid;min-width:0;gap:16px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,.86fr)}
+  #personal>*{grid-column:1/-1;min-width:0}
+  #personal>.card-h,#system>.card-h{margin-bottom:0;grid-column:1/-1}
+  #personal>.me-grid{grid-column:1;margin:0;grid-template-columns:minmax(0,1fr)}
+  #personal>.detail-block{grid-column:2;margin:0;padding:12px 16px;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+  #personal>.detail-block>.kv-list{grid-template-columns:minmax(0,1fr);gap:0}
+  #personal>.sum-wrap{grid-column:3;grid-template-columns:minmax(0,1fr);margin:0;border:0;padding:0;align-content:start}
+  #personal .me-item.hero.dual{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;row-gap:0}
+  #personal .hero-col{display:flex;grid-row:auto;grid-template-rows:none;padding:15px 20px}
+  #personal .hero-col+.hero-col{border-left:none;border-top:1px solid var(--line);box-shadow:none}
+  #personal .hero-col .v{overflow-wrap:anywhere}
+  #personal .kv-list .kv{min-width:0;gap:8px}
+  #personal .kv-list .v{overflow-wrap:anywhere}
+  #personal>.me-actions{max-width:900px;margin-inline:auto;width:100%}
+  #system{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
+  #system>.kv-list{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr);margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;min-width:0}
+  #system>.help-wrap{grid-column:1;grid-row:3;grid-template-columns:minmax(0,1fr);margin:0;min-width:0;align-content:start}
+  #system>#pack{grid-column:2;grid-row:2/4;padding:14px;border:1px solid var(--line);border-radius:14px;min-width:0}
+  #system>#restart{grid-column:3;grid-row:2/4;min-width:0}
+  #system>.pack-sep{display:none}
+  #system>#restart>.loop-box{margin:0}
+  #system .pack-matrix th,#system .pack-matrix td{padding-inline:7px}
+  #system .pack-legend>*{min-width:0}
+  #system .pack-legend b{overflow-wrap:anywhere}
+  #system .kvr .v{word-break:break-word}
+  #system .kvr .v a{white-space:normal}
+}
+</style>
+</body></html>
