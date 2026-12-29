@@ -1275,6 +1275,21 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
       <button type="button" data-theme="companion" aria-pressed="false"><span class="dot" style="--sw-bg:#6198b6"></span><b data-i18n="themeCompanion">陪伴</b></button>
       <button type="button" data-theme="gratitude" aria-pressed="false"><span class="dot" style="--sw-bg:#a77b86"></span><b data-i18n="themeGratitude">感恩</b></button>
     </div>
+    <strong class="seasonTitle" data-i18n="seasonTitle">时令氛围</strong>
+    <div class="seasonHint" data-i18n="seasonHint">手动预览，不自动识别地区和天气。</div>
+    <div class="seasonChoices" id="seasonChoices">
+      <button type="button" data-season="off" aria-pressed="false"><span aria-hidden="true">○</span><b data-i18n="seasonOff">关闭</b></button>
+      <button type="button" data-season="newyear" aria-pressed="false"><span class="festivalIcon plum" aria-hidden="true">❀</span><b data-i18n="seasonNewyear">春节</b></button>
+      <button type="button" data-season="spring" aria-pressed="false"><span class="festivalIcon leaf" aria-hidden="true">♧</span><b data-i18n="seasonSpring">立春</b></button>
+      <button type="button" data-season="moon" aria-pressed="false"><span class="festivalIcon moon" aria-hidden="true">◕</span><b data-i18n="seasonMoon">中秋</b></button>
+      <button type="button" data-season="winter" aria-pressed="false"><span class="festivalIcon ice" aria-hidden="true">❄</span><b data-i18n="seasonWinter">冬至</b></button>
+    </div>
+    <strong data-i18n="weatherTitle">天气氛围</strong>
+    <div class="seasonChoices weatherChoices" id="weatherChoices">
+      <button type="button" data-weather="off" aria-pressed="false"><span aria-hidden="true">○</span><b data-i18n="seasonOff">关闭</b></button>
+      <button type="button" data-weather="rain" aria-pressed="false"><span class="festivalIcon ice" aria-hidden="true">☂</span><b data-i18n="weatherRain">轻雨</b></button>
+      <button type="button" data-weather="snow" aria-pressed="false"><span class="festivalIcon ice" aria-hidden="true">❄</span><b data-i18n="weatherSnow">飘雪</b></button>
+    </div>
     <strong data-i18n="colorTitle">自定义底色</strong>
     <div class="sw-note" data-i18n="keepColor">只选风格会保留当前颜色。</div>
     <div class="swatches" id="swatches">
@@ -1454,10 +1469,12 @@ function applyCustomBg(hex){
   set("--on-accent", dark ? hsl(h, 45, 12) : "#ffffff");
 }
 
-let lookMode="classic",beforeLook=null
+let lookMode="classic",beforeLook=null,seasonMode="off",weatherMode="off"
 function applyTheme(){
   const root = document.documentElement;
   root.dataset.look=lookMode
+  root.dataset.season=seasonMode
+  root.dataset.weather=weatherMode
   let effective = themeMode;
   if(themeMode === "system") effective = mq.matches ? "light" : "dark";
 
@@ -1476,6 +1493,8 @@ function applyTheme(){
   if(beforeLook)return
   try{
     localStorage.setItem("mus_look",lookMode)
+    localStorage.setItem("mus_season",seasonMode)
+    localStorage.setItem("mus_weather",weatherMode)
     localStorage.setItem("mus_theme", themeMode);
     localStorage.setItem("mus_bg", customBg);
   }catch(e){}
@@ -1485,6 +1504,9 @@ mq.addEventListener("change", () => { if(themeMode === "system") applyTheme(); }
 
 try{
   themeMode = localStorage.getItem("mus_theme") || "paper";
+  const savedSeason=localStorage.getItem("mus_season"),savedWeather=localStorage.getItem("mus_weather")
+  if(["off","newyear","spring","moon","winter"].includes(savedSeason))seasonMode=savedSeason
+  if(["off","rain","snow"].includes(savedWeather))weatherMode=savedWeather
   const savedLook=localStorage.getItem("mus_look")
   if(['classic','soft','outline','matte'].includes(savedLook))lookMode=savedLook
   customBg = localStorage.getItem("mus_bg") || "#f7efd2";
@@ -1493,7 +1515,7 @@ try{
 document.querySelectorAll("#themeSeg button").forEach(b => {
   b.onclick = () => {
     if(b.id==="lookOpen"){
-      beforeLook={lookMode,themeMode,customBg}
+      beforeLook={lookMode,themeMode,customBg,seasonMode,weatherMode}
       paintSwatches()
       document.getElementById('mColor').showModal()
       return
@@ -1517,6 +1539,8 @@ function paintSwatches(){
   document.querySelectorAll('#ideaCards button').forEach(b=>{
     b.setAttribute('aria-pressed',String(b.dataset.theme===themeMode))
   })
+  document.querySelectorAll('#seasonChoices button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.season===seasonMode)))
+  document.querySelectorAll('#weatherChoices button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weather===weatherMode)))
   const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.'],soft:['柔和的光泽和圆润边角，保留原布局。','Soft highlights and rounded edges.'],outline:['微微凸起的双线浮雕边框，保留原布局。','Raised double-line relief.'],matte:['细腻磨砂与浅浮起边缘，保留原布局。','Subtle matte grain with a raised rim.']}
   document.getElementById('lookNote').textContent=copy[lookMode][lang==='en'?1:0]
 }
@@ -1526,9 +1550,11 @@ document.querySelectorAll('.lookCards button').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('#ideaCards button').forEach(b=>{
   b.onclick=()=>{ themeMode=b.dataset.theme; applyTheme(); paintSwatches(); };
 })
+document.querySelectorAll('#seasonChoices button').forEach(b=>b.onclick=()=>{seasonMode=b.dataset.season;applyTheme();paintSwatches()})
+document.querySelectorAll('#weatherChoices button').forEach(b=>b.onclick=()=>{weatherMode=b.dataset.weather;applyTheme();paintSwatches()})
 const lookSheet=document.getElementById('mColor')
 function discardLook(){
-  if(beforeLook){({lookMode,themeMode,customBg}=beforeLook);beforeLook=null;applyTheme()}
+  if(beforeLook){({lookMode,themeMode,customBg,seasonMode,weatherMode}=beforeLook);beforeLook=null;applyTheme()}
   lookSheet.close()
 }
 document.getElementById('lookCancel').onclick=discardLook
@@ -1604,7 +1630,7 @@ const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
  lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],styleSoft:['柔光','Soft glow'],styleOutline:['浮雕','Relief'],styleMatte:['磨砂','Matte'],
- ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],themeTender:['温柔','Tenderness'],themeWarmth:['温暖','Warmth'],themeCompanion:['陪伴','Companionship'],themeGratitude:['感恩','Gratitude'],
+ ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],themeTender:['温柔','Tenderness'],themeWarmth:['温暖','Warmth'],themeCompanion:['陪伴','Companionship'],themeGratitude:['感恩','Gratitude'],seasonTitle:['时令氛围','Seasonal atmosphere'],seasonHint:['手动预览，不自动识别地区和天气。','Manual preview; no automatic location or weather lookup.'],seasonOff:['关闭','Off'],seasonNewyear:['春节','Lunar New Year'],seasonSpring:['立春','Spring'],seasonMoon:['中秋','Mid-Autumn'],seasonWinter:['冬至','Winter'],weatherTitle:['天气氛围','Weather atmosphere'],weatherRain:['轻雨','Light rain'],weatherSnow:['飘雪','Snow'],
  keepColor:['只选风格会保留当前颜色。','Your color stays the same unless you pick a new one.'],saveStyle:['保存外观','Save appearance'],
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
 firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
@@ -2868,5 +2894,41 @@ html[data-look=matte] .me-actions .btn{box-shadow:inset 0 1px 1px #ffffff23,inse
 #eqChart input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;border:1px solid var(--accent2);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 72%,var(--panel)),var(--accent));box-shadow:inset 0 1px 1px #ffffff40,0 2px 3px #0003}
 #eqChart input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #eqChart input[type=range]:disabled{opacity:.55;cursor:default}
+</style>
+<!-- Seasonal atmosphere prototype, manual controls; no location or network calls. -->
+<style id="season-atmosphere-preview">
+#seasonChoices,#weatherChoices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:5px 0 12px}
+#weatherChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seasonChoices button{min-width:0;padding:6px 2px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.seasonChoices button span{font-size:17px;line-height:20px;color:var(--muted)}
+.seasonChoices button b{font-size:11px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.seasonChoices button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.seasonChoices .plum{color:#B95E68}.seasonChoices .leaf{color:#608B64}.seasonChoices .moon{color:#BE964A}.seasonChoices .ice{color:#7196B1}
+.seasonHint{font-size:11px;color:var(--muted);line-height:1.5;margin:2px 0 0}
+html[data-season=newyear]{--season-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20124%2068%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M-8%2063Q25%2051%2041%2035Q61%2014%2096%206M24%2049q6-24%203-39M45%2032q-1-13%2011-24M56%2024q23%205%2044-10%22%20stroke%3D%22%239B6748%22%20stroke-width%3D%222.3%22%2F%3E%3Cpath%20d%3D%22M2%2060q20-15%2040-10m-2-18q20-5%2035-16%22%20stroke%3D%22%23BB8B54%22%20stroke-width%3D%221.1%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23C9676F%22%20stroke%3D%22%23E3A3A6%22%20stroke-width%3D%22.4%22%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2211%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%226%22%20r%3D%223.3%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%227%22%20r%3D%223.1%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2217%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%225%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%224%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%229%22%20r%3D%224.2%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%224%22%20r%3D%223.4%22%2F%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%225%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2286%22%20cy%3D%2213%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2214%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2236%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23D9B66D%22%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2211%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%228%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%229%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2221%22%20r%3D%221.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--season-color:#C97570}
+html[data-season=spring]{--season-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20124%2068%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2356856C%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-8%2065Q32%2047%2050%2020Q58%207%2078%203M23%2048q-5-13-2-31M40%2035q20%200%2039-15%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M41%2035q-5-18%200-25%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2383AE7A%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2216%22%20rx%3D%224.8%22%20ry%3D%2212%22%20transform%3D%22rotate(-15%2020%2016)%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%2212%22%20rx%3D%224.2%22%20ry%3D%2210%22%20transform%3D%22rotate(18%2039%2012)%22%2F%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2214%22%20rx%3D%225%22%20ry%3D%2212%22%20transform%3D%22rotate(42%2060%2014)%22%2F%3E%3Cellipse%20cx%3D%2277%22%20cy%3D%2217%22%20rx%3D%224.2%22%20ry%3D%2211%22%20transform%3D%22rotate(60%2077%2017)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2233%22%20rx%3D%224%22%20ry%3D%2210%22%20transform%3D%22rotate(-38%2032%2033)%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23D4BB70%22%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%225%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2212%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2231%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--season-color:#78A975}
+html[data-season=moon]{--season-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20124%2068%22%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2221%22%20r%3D%2217%22%20fill%3D%22%23CAA85E%22%20opacity%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2221%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23E0C98B%22%20stroke-width%3D%221.1%22%20opacity%3D%22.8%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23B19F74%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-5%2046q15-9%2027-4t23%200q15-11%2030-4m-78%2014q22-5%2039-1t31-2m-19-20q9-5%2018-1t17-3%22%2F%3E%3Cpath%20d%3D%22M7%2063q15-14%2033-10m-22%208%204-15m-2%209%209-8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--season-color:#CBA766}
+html[data-season=winter]{--season-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20124%2068%22%3E%3Cg%20transform%3D%22translate(19%2021)%20scale(1.5)%22%20stroke%3D%22%23769FB3%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%20-9V9M-7.8%20-4.5L7.8%204.5M-7.8%204.5L7.8%20-4.5M0%20-5l-3-2M0%20-5l3-2M0%205l-3%202M0%205l3%202M-4.3%20-2.5l-3%201M-4.3%20-2.5l0-3M4.3%202.5l3-1M4.3%202.5v3M-4.3%202.5v3M-4.3%202.5l-3-1M4.3%20-2.5v-3M4.3%20-2.5l3%201%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(49%2010)%20scale(0.8)%22%20stroke%3D%22%23769FB3%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%20-9V9M-7.8%20-4.5L7.8%204.5M-7.8%204.5L7.8%20-4.5M0%20-5l-3-2M0%20-5l3-2M0%205l-3%202M0%205l3%202M-4.3%20-2.5l-3%201M-4.3%20-2.5l0-3M4.3%202.5l3-1M4.3%202.5v3M-4.3%202.5v3M-4.3%202.5l-3-1M4.3%20-2.5v-3M4.3%20-2.5l3%201%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(59%2042)%20scale(1.1)%22%20stroke%3D%22%23769FB3%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%20-9V9M-7.8%20-4.5L7.8%204.5M-7.8%204.5L7.8%20-4.5M0%20-5l-3-2M0%20-5l3-2M0%205l-3%202M0%205l3%202M-4.3%20-2.5l-3%201M-4.3%20-2.5l0-3M4.3%202.5l3-1M4.3%202.5v3M-4.3%202.5v3M-4.3%202.5l-3-1M4.3%20-2.5v-3M4.3%20-2.5l3%201%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(88%2024)%20scale(0.65)%22%20stroke%3D%22%23769FB3%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%20-9V9M-7.8%20-4.5L7.8%204.5M-7.8%204.5L7.8%20-4.5M0%20-5l-3-2M0%20-5l3-2M0%205l-3%202M0%205l3%202M-4.3%20-2.5l-3%201M-4.3%20-2.5l0-3M4.3%202.5l3-1M4.3%202.5v3M-4.3%202.5v3M-4.3%202.5l-3-1M4.3%20-2.5v-3M4.3%20-2.5l3%201%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23A6BFCA%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2250%22%20r%3D%222.1%22%2F%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2255%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%229%22%20r%3D%221.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--season-color:#8FB1C4}
+html:is([data-season=newyear],[data-season=spring],[data-season=moon],[data-season=winter]) .wrap>section.hero{
+ background-image:radial-gradient(ellipse at 10% 10%,color-mix(in srgb,var(--season-color) 13%,transparent),transparent 50%),radial-gradient(ellipse at 95% 10%,color-mix(in srgb,var(--season-color) 11%,transparent),transparent 45%)
+}
+html:is([data-season=newyear],[data-season=spring],[data-season=moon],[data-season=winter]) .wrap>section.hero::before,
+html:is([data-season=newyear],[data-season=spring],[data-season=moon],[data-season=winter]) .wrap>section.hero::after{
+ content:"";position:absolute;top:0;bottom:0;width:min(24vw,124px);background-image:var(--season-art);background-repeat:no-repeat;background-size:contain;background-position:left center;opacity:.56;pointer-events:none
+}
+html:is([data-season=newyear],[data-season=spring],[data-season=moon],[data-season=winter]) .wrap>section.hero::before{left:0}
+html:is([data-season=newyear],[data-season=spring],[data-season=moon],[data-season=winter]) .wrap>section.hero::after{right:0;transform:scaleX(-1)}
+html:is([data-season=newyear],[data-season=spring],[data-season=moon],[data-season=winter]) .wrap>section.hero h1{position:relative;z-index:1}
+html:is([data-season=newyear],[data-season=spring],[data-season=moon],[data-season=winter]) .topbar{border-bottom-color:color-mix(in srgb,var(--season-color) 62%,var(--line))}
+html[data-weather=rain]{--weather-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20stroke%3D%22%236F99BA%22%20stroke-width%3D%221.2%22%20opacity%3D%22.28%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M17%207l-6%2016M56%2035l-6%2016M83%2013l-6%2016M29%2067l-6%2016M71%2087l-6%2016M114%2061l-6%2016M6%20112l-5%2014%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--weather-speed:4s}
+html[data-weather=snow]{--weather-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20fill%3D%22%2387AAC2%22%20opacity%3D%22.28%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2216%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2238%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%2211%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2260%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2278%22%20r%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22104%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22101%22%20cy%3D%22112%22%20r%3D%222.3%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23D9ECF7%22%20opacity%3D%22.6%22%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2244%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%2267%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2296%22%20r%3D%221.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--weather-speed:12s}
+html:is([data-weather=rain],[data-weather=snow]) body{background-image:var(--weather-art);background-size:120px 120px;background-repeat:repeat;animation:weather-drift var(--weather-speed) linear infinite}
+html:is([data-weather=rain],[data-weather=snow]) .wrap>section.hero{
+ background-image:var(--weather-art),radial-gradient(ellipse at 10% 10%,color-mix(in srgb,var(--season-color,#8FB1C4) 10%,transparent),transparent 50%),radial-gradient(ellipse at 95% 10%,color-mix(in srgb,var(--season-color,#8FB1C4) 9%,transparent),transparent 45%);
+ background-size:120px 120px,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat;animation:weather-hero var(--weather-speed) linear infinite
+}
+@keyframes weather-drift{from{background-position:0 0}to{background-position:-120px 120px}}
+@keyframes weather-hero{from{background-position:0 0,0 0,0 0}to{background-position:-120px 120px,0 0,0 0}}
+@media(prefers-reduced-motion:reduce){html:is([data-weather=rain],[data-weather=snow]) :is(body,.wrap>section.hero){animation:none}}
 </style>
 </body></html>
