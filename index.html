@@ -1000,7 +1000,8 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
     <nav class="office-nav" aria-label="页面导航"><a href="#personal" data-i18n="navPersonal">个人统计</a><a href="#pack" data-i18n="navPack">当前包进度</a><a href="#system" data-i18n="navSystem">系统状态</a></nav>
     <div class="ctrls">
       <div class="seg" id="langSeg">
-        <button data-lang="zh" class="on">中</button>
+        <button data-lang="auto" aria-label="自动语言 / Automatic language" title="自动 / Auto" class="on">A</button>
+        <button data-lang="zh">中</button>
         <button data-lang="en">EN</button>
       </div>
       <div class="seg icon" id="themeSeg">
@@ -1030,10 +1031,12 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
         <span class="t" data-i18n="myStats">个人统计数据</span>
       </div>
       <div class="head-actions">
+        <button type="button" class="renew" id="personalRefresh"></button>
         <span id="ensPrimary" hidden aria-hidden="true" style="display:none"></span>
         <button class="btn btn-sm" id="btnConnect" type="button" aria-haspopup="dialog" aria-controls="walletBox" data-lamp="grey">连接钱包</button>
       </div>
     </div>
+    <small id="personalReadAt" class="manual-read-at"></small>
     <div id="walletIdentity" class="wallet-identity" hidden>
       <div class="wallet-id-row"><span id="walletFullAddress" class="wallet-full-address" dir="ltr"></span><button id="walletCopy" type="button" class="btn btn-sm">复制</button></div>
       <div class="wallet-id-footer"><span id="walletCopyFeedback" role="status" aria-live="polite"></span><button id="walletManage" type="button" class="btn btn-sm btn-ghost">钱包设置</button></div>
@@ -1046,7 +1049,7 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
           <span class="l"><span class="heart-ico">❤️</span><span data-i18n="myQuota">爱心估值（ETH）</span></span>
           <span class="v" id="u_quota">—<small>ETH</small></span>
           <div class="quotes"><small id="fxBasis"></small>
-            <div><span>CNY</span><b id="fxCNY">—</b></div>
+            <div><span id="fxFiatCode">CNY</span><b id="fxCNY">—</b></div>
             <div><span>BTC</span><b id="fxBTC">—</b></div>
             <div class="renewLine"><small class="stamp" id="fxStatus"></small><button type="button" class="renew" id="fxReload"></button></div>
           </div>
@@ -1120,6 +1123,7 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
       <span class="t" data-i18n="detail">合约公共统计数据</span>
       <button type="button" class="renew" id="btnRefresh"></button>
     </div>
+    <small id="publicReadAt" class="manual-read-at"></small>
     <div class="kv-list kvd">
       <div class="kvr"><span class="k" data-i18n="kBal2">当前合约余额</span><span class="v" id="k_bal">—</span></div>
       <div class="kvr"><span class="k" data-i18n="kRefund2">初始存款返还金额</span><span class="v" id="k_refund">—</span></div>
@@ -1171,6 +1175,7 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
         <span class="lt" data-i18n="loopTitle">周期与重启状态</span>
         <div class="renewPair"><span class="pill" id="loopCycle">—</span><button type="button" class="renew" id="loopReload"></button></div>
       </div>
+      <small id="restartReadAt" class="manual-read-at"></small>
       <div class="ratioLine"><span data-i18n="ratioTitle"></span><b id="loopPct">—</b></div><div class="loop-bar"><div class="loop-fill" id="loopFill"></div></div>
       <div class="loop-kv">
         <div class="lk"><span class="k" data-i18n="loopBal">当前合约余额</span><span class="v" id="loopBal">—</span></div>
@@ -1356,7 +1361,7 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
 </details>
 <small id="eqCash"></small><small id="eqNote"></small></div></dialog><dialog id="aid" aria-labelledby="aidTitle" aria-describedby="aidIntro">
 <div class="ah"><h2 id="aidTitle"></h2><span class="chip" id="aidBadge"></span><button type="button" class="leave" id="aidClose">×</button></div>
-<div class="inside"><div class="intro" id="aidIntro"></div><div id="aidContent"></div></div>
+<div class="inside"><div class="intro" id="aidIntro"></div><div id="aidPackSnapshot" class="aid-pack-snapshot"><div class="aid-pack-heading"><span id="aidPackLabel"></span><span id="aidPackPercent">—</span></div><progress id="aidPackMeter" max="100" value="0" aria-labelledby="aidPackLabel"></progress><div class="aid-pack-values"><span id="aidPackSold">—</span><span id="aidPackTotal">—</span><span id="aidPackLeft">—</span></div><small id="aidPackAt"></small></div><div id="aidContent"></div></div>
 </dialog>
 <dialog id="book" aria-labelledby="bookName">
 <header><h3 id="bookName"></h3><button id="bookClose" autofocus>×</button></header>
@@ -1366,7 +1371,20 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
 
 /* ================= 文案 ================= */
 const I18N={"zh":{"myAddress":"我的地址","myQuota":"个人查询估值","musBalance":"爱心权益（MUS）","totalDep":"累计存入记账","totalWit":"累计提取记账","myStats":"个人统计数据","viewDetail":"查看明细","hQuota":"估值不等于可提金额","hMus":"提供爱心援助换得的权益份额，每包单价不同","hDep":"可能包含奖励折算","hWit":"以实际转账核对到账","glossTitle":"名词解释","kStar":"连续参与计数","kMargin":"首笔记账基数","kPackDep":"我在当前包提供的援助","kPackWit":"我在当前包得到的援助","kRefundLeft":"剩余差额权益","starNote":"以太坊主网 · 钱包只读连接。仅供预检，不请求签名或提交交易。","g1t":"MUS","g1d":"合约记账单位，14 位小数。","g2t":"存款价 / 提款价","g2d":"分别为存入与提取时每 MUS 的 ETH 报价。","g3t":"包","g3d":"当前包存满后，系统进入下一包，包号随之递增。","g4t":"整包容量 / 剩余容量","g4d":"整包容量是当前包可接收的 ETH 总额，剩余容量是当前包还能接收的 ETH 金额。","g5t":"个人估值","g5d":"仅为查询值，受实际余额与结算规则限制。","g6t":"累计返还","g6d":"合约的累计返还字段，不代表所有提款。","publicStats":"当前包进度","curPack":"当前包","nextPack":"下一包 · 公式推算","fNum":"包编号","fPct":"包进度","fTok":"剩余 MUS","fCap":"包容积","fMaxDep":"剩余容量","fSell":"存入价 / MUS","fBuy":"回购价 / MUS","detail":"合约公共统计数据","refresh":"刷新","kBal2":"当前合约余额","kBal2D":"合约地址上现存的 ETH","kRefund2":"初始存款返还金额","kRefund2D":"已扣除后续提款中的抵扣部分。","kDep2":"存入记账总额","kDep2D":"可能含奖励折算","kWit2":"整体取款","kWit2D":"合约提款记账总额","kDsp2":"核算值 DSP","kDsp2D":"合约内部指标，不代表独立托管","kHolders":"合约记录","kHoldersD":"地址数量不等于人数","viewOnChain":"链上查看 ↗","loopTitle":"周期与重启状态","loopBal":"当前合约余额","loopNeed":"核算值 DSP","loopGap":"余额 − DSP","loopEta":"等待计时","loopNote":"进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。","note1":"以太坊主网。报价和账面奖励不保证兑付，可能损失未收回资金。","note2":"合约地址：","heroTitle":"MUSystem：个人办公室","heroSub":"基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建","foot1":"Mutual Uniting System · 互助联合系统","foot2":"下一包按正常换包公式推算，重启时不适用。","colorTitle":"自定义底色","applyColor":"应用这个底色","colorNote":"选一个底色，面板、文字、边框会按明暗自动配好，不用逐项调。","depView":"提供援助记录","witView":"得到援助记录"},"en":{"myAddress":"Address","myQuota":"Account estimate","musBalance":"Love Equity (MUS)","totalDep":"Deposit ledger","totalWit":"Withdrawal ledger","myStats":"My statistics","viewDetail":"View details","hQuota":"Not a payout promise","hMus":"Equity earned by giving help, priced per pack","hDep":"May include reward credits","hWit":"Check transfers for receipts","glossTitle":"Glossary","kStar":"Participation count","kMargin":"First credited amount","kPackDep":"My aid given in this pack","kPackWit":"Aid received in this pack","kRefundLeft":"Remaining disparity","starNote":"Real mainnet transactions. Check the amount and contract. Funds can be lost.","g1t":"MUS","g1d":"Accounting unit with 14 decimals.","g2t":"Deposit / withdraw price","g2d":"ETH per MUS on entry and exit.","g3t":"Pack","g3d":"When the current pack fills, the next pack opens and the pack number increases.","g4t":"Capacity / remaining","g4d":"The ETH a pack can accept, and how much of it is still unfilled.","g5t":"Account estimate","g5d":"Subject to balance and settlement rules.","g6t":"Total returned","g6d":"Contract refund total, distinct from withdrawals.","publicStats":"Current pack","curPack":"This pack","nextPack":"Next · model","fNum":"Pack no.","fPct":"Progress","fTok":"Remaining MUS","fCap":"Capacity","fMaxDep":"Remaining capacity","fSell":"Entry / MUS","fBuy":"Buyback / MUS","detail":"Contract statistics","refresh":"Refresh","kBal2":"Current contract balance","kBal2D":"ETH currently held by the contract","kRefund2":"Initial returns to participants","kRefund2D":"Total initial deposits already returned","kDep2":"Credited deposits","kDep2D":"May include reward credits","kWit2":"Total withdrawals","kWit2D":"Withdrawal ledger total","kDsp2":"DSP","kDsp2D":"Internal metric, not segregated funds","kHolders":"Contract","kHoldersD":"Addresses are not people","viewOnChain":"View on chain ↗","loopTitle":"Cycle and restart","loopBal":"Current contract balance","loopNeed":"DSP","loopGap":"Balance − DSP","loopEta":"Waiting time","loopNote":"Balance relative to DSP. Restart is not automatic after 14 days. A successful deposit can cancel waiting.","note1":"Mainnet. Unrecovered funds are at risk.","note2":"Contract: ","heroTitle":"MUSystem: Personal Office","heroSub":"Based on Sergey Mavro’s MMM algorithm","foot1":"Mutual Uniting System","foot2":"Next pack assumes normal progression without restart.","colorTitle":"Custom background","applyColor":"Apply this color","colorNote":"Pick a background; panels, text and borders adapt to its lightness automatically.","depView":"Deposit records","witView":"Withdrawal records"}};
-let lang = "zh";
+let langMode="auto",lang="zh";
+const deviceLocale=()=>navigator.languages?.[0]||navigator.language||'en-US';
+function effectiveLang(mode){return mode==='zh'||mode==='en'?mode:/^zh(?:-|$)/i.test(deviceLocale())?'zh':'en'}
+const fiatByRegion={CN:'CNY',TW:'TWD',HK:'HKD',MO:'MOP',SG:'SGD',US:'USD',GB:'GBP',AU:'AUD',CA:'CAD',NZ:'NZD',JP:'JPY',KR:'KRW',RU:'RUB',IN:'INR',BR:'BRL',MX:'MXN',CH:'CHF',NO:'NOK',SE:'SEK',DK:'DKK',PL:'PLN',CZ:'CZK',HU:'HUF',TR:'TRY',TH:'THB',VN:'VND',ID:'IDR',MY:'MYR',PH:'PHP',ZA:'ZAR',IL:'ILS',AE:'AED',SA:'SAR',AR:'ARS',CL:'CLP',CO:'COP'};
+const euroRegions=new Set(['AT','BE','BG','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK']);
+function effectiveLocale(){
+ const device=deviceLocale();
+ if(langMode==='auto')return device;
+ return (langMode==='zh'?/^zh(?:-|$)/i:/^en(?:-|$)/i).test(device)?device:langMode==='zh'?'zh-CN':'en-US';
+}
+function localFiat(){
+ try{const region=new Intl.Locale(effectiveLocale()).maximize().region;return fiatByRegion[region]||(euroRegions.has(region)?'EUR':'USD')}
+ catch{return lang==='zh'?'CNY':'USD'}
+}
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
 
 /* ================= 主题 ================= */
@@ -1554,9 +1572,14 @@ function fitBrand(){
 
 window.addEventListener("resize", () => {  fitBrand(); });
 document.querySelectorAll("#langSeg button").forEach(b => {
-  b.onclick = () => { lang = b.dataset.lang; applyLang(); };
+  b.onclick = () => {
+   const prior=localFiat();langMode=b.dataset.lang;lang=effectiveLang(langMode);
+   try{localStorage.setItem("mus_lang_mode",langMode)}catch(e){}
+   applyLang();if(prior!==localFiat())loadRates();
+  };
 });
-try{ lang = localStorage.getItem("mus_lang") || "zh"; }catch(e){}
+try{ const saved=localStorage.getItem("mus_lang_mode");if(['auto','zh','en'].includes(saved))langMode=saved; }catch(e){}
+lang=effectiveLang(langMode);
 
 /* ================= 工具 ================= */
 const $ = id => document.getElementById(id);
@@ -1624,10 +1647,12 @@ function paintRates(){
  const value=$('u_quota').textContent.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*ETH$/)
  const base=account.data?Number(amount(account.data.u[5])):value?Number(value[1]):1
  put('fxBasis',(account.data||value)?tr('估值折合','Equivalent'):tr('每 1 ETH 参考汇率','Rates per ETH'))
- for(const k of ['CNY','BTC']){
-  const n=m?m[k]*base:0, digits=k==='CNY'?2:8
-  const shown=n>0&&n<10**(-digits)?'< '+(10**(-digits)).toFixed(digits):n.toLocaleString('en-US',{minimumFractionDigits:k==='CNY'?2:0,maximumFractionDigits:digits})
-  put('fx'+k,m?shown:'—')
+ const fiat=localFiat();put('fxFiatCode',fiat)
+ for(const [id,k] of [['fxCNY',fiat],['fxBTC','BTC']]){
+  const rate=k==='BTC'?m?.BTC:k==='CNY'?m?.CNY:m?.fiat===k?m.local:null;
+  const n=Number(rate)*base,digits=k==='BTC'?8:['JPY','KRW','VND','CLP'].includes(k)?0:2;
+  const shown=n>0&&n<10**(-digits)?'< '+(10**(-digits)).toFixed(digits):n.toLocaleString(effectiveLocale(),{minimumFractionDigits:k==='BTC'?0:digits,maximumFractionDigits:digits});
+  put(id,Number.isFinite(n)&&n>0?shown:'—')
  }
  put('fxStatus',m?(stale?tr('上次 · ','Last · '):'')+m.source+' · '+time(m.at):marketBusy?tr('正在查询汇率','Loading rates'):tr('汇率暂不可用','Rates unavailable'))
  const snap=!chainAt||view.snapshot||view===fallback
@@ -1635,18 +1660,19 @@ function paintRates(){
 }
 async function loadRates(){
  if(marketBusy)return
+ const fiat=localFiat()
  marketBusy=true;paintRenew();paintRates()
  try{
-  for(const [source,url] of [['Coinbase','https://api.coinbase.com/v2/exchange-rates?currency=ETH'],['CoinGecko','https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=cny,btc&include_last_updated_at=true']]){
+  for(const [source,url] of [['Coinbase','https://api.coinbase.com/v2/exchange-rates?currency=ETH'],['CoinGecko','https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies='+[...new Set(['cny','btc',fiat.toLowerCase()])].join(',')+'&include_last_updated_at=true']]){
    try{
     const res=await fetch(url,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)})
     if(!res.ok)continue
     const json=await res.json(),r=source==='Coinbase'?(json.data.currency==='ETH'?json.data.rates:null):json.ethereum
-    const CNY=Number(r.CNY??r.cny),BTC=Number(r.BTC??r.btc)
+    const CNY=Number(r.CNY??r.cny),BTC=Number(r.BTC??r.btc),local=Number(r[fiat]??r[fiat.toLowerCase()])
     if(![CNY,BTC].every(x=>Number.isFinite(x)&&x>0))continue
     const at=source==='CoinGecko'?Number(r.last_updated_at)*1000:Date.now()
     if(!Number.isFinite(at)||Math.abs(Date.now()-at)>120000)continue
-    market={source,CNY,BTC,at};marketError=false;return
+    market={source,CNY,BTC,local:Number.isFinite(local)&&local>0?local:null,fiat,at};marketError=false;return
    }catch{}
   }
   marketError=true
@@ -1654,6 +1680,7 @@ async function loadRates(){
 }
 const renewIcon='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 9A9 9 0 0 0 4 7.8M20.6 3.6V9h-5.4M3.4 15A9 9 0 0 0 20 16.2M3.4 20.4V15h5.4"/></svg>'
 const renewLabels={
+ personalRefresh:['刷新个人统计与汇率','Refresh account and rates'],
  refreshRecords:['刷新个人记录','Refresh records'],
  fxReload:['刷新人民币和比特币汇率','Refresh CNY and BTC rates'],
  quoteReload:['刷新当前包报价','Refresh pack prices'],
@@ -1666,7 +1693,7 @@ const renewLabels={
 }
 function paintRenew(){
  for(const [id,names] of Object.entries(renewLabels)){
-  const button=$(id),pending=id==='fxReload'?marketBusy:busy
+  const button=$(id),pending=id==='fxReload'?marketBusy:id==='personalRefresh'?(busy||marketBusy):busy
   if(!button) continue
   const label=pending?tr('正在刷新','Refreshing'):tr(...names)
   button.disabled=pending
@@ -1682,13 +1709,14 @@ function setupRefresh(){
   button.innerHTML=renewIcon
   button.onclick=async()=>{
    const fx=id==='fxReload'
-   if(fx?marketBusy:busy)return
+   if(fx?marketBusy:id==='personalRefresh'?(busy||marketBusy):busy)return
    const host=button.closest('dialog')||document.body
    const out=host.querySelector(':scope > .renewMessage')
    clearTimeout(out.timer);out.hidden=true
    try{
-    if(id==='refreshRecords')ledger=null
-    if(fx)await loadRates();else await reload()
+    if(id==='refreshRecords'||id==='personalRefresh')ledger=null
+    if(id==='personalRefresh')await Promise.all([reload(),loadRates()]);
+    else if(fx)await loadRates();else await reload()
     const failed=fx?marketError:!!error||!chainAt||Date.now()-chainAt>120000
     const timerMissing=!fx&&words(view.raw,13)[12]===1n&&!view.start
     out.textContent=failed?(fx?tr('汇率刷新失败，请稍后重试','Rates unavailable. Try again later.'):tr('未获取最新区块，显示上次数据','Block unavailable. Showing previous data.')):timerMissing?tr('区块已更新，计时数据暂不可用','Block updated. Timer unavailable.'):fx?tr('汇率已更新','Rates updated'):tr('已同步至区块 ','Synced to block ')+Number(view.block)
@@ -1940,6 +1968,7 @@ async function copyWalletIdentity(){
 function drawAccount(){
  paintFirstAid()
  const a=account,d=a.data,button=$('btnConnect')
+ put('personalReadAt',d?tr('已读取区块 #','Read block #')+Number(d.block):tr('尚未读取个人数据','No account data yet'))
  const status={green:['已连接','Connected'],yellow:['连接中','Syncing'],grey:['连接钱包','Connect wallet'],red:['连接异常','Check wallet']}[a.phase]
  const info=d?tr('以太坊主网 · 区块 ','Ethereum · Block ')+Number(d.block):a.notice?tr(...wNotes[a.notice]):''
  const addr=a.addr||''
@@ -2126,10 +2155,22 @@ function setupWallet(){
  })
 }
 
+function paintAidPackSnapshot(){
+ const raw=$('packMeter').getAttribute('aria-valuenow'),valid=!!chainAt&&view!==fallback&&!view.snapshot&&raw!==null;
+ put('aidPackLabel',tr('当前包公开数据','Public pack data'));
+ put('aidPackPercent',valid?$('pbTxt').textContent:'—');
+ $('aidPackMeter').hidden=!valid;
+ if(valid)$('aidPackMeter').value=Number(raw);
+ put('aidPackSold',tr('已分配：','Allocated: ')+(valid?$('soldValue').textContent:'—'));
+ put('aidPackTotal',tr('总量：','Total: ')+(valid?'50 MUS':'—'));
+ put('aidPackLeft',tr('剩余：','Remaining: ')+(valid?$('leftValue').textContent:'—'));
+ put('aidPackAt',valid?tr('读取区块 #','Read block #')+Number(view.block)+' · '+new Date(chainAt).toLocaleTimeString(effectiveLocale(),{hour:'2-digit',minute:'2-digit'}):tr('尚未读取公开数据','No public data read'));
+}
 function render(){
  paintRenew()
  let [num,bal,refund,dsp,tokens,,left,sell,buy,cycle,dep,wit,waiting]=words(view.raw,13)
  drawPack(num,tokens,sell,buy,left,bal,waiting)
+ paintAidPackSnapshot()
  put('quoteBasis',tr('第 '+num+' 包 · ETH / MUS','Pack '+num+' · ETH / MUS'))
  put('quoteIn',tr('存入价','Entry'));put('quoteOut',tr('回购价','Buyback'))
  put('quoteSell',amount(unit*sell));put('quoteBuy',amount(unit*buy))
@@ -2147,6 +2188,8 @@ function render(){
  put('banner',error);$('banner').classList.toggle('on',!!error)
  document.body.classList.toggle('noChain',!chainAt)
  if(!chainAt){const se=$('sync');if(se)put('sync',busy?tr('正在读取主网…','Reading mainnet…'):tr('主网数据暂不可用，请刷新。','Mainnet data unavailable. Retry.'))}
+ const stamp=chainAt?new Date(chainAt).toLocaleString(effectiveLocale(),{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'
+ for(const id of ['publicReadAt','restartReadAt'])put(id,tr('最后读取：','Last read: ')+stamp)
  drawAccount()
  paintRates();renderHistory()
 
@@ -2158,8 +2201,7 @@ function applyLang(){
  if(!['zh','en'].includes(lang))lang='zh'
  document.documentElement.lang=lang==='zh'?'zh-CN':'en'
  document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;el.textContent=labels[k]?tr(...labels[k]):t(k)})
- document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang))
- try{localStorage.setItem('mus_lang',lang)}catch{}
+ document.querySelectorAll('#langSeg button').forEach(b=>{const active=b.dataset.lang===langMode;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))})
  render();fitBrand()
 }
 async function read(url){
@@ -2244,6 +2286,7 @@ function openAid(isDep){
  $('aidClose').setAttribute('aria-label',tr('关闭','Close'))
  put('aidIntro',tr('仅预检，不发送交易，不会请求签名。','Simulation only. No signature or transaction.'))
  aidBody.replaceChildren()
+ paintAidPackSnapshot()
  aidBox.showModal()
  if(!p||!d||account.phase!=='green'||error||busy||Date.now()-chainAt>120000){
   aidBody.textContent=tr('请先连接钱包并刷新以太坊主网数据。','Connect a wallet and refresh mainnet data first.');return
@@ -2560,12 +2603,9 @@ notice.onclose=()=>{
  if(notice.returnValue==='read')setupWallet()
 }
 requestReadConsent()
-setInterval(()=>{if($('eqChart').open&&!document.hidden&&!busy&&Date.now()-chainAt>12000)reload()},15000)
 setInterval(()=>{if(!document.hidden)tickRestart()},1000)
 new MutationObserver(paintRates).observe($('u_quota'),{childList:true,characterData:true,subtree:true})
-setInterval(()=>{if(!document.hidden&&!aidBox.open&&!sending)updateQuotes()},60000)
-setInterval(()=>{if(!document.hidden)paintFirstAid()},60000)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateQuotes()})
+// All network data refreshes start on initial load or an explicit user action.
 
 
 
@@ -2655,4 +2695,31 @@ $('eqMoneyRange').oninput=e=>{
  drawEquity()
 }
 $('eqSpan').oninput=$('eqInput').oninput=drawEquity
-</script></body></html>
+</script>
+<style id="mobile-display-polish">
+#personal>.card-h{padding:5px 5px 5px 10px}
+#personal>.card-h .head-actions{gap:4px;align-items:center}
+#personalRefresh{height:26px;width:26px}
+#btnConnect::before{margin-block:0;align-self:center}
+#wTotals>div{display:none}
+#wTotals{background:none;border:0;box-shadow:none;margin:5px 0 0;padding:0}
+#wTotals small{font-size:10.5px;margin:0}
+#fxReload,#quoteReload,#packReload,#refreshRecords,#restartReload,#metricReload,#infoReload{display:none!important}
+.manual-read-at{display:block;font-size:10.5px;color:var(--muted);margin:1px 0 8px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#restartReadAt{margin:0 0 8px}
+.aid-pack-snapshot{border:1px solid var(--line);border-radius:10px;padding:10px;margin-block:12px;background:var(--panel2);font-size:12px}
+.aid-pack-heading,.aid-pack-values{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.aid-pack-heading{font-weight:600}
+.aid-pack-snapshot progress{display:block;width:100%;margin:8px 0;height:12px;accent-color:var(--green)}
+.aid-pack-snapshot progress[hidden]{display:none}
+.aid-pack-values{font-size:11px;color:var(--muted)}
+.aid-pack-snapshot small{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+@media(max-width:540px){
+ .topbar-in>.ctrls{gap:3px}
+ #langSeg button[data-lang="auto"]{min-width:18px;padding-inline:3px}
+ #personal .card-h .t{white-space:normal;line-height:1.3}
+ #personal>.card-h .head-actions{gap:2px}
+ #btnConnect{max-width:min(40vw,180px)}
+}
+</style>
+</body></html>
