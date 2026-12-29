@@ -2799,6 +2799,12 @@ html[data-look=matrix] #personal .detail-block .kv>.k,html[data-look=matrix] #sy
 html[data-look=matrix] #personal .detail-block .kv>.v,html[data-look=matrix] #system>.kv-list>.kvr>.v{width:100%;max-width:100%;min-width:0;justify-content:flex-start;text-align:left;justify-self:start;overflow-wrap:anywhere;white-space:normal!important;line-height:1.4;font-size:15px;font-weight:700;word-break:break-word}
 html[data-look=matrix] #system>.kv-list>#addressRow,html[data-look=matrix] #system>.kv-list>.kvr:last-child{grid-column:1/-1;display:flex;min-height:0;align-items:center;justify-content:space-between;gap:8px}
 html[data-look=matrix] #system>.kv-list>#addressRow>.v,html[data-look=matrix] #system>.kv-list>.kvr:last-child>.v{width:auto;justify-content:flex-end;text-align:right;font-size:12px;flex-wrap:wrap}
+/* Balance occupies its own row on phones; the remaining two monetary fields align. */
+html[data-look=matrix] #system>.kv-list>.kvr:nth-child(-n+3){position:relative}
+html[data-look=matrix] #system>.kv-list>.kvr:nth-child(-n+3)>.k{padding-inline-end:24px}
+html[data-look=matrix] #system>.kv-list>.kvr:nth-child(-n+3)>.metricHelp{position:absolute;right:6px;top:6px}
+@media(max-width:679px){html[data-look=matrix] #system>.kv-list>.kvr:first-child{grid-column:1/-1}}
+@media(min-width:680px){html[data-look=matrix] #system>.kv-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 html[data-look=matrix] #personal .me-item.hero.dual{background:var(--panel2);border-radius:12px;box-shadow:none}
 html[data-look=matrix] #personal .dual:before{display:none}
 html[data-look=matrix] .sum-col{background:var(--panel2);border-radius:10px}
