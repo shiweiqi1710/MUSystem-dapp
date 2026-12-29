@@ -2661,7 +2661,10 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
 @media (min-width: 1100px) {
   .wrap,.topbar-in{max-width:1420px}
   .wrap{padding-inline:24px}
-  .topbar-in{padding-inline:24px}
+  .topbar-in{padding-inline:24px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .topbar-in>.brand-logo{justify-self:start}
+  .topbar-in>.office-nav{justify-self:center}
+  .topbar-in>.ctrls{justify-self:end}
   #personal,#system{display:grid;min-width:0;gap:16px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,.86fr)}
   #personal>*{grid-column:1/-1;min-width:0}
   #personal>.card-h,#system>.card-h{margin-bottom:0;grid-column:1/-1}
