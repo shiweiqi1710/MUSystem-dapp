@@ -1122,10 +1122,12 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
   <!-- ===== 三个圆环 ===== -->
   <section class="card" id="system">
     <div class="card-h">
-      <span class="t" data-i18n="detail">合约公共统计数据</span>
-      <button type="button" class="renew" id="btnRefresh"></button>
+      <button type="button" id="publicRefreshToggle" aria-expanded="false" aria-controls="publicRefreshPanel"><span class="t" data-i18n="detail">合约公共统计数据</span><span class="personal-chevron" aria-hidden="true">⌄</span></button>
+      <div id="publicRefreshPanel" hidden role="group" aria-labelledby="publicRefreshToggle">
+        <div class="personal-refresh-info"><small id="publicReadBlock"></small><small id="publicReadAt"></small></div>
+        <button type="button" class="renew" id="btnRefresh"></button>
+      </div>
     </div>
-    <small id="publicReadAt" class="manual-read-at"></small>
     <div class="kv-list kvd">
       <div class="kvr"><span class="k" data-i18n="kBal2">当前合约余额</span><span class="v" id="k_bal">—</span></div>
       <div class="kvr"><span class="k" data-i18n="kRefund2">初始存款返还金额</span><span class="v" id="k_refund">—</span></div>
@@ -1174,10 +1176,13 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
   <div id="restart">
     <div class="loop-box">
       <div class="loop-h">
-        <span class="lt" data-i18n="loopTitle">周期与重启状态</span>
-        <div class="renewPair"><span class="pill" id="loopCycle">—</span><button type="button" class="renew" id="loopReload"></button></div>
+        <button type="button" id="restartRefreshToggle" aria-expanded="false" aria-controls="restartRefreshPanel"><span class="lt" data-i18n="loopTitle">周期与重启状态</span><span class="personal-chevron" aria-hidden="true">⌄</span></button>
+        <div class="renewPair"><span class="pill" id="loopCycle">—</span></div>
+        <div id="restartRefreshPanel" hidden role="group" aria-labelledby="restartRefreshToggle">
+          <div class="personal-refresh-info"><small id="restartReadBlock"></small><small id="restartReadAt"></small></div>
+          <button type="button" class="renew" id="loopReload"></button>
+        </div>
       </div>
-      <small id="restartReadAt" class="manual-read-at"></small>
       <div class="ratioLine"><span data-i18n="ratioTitle"></span><b id="loopPct">—</b></div><div class="loop-bar"><div class="loop-fill" id="loopFill"></div></div>
       <div class="loop-kv">
         <div class="lk"><span class="k" data-i18n="loopBal">当前合约余额</span><span class="v" id="loopBal">—</span></div>
@@ -2196,6 +2201,7 @@ function render(){
  if(!chainAt){const se=$('sync');if(se)put('sync',busy?tr('正在读取主网…','Reading mainnet…'):tr('主网数据暂不可用，请刷新。','Mainnet data unavailable. Retry.'))}
  const stamp=chainAt?new Date(chainAt).toLocaleString(effectiveLocale(),{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'
  for(const id of ['publicReadAt','restartReadAt'])put(id,tr('最后读取：','Last read: ')+stamp)
+ for(const id of ['publicReadBlock','restartReadBlock'])put(id,chainAt?tr('已读取区块 #','Read block #')+Number(view.block):tr('尚未读取公开数据','No public data read'))
  drawAccount()
  paintRates();renderHistory()
 
@@ -2604,8 +2610,8 @@ function fitOfficeLine(el,maxSize){
 }
 fitOfficeLine(document.querySelector('[data-i18n="heroSub"]'),12)
 const ma=$('myAddr');if(ma)fitOfficeLine(ma,14)
-function setupPersonalRefreshPanel(){
- const toggle=$('personalRefreshToggle'),panel=$('personalRefreshPanel'),refresh=$('personalRefresh');
+function setupTimedRefreshPanel(toggleId,panelId,refreshId){
+ const toggle=$(toggleId),panel=$(panelId),refresh=$(refreshId);
  let timer=0;
  const hide=()=>{
   clearTimeout(timer);timer=0;
@@ -2626,7 +2632,11 @@ function setupPersonalRefreshPanel(){
  new MutationObserver(arm).observe(refresh,{attributes:true,attributeFilter:['disabled']});
  document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!refresh.disabled&&!panel.contains(e.target)&&!toggle.contains(e.target))hide()});
 }
-setupPublicStats();setupRefresh();setupPersonalRefreshPanel();applyLang();syncNavigation();updateQuotes()
+setupPublicStats();setupRefresh();
+setupTimedRefreshPanel('personalRefreshToggle','personalRefreshPanel','personalRefresh');
+setupTimedRefreshPanel('publicRefreshToggle','publicRefreshPanel','btnRefresh');
+setupTimedRefreshPanel('restartRefreshToggle','restartRefreshPanel','loopReload');
+applyLang();syncNavigation();updateQuotes()
 const notice=$('riskNotice')
 function requestReadConsent(){
  notice.returnValue=''
@@ -2734,16 +2744,16 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
 #langSeg button[hidden]{display:none!important}
 #personal>.card-h{padding:5px 5px 5px 10px}
 #personal>.card-h .head-actions{gap:4px;align-items:center}
-#personal>.card-h{position:relative}
-#personalRefreshToggle{display:inline-flex;align-items:center;gap:4px;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-#personalRefreshToggle .personal-chevron{font-size:13px;color:var(--muted);transition:transform .18s}
-#personalRefreshToggle[aria-expanded=true] .personal-chevron{transform:rotate(180deg)}
-#personalRefreshToggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-#personalRefreshPanel{position:absolute;right:0;top:calc(100% + 5px);z-index:28;width:min(270px,100%);box-sizing:border-box;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 7px 24px #0003;}
-#personalRefreshPanel[hidden]{display:none!important}
+#personal>.card-h,#system>.card-h,#restart .loop-h{position:relative}
+:is(#personalRefreshToggle,#publicRefreshToggle,#restartRefreshToggle){display:inline-flex;align-items:center;gap:4px;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:is(#personalRefreshToggle,#publicRefreshToggle,#restartRefreshToggle) .personal-chevron{font-size:13px;color:var(--muted);transition:transform .18s}
+:is(#personalRefreshToggle,#publicRefreshToggle,#restartRefreshToggle)[aria-expanded=true] .personal-chevron{transform:rotate(180deg)}
+:is(#personalRefreshToggle,#publicRefreshToggle,#restartRefreshToggle):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+:is(#personalRefreshPanel,#publicRefreshPanel,#restartRefreshPanel){position:absolute;right:0;top:calc(100% + 5px);z-index:28;width:min(270px,100%);box-sizing:border-box;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 7px 24px #0003;}
+:is(#personalRefreshPanel,#publicRefreshPanel,#restartRefreshPanel)[hidden]{display:none!important}
 .personal-refresh-info{display:grid;gap:3px;min-width:0}
 .personal-refresh-info small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-#personalRefresh{height:32px;width:32px;border:1px solid var(--line);background:var(--panel2)}
+#personalRefreshPanel #personalRefresh,#publicRefreshPanel #btnRefresh,#restartRefreshPanel #loopReload{height:32px;width:32px;border:1px solid var(--line);background:var(--panel2)}
 #btnConnect::before{margin-block:0;align-self:center}
 #wTotals>div{display:none}
 #wTotals{background:none;border:0;box-shadow:none;margin:5px 0 0;padding:0}
