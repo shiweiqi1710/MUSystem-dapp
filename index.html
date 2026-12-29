@@ -2871,4 +2871,21 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
   layout();
 })();
 </script>
+<!-- Desktop continuous sheet preview: visual styles only -->
+<style id="desktop-continuous-sheet">
+@media (min-width:760px) and (hover:hover) and (pointer:fine){
+  .wrap{width:calc(100% - 28px);max-width:1420px;min-height:calc(100vh - var(--headH,39px));margin:0 auto;padding:0 clamp(14px,1.9vw,26px) 0;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 5px 18px -16px #0007}
+  .wrap>section.hero,.wrap>section.hero.compact,.wrap>section.hero:not(.compact){background:var(--panel);border-bottom:1px solid var(--line);padding:12px 0 5px;box-shadow:none}
+  #desktopStickyProgress:not([hidden]){margin:6px 0 7px;padding:8px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+  .wrap>section.hero>.me-actions{max-width:none;margin:6px auto 7px;gap:clamp(10px,1.2vw,16px)}
+  .wrap>section.hero>.me-actions>.btn{min-height:48px}
+  .wrap>#personal,.wrap>#system{margin:0;padding:14px 0 16px;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .wrap>#system{border-top:1px solid var(--line)}
+  .wrap>#personal>.card-h,.wrap>#system>.card-h{padding-inline:10px}
+  .wrap>#personal>.card-h{padding-inline-end:5px}
+  .wrap>#personal>.detail-block{background:var(--panel2)}
+  #system>#pack,#system>.kv-list{background:var(--panel2)}
+  #system>.help-wrap{align-self:start}
+}
+</style>
 </body></html>
