@@ -1264,11 +1264,16 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
     </div>
     <p id="lookNote" class="sw-note" aria-live="polite"></p>
     <strong class="ideaTitle" data-i18n="ideaTitle">理念主题</strong>
+    <div class="theme-swipe-note" data-i18n="themeSwipe">左右滑动，选择主题预览</div>
     <div class="ideaCards" id="ideaCards">
-      <button data-theme="care" aria-pressed="false"><span class="dot" style="--sw-bg:#d4576a"></span><b data-i18n="themeCare">爱心</b></button>
-      <button data-theme="mutual" aria-pressed="false"><span class="dot" style="--sw-bg:#1f8a72"></span><b data-i18n="themeMutual">互助</b></button>
-      <button data-theme="justice" aria-pressed="false"><span class="dot" style="--sw-bg:#5b9bd5"></span><b data-i18n="themeJustice">正义</b></button>
-      <button data-theme="hope" aria-pressed="false"><span class="dot" style="--sw-bg:#6fb47e"></span><b data-i18n="themeHope">善意</b></button>
+      <button type="button" data-theme="paper" aria-pressed="false"><span class="theme-thumb" aria-hidden="true" style="--thumb-bg:#f5edd5;--thumb-detail:#f8efd6;--thumb-head:#995e14;--thumb-panel:#fffbec"><i class="thumb-top"></i><i class="thumb-card"><i></i><i></i><i></i></i><i class="thumb-card narrow"><i></i><i></i></i></span><b data-i18n="themePaper">米黄</b></button>
+      <button type="button" data-theme="sage" aria-pressed="false"><span class="theme-thumb" aria-hidden="true" style="--thumb-bg:#e5ede8;--thumb-detail:#edf4ef;--thumb-head:#31594c;--thumb-panel:#f9fcfa"><i class="thumb-top"></i><i class="thumb-card"><i></i><i></i><i></i></i><i class="thumb-card narrow"><i></i><i></i></i></span><b data-i18n="themeSage">墨绿</b></button>
+      <button type="button" data-theme="cream" aria-pressed="false"><span class="theme-thumb" aria-hidden="true" style="--thumb-bg:#f3eee5;--thumb-detail:#f4e9d8;--thumb-head:#ded0bc;--thumb-panel:#fffdf7"><i class="thumb-top"></i><i class="thumb-card"><i></i><i></i><i></i></i><i class="thumb-card narrow"><i></i><i></i></i></span><b data-i18n="themeCream">暖白</b></button>
+      <button type="button" data-theme="night" aria-pressed="false"><span class="theme-thumb" aria-hidden="true" style="--thumb-bg:#101c29;--thumb-detail:#25374a;--thumb-head:#304b68;--thumb-panel:#1b2a3b"><i class="thumb-top"></i><i class="thumb-card"><i></i><i></i><i></i></i><i class="thumb-card narrow"><i></i><i></i></i></span><b data-i18n="themeNight">深蓝</b></button>
+      <button type="button" data-theme="care" aria-pressed="false"><span class="theme-thumb" aria-hidden="true" style="--thumb-bg:#fbeeee;--thumb-detail:#fbeeee;--thumb-head:#d4576a;--thumb-panel:#fff6f6"><i class="thumb-top"></i><i class="thumb-card"><i></i><i></i><i></i></i><i class="thumb-card narrow"><i></i><i></i></i></span><b data-i18n="themeCare">爱心</b></button>
+      <button type="button" data-theme="mutual" aria-pressed="false"><span class="theme-thumb" aria-hidden="true" style="--thumb-bg:#eef6f3;--thumb-detail:#e9f3ef;--thumb-head:#1f8a72;--thumb-panel:#f6fbf9"><i class="thumb-top"></i><i class="thumb-card"><i></i><i></i><i></i></i><i class="thumb-card narrow"><i></i><i></i></i></span><b data-i18n="themeMutual">互助</b></button>
+      <button type="button" data-theme="justice" aria-pressed="false"><span class="theme-thumb" aria-hidden="true" style="--thumb-bg:#0e1622;--thumb-detail:#1d2c3e;--thumb-head:#5b9bd5;--thumb-panel:#162231"><i class="thumb-top"></i><i class="thumb-card"><i></i><i></i><i></i></i><i class="thumb-card narrow"><i></i><i></i></i></span><b data-i18n="themeJustice">正义</b></button>
+      <button type="button" data-theme="hope" aria-pressed="false"><span class="theme-thumb" aria-hidden="true" style="--thumb-bg:#101a14;--thumb-detail:#203326;--thumb-head:#6fb47e;--thumb-panel:#18271d"><i class="thumb-top"></i><i class="thumb-card"><i></i><i></i><i></i></i><i class="thumb-card narrow"><i></i><i></i></i></span><b data-i18n="themeHope">善意</b></button>
     </div>
     <strong data-i18n="colorTitle">自定义底色</strong>
     <div class="sw-note" data-i18n="keepColor">只选风格会保留当前颜色。</div>
@@ -1599,7 +1604,7 @@ const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
  lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],
- ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],
+ ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],themePaper:['米黄','Paper'],themeSage:['墨绿','Sage'],themeCream:['暖白','Warm white'],themeNight:['深蓝','Night blue'],themeSwipe:['左右滑动，选择主题预览','Swipe to preview themes'],
  keepColor:['只选风格会保留当前颜色。','Your color stays the same unless you pick a new one.'],saveStyle:['保存外观','Save appearance'],
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
 firstAid:['首次提供援助','First aid provided'],daysTogether:['相伴天数','Days since first aid'],
@@ -2775,5 +2780,42 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
  #personal>.card-h .head-actions{gap:2px}
  #btnConnect{max-width:min(40vw,180px)}
 }
+</style>
+<!-- Theme visual preview only -->
+<style id="theme-swipe-20261230">
+html[data-theme=sage]{
+ --bg:#e5ede8;--panel:#f9fcfa;--panel2:#edf4ef;--line:#c3d5ca;--text:#243b32;--muted:#50695e;--accent:#2e7052;--accent2:#245a42;--green:#397d54;--warn:#94621b;--danger:#ae3930;--ring-track:#d2e3d7;--glint:#fff;--engrave:.08;--on-accent:#fff;--dep-bg:#346c50;--dep-bd:#28573f;--wit-bg:#89623b;--wit-bd:#70502e;--lift:0 2px 3px #173d2811,0 10px 22px -15px #173d283a;--theme-heading:#31594c;--theme-heading-text:#f7fbf9;--theme-heading-line:#284b40;--theme-subpanel:#edf4ef;
+}
+html[data-theme=cream]{
+ --bg:#f3eee5;--panel:#fffdf7;--panel2:#f4e9d8;--line:#d8c9b4;--text:#41382e;--muted:#726250;--accent:#8b6237;--accent2:#6f4928;--green:#397d54;--warn:#93641b;--danger:#ac3e32;--ring-track:#e9dbc8;--glint:#fffdf7;--engrave:.07;--on-accent:#fff;--dep-bg:#356d54;--dep-bd:#285940;--wit-bg:#95663b;--wit-bd:#795132;--lift:0 1px 3px #664c2613,0 9px 22px -15px #664c2638;--theme-heading:#ded0bc;--theme-heading-text:#3f3529;--theme-heading-line:#c6b399;--theme-subpanel:#f4e9d8;
+}
+html[data-theme=night]{
+ --bg:#101c29;--panel:#1b2a3b;--panel2:#25374a;--line:#39516a;--text:#f1f6fa;--muted:#b2c4d3;--accent:#87b8e3;--accent2:#a9cfee;--green:#7cce9d;--warn:#e9b94f;--danger:#ff8b7f;--ring-track:#31485f;--glint:#ffffff16;--engrave:.07;--on-accent:#132638;--dep-bg:#326c55;--dep-bd:#285541;--wit-bg:#8a6238;--wit-bd:#72502e;--lift:0 1px 3px #0004,0 10px 24px -14px #0009;--theme-heading:#304b68;--theme-heading-text:#f1f6fa;--theme-heading-line:#456482;--theme-subpanel:#25374a;
+}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) :is(.topbar,#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h){
+ background:var(--theme-heading);color:var(--theme-heading-text);border-color:var(--theme-heading-line);
+}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h) :is(.t,.lt,.personal-chevron){color:var(--theme-heading-text)}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) :is(#personal>.card-h,#system>.card-h) .t:before{background:var(--theme-heading-text);opacity:.85}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) #pack .card-h .pack-intro p{color:var(--theme-heading-text);opacity:.86}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) #packHelp{color:var(--theme-heading-text)}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) .topbar .office-nav a{color:var(--theme-heading-text)}
+html:is([data-theme=sage],[data-theme=night]) .topbar-in>.brand-logo{background:#f7fbf9;border-radius:4px;padding:1px 3px}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) #pack{background:var(--theme-subpanel);padding:9px;border:1px solid var(--line);border-radius:14px}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) #pack .pack-meter{padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) #pack .pack-legend{margin-bottom:0}
+html:is([data-theme=sage],[data-theme=cream],[data-theme=night]) #restart .loop-box{background:var(--theme-subpanel)}
+.theme-swipe-note{font-size:11px;color:var(--muted);margin:2px 0 5px}
+#ideaCards{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:thin;padding:3px 2px 7px;margin-bottom:10px}
+#ideaCards button{flex:0 0 100px;min-width:0;padding:6px;gap:5px;scroll-snap-align:start;touch-action:pan-x pan-y}
+#ideaCards button b{font-size:12px;white-space:nowrap}
+#ideaCards button[aria-pressed=true]{outline:1px solid var(--accent);outline-offset:-1px;box-shadow:inset 0 0 0 1px var(--accent)}
+#ideaCards .theme-thumb{display:grid;gap:4px;width:100%;height:65px;padding:4px;background:var(--thumb-bg);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+#ideaCards .thumb-top{display:block;height:9px;background:var(--thumb-head);border-radius:3px}
+#ideaCards .thumb-card{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;background:var(--thumb-panel);border-radius:3px}
+#ideaCards .thumb-card>i:first-child{grid-column:1/-1;background:var(--thumb-head);border-radius:2px;min-height:4px}
+#ideaCards .thumb-card>i:not(:first-child){background:var(--thumb-detail);border-radius:2px;min-height:4px}
+#ideaCards .thumb-card.narrow{grid-template-columns:1fr}
+@media(max-width:365px){#ideaCards button{flex-basis:94px}}
 </style>
 </body></html>
