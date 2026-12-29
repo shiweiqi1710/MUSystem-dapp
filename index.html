@@ -1261,6 +1261,9 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
       <button data-look="classic"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleClassic">立体</b></button>
       <button data-look="simple"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleSimple">简洁</b></button>
       <button data-look="dense"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b data-i18n="styleDense">紧凑</b></button>
+      <button type="button" data-look="matrix"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b data-i18n="styleMatrix">矩阵</b></button>
+      <button type="button" data-look="ledger"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b data-i18n="styleLedger">账页</b></button>
+      <button type="button" data-look="layered"><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><b data-i18n="styleLayered">层次</b></button>
     </div>
     <p id="lookNote" class="sw-note" aria-live="polite"></p>
     <strong class="ideaTitle" data-i18n="ideaTitle">理念主题</strong>
@@ -1481,7 +1484,7 @@ mq.addEventListener("change", () => { if(themeMode === "system") applyTheme(); }
 try{
   themeMode = localStorage.getItem("mus_theme") || "paper";
   const savedLook=localStorage.getItem("mus_look")
-  if(['classic','simple','dense'].includes(savedLook))lookMode=savedLook
+  if(['classic','simple','dense','matrix','ledger','layered'].includes(savedLook))lookMode=savedLook
   customBg = localStorage.getItem("mus_bg") || "#f7efd2";
 }catch(e){}
 
@@ -1512,7 +1515,7 @@ function paintSwatches(){
   document.querySelectorAll('#ideaCards button').forEach(b=>{
     b.setAttribute('aria-pressed',String(b.dataset.theme===themeMode))
   })
-  const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.']}
+  const copy={classic:['纹理卡片、柔和光影和立体按钮。','Textured panels and raised buttons.'],simple:['平面卡片与细分隔线，减少装饰。','Flat panels and fine dividers.'],dense:['收紧卡片与行距，一屏查看更多数据。','Closer spacing fits more rows on screen.'],matrix:['将数据分为独立小格，数字更醒目。','Individual metric tiles make values easy to scan.'],ledger:['减少装饰，以表格与连续细线呈现数据。','Ruled rows and restrained typography.'],layered:['统一标题条，主背板与内部区块层次分明。','Coordinated headings and nested panels.']}
   document.getElementById('lookNote').textContent=copy[lookMode][lang==='en'?1:0]
 }
 document.querySelectorAll('.lookCards button').forEach(b=>b.onclick=()=>{
@@ -1598,7 +1601,7 @@ document.querySelectorAll(".mask").forEach(m => { m.onclick = e => { if(e.target
 const contract="0x9bdf81e6066d32764b7e75a1b5577237e06d9364",unit=10n**14n,cap=50n*unit
 const scan='https://etherscan.io',fallback={"block":"0x1967728","time":1797366767,"start":1792216583,"raw":"0x00000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a5736f16040d232700000000000000000000000000000000000000000000000087471d22b38ebdcc0000000000000000000000000000000000000000000000000009cdfd351e1ef60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e6b56d60cb38eb9800000000000000000000000000000000000000000000000000000000000031a40000000000000000000000000000000000000000000000000000000000001a9100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a1e17b1634bea9120300000000000000000000000000000000000000000000009cb58eef7e4b6bbc140000000000000000000000000000000000000000000000000000000000000001"}
 const labels={
- lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],
+ lookTitle:['界面风格与底色','Style and color'],styleClassic:['立体','Classic'],styleSimple:['简洁','Simple'],styleDense:['紧凑','Compact'],styleMatrix:['矩阵','Matrix'],styleLedger:['账页','Ledger'],styleLayered:['层次','Layered'],
  ideaTitle:['理念主题','Themed themes'],themeCare:['爱心','Care'],themeMutual:['互助','Mutual'],themeJustice:['正义','Justice'],themeHope:['善意','Hope'],
  keepColor:['只选风格会保留当前颜色。','Your color stays the same unless you pick a new one.'],saveStyle:['保存外观','Save appearance'],
 navPersonal:['个人统计','My stats'],navPack:['当前包进度','Pack progress'],navSystem:['系统状态','System status'],
@@ -2775,5 +2778,62 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
  #personal>.card-h .head-actions{gap:2px}
  #btnConnect{max-width:min(40vw,180px)}
 }
+</style>
+<!-- Style study: original palette and three original looks remain unchanged. -->
+<style id="look-structure-study">
+.lookCards [data-look=matrix]>.mini{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px;background:var(--panel)}
+.lookCards [data-look=matrix]>.mini:before{grid-column:1/-1;width:100%;height:7px}
+.lookCards [data-look=matrix]>.mini i{height:11px;border:1px solid var(--line);border-radius:3px;background:linear-gradient(180deg,var(--panel2) 50%,var(--line) 50% 66%,var(--panel) 66%)}
+.lookCards [data-look=ledger]>.mini{border-radius:2px;padding:5px;gap:3px;background:var(--panel);box-shadow:none}
+.lookCards [data-look=ledger]>.mini:before{width:100%;height:5px;border-radius:0}
+.lookCards [data-look=ledger]>.mini i{height:5px;border-bottom:1px solid var(--line);border-radius:0;background:linear-gradient(to right,var(--muted) 40%,transparent 40% 68%,var(--accent2) 68%)}
+.lookCards [data-look=layered]>.mini{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px;background:var(--line)}
+.lookCards [data-look=layered]>.mini:before{grid-column:1/-1;width:100%;height:8px;background:var(--accent)}
+.lookCards [data-look=layered]>.mini i{height:13px;opacity:1;border:2px solid var(--panel);border-radius:4px;background:var(--panel2)}
+.lookCards [data-look=layered]>.mini i:last-child{grid-column:1/-1;height:7px}
+/* Matrix: each actual data field gets its own tile; no data changes. */
+html[data-look=matrix] :is(#personal,#system){padding:12px;border-radius:14px;box-shadow:0 3px 16px -13px #0007}
+html[data-look=matrix] #personal .detail-block>.kv-list,html[data-look=matrix] #system>.kv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+html[data-look=matrix] #personal .detail-block>.kv-list>.kv,html[data-look=matrix] #system>.kv-list>.kvr{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);align-content:space-between;align-items:start;gap:3px;padding:9px 8px;min-height:61px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);box-shadow:inset 0 1px var(--glint)}
+html[data-look=matrix] #personal .detail-block .kv>.k,html[data-look=matrix] #system>.kv-list>.kvr>.k{white-space:normal;line-height:1.4;display:flex;align-items:center;min-width:0}
+html[data-look=matrix] #personal .detail-block .kv>.v,html[data-look=matrix] #system>.kv-list>.kvr>.v{width:100%;max-width:100%;min-width:0;justify-content:flex-start;text-align:left;justify-self:start;overflow-wrap:anywhere;white-space:normal!important;line-height:1.4;font-size:15px;font-weight:700;word-break:break-word}
+html[data-look=matrix] #system>.kv-list>#addressRow,html[data-look=matrix] #system>.kv-list>.kvr:last-child{grid-column:1/-1;display:flex;min-height:0;align-items:center;justify-content:space-between;gap:8px}
+html[data-look=matrix] #system>.kv-list>#addressRow>.v,html[data-look=matrix] #system>.kv-list>.kvr:last-child>.v{width:auto;justify-content:flex-end;text-align:right;font-size:12px;flex-wrap:wrap}
+html[data-look=matrix] #personal .me-item.hero.dual{background:var(--panel2);border-radius:12px;box-shadow:none}
+html[data-look=matrix] #personal .dual:before{display:none}
+html[data-look=matrix] .sum-col{background:var(--panel2);border-radius:10px}
+html[data-look=matrix] #pack .pack-meter{padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+html[data-look=matrix] #pack .pack-legend{margin-bottom:0}
+@media(min-width:680px){html[data-look=matrix] #personal .detail-block>.kv-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Ledger: one continuous ruled register, no raised card texture. */
+html[data-look=ledger] :is(.card,.topbar,.me-actions .btn,.sum-col,.loop-box,.sum-more,#personal .dual,#pbFill,#pack .pb){box-shadow:none;background-image:none}
+html[data-look=ledger] :is(#personal,#system){border-radius:6px;padding:12px;background:var(--panel)}
+html[data-look=ledger] :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h){background:color-mix(in srgb,var(--line) 26%,var(--panel));border:0;border-block:1px solid var(--line);border-radius:0;box-shadow:none}
+html[data-look=ledger] #personal .dual{background:var(--panel);border-radius:4px}
+html[data-look=ledger] #personal .dual:before{display:none}
+html[data-look=ledger] #personal .detail-block>.kv-list,html[data-look=ledger] #system>.kv-list{border:1px solid var(--line);border-radius:4px;gap:0;overflow:hidden}
+html[data-look=ledger] #personal .detail-block .kv,html[data-look=ledger] #system>.kv-list>.kvr{padding:9px 7px;border-bottom:1px solid var(--line);background:var(--panel)}
+html[data-look=ledger] #personal .detail-block .kv:nth-child(even),html[data-look=ledger] #system>.kv-list>.kvr:nth-child(even){background:color-mix(in srgb,var(--line) 19%,var(--panel))}
+html[data-look=ledger] #personal .detail-block .kv:last-child,html[data-look=ledger] #system>.kv-list>.kvr:last-child{border-bottom:0}
+html[data-look=ledger] :is(.sum-col,.sum-more,.loop-box,.pack-matrix,.me-actions .btn,#eqOpen){border-radius:5px;background-image:none}
+html[data-look=ledger] .sum-col{background:var(--panel)}
+html[data-look=ledger] #pack .pack-matrix thead th{background:color-mix(in srgb,var(--line) 45%,var(--panel))}
+html[data-look=ledger] #pack .pb{background:var(--line);border-radius:5px}
+html[data-look=ledger] #pbFill{background:var(--green)}
+@media(max-width:679px){html[data-look=ledger] #personal .detail-block>.kv-list,html[data-look=ledger] #system>.kv-list{grid-template-columns:1fr}}
+/* Layered: one restrained material, subtle aligned section headers and inner boards. */
+html[data-look=layered]{--look-heading:color-mix(in srgb,var(--accent) 11%,var(--panel2));--look-inset:color-mix(in srgb,var(--line) 24%,var(--panel))}
+html[data-look=layered] .topbar{background:var(--look-heading)}
+html[data-look=layered] :is(#personal,#system){background:var(--panel);border-radius:17px;border:1px solid var(--line);box-shadow:0 6px 20px -15px #0006;padding:10px}
+html[data-look=layered] :is(#personal>.card-h,#system>.card-h,#pack>.card-h,#restart .loop-h){background:var(--look-heading);border:1px solid var(--line);border-radius:9px;box-shadow:none}
+html[data-look=layered] #personal .detail-block{background:var(--look-inset);padding:4px 9px;border:1px solid var(--line);border-radius:12px}
+html[data-look=layered] #personal .me-item.hero.dual{border:1px solid var(--line);background:linear-gradient(135deg,var(--panel),var(--look-inset));box-shadow:none}
+html[data-look=layered] #personal .dual:before{display:none}
+html[data-look=layered] #system>.kv-list{background:var(--look-inset);padding:3px 9px;border:1px solid var(--line);border-radius:12px}
+html[data-look=layered] #pack{padding:8px;border:1px solid var(--line);border-radius:13px;background:var(--look-inset)}
+html[data-look=layered] #pack .pack-meter{padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:9px}
+html[data-look=layered] #pack .pack-legend{margin-bottom:0}
+html[data-look=layered] #restart .loop-box{background:var(--look-inset)}
+html[data-look=layered] .sum-col{background:var(--look-inset);border-radius:11px;box-shadow:none}
 </style>
 </body></html>
