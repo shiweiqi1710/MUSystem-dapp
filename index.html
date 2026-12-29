@@ -2827,7 +2827,7 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
 <style id="desktop-sticky-progress-style">
 #desktopStickyProgress{display:none}
 @media (min-width:760px) and (hover:hover) and (pointer:fine){
-  #desktopStickyProgress:not([hidden]){display:block;margin:12px 0 5px;padding:9px clamp(12px,2vw,24px) 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 5px 15px -12px #0006;text-align:left;font-variant-numeric:tabular-nums}
+  #desktopStickyProgress:not([hidden]){display:block;margin:6px 0 7px;padding:9px clamp(12px,2vw,24px) 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 5px 15px -12px #0006;text-align:left;font-variant-numeric:tabular-nums}
   #desktopStickyProgress .pack-meter>p{font-size:12px;color:var(--muted);font-weight:650;margin:0 0 5px}
   #desktopStickyProgress .pb{--pack-progress:0%;height:34px;border-radius:18px;background:var(--line);border:0;box-shadow:inset 0 2px 5px #201a1022,0 1px var(--glint);transition:--pack-progress .45s ease}
   #desktopStickyProgress .pack-legend{margin:7px 0 0;min-height:18px;gap:12px}
@@ -2835,7 +2835,11 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
   #desktopStickyProgress .pack-legend b{overflow-wrap:anywhere}
   .wrap>section.hero,.wrap>section.hero.compact,.wrap>section.hero:not(.compact){padding:14px 0 4px;border-bottom:1px solid transparent;box-shadow:none}
   .wrap>section.hero h1,.wrap>section.hero.compact h1,.wrap>section.hero:not(.compact) h1{font-size:24px}
-  #personal,#pack,#system{scroll-margin-top:calc(var(--headH,39px) + var(--desktopHeroH,162px) + 12px)}
+  .wrap>section.hero>.hero-caption{font-size:12px;color:var(--muted);line-height:1.65;letter-spacing:-.1px;text-align:center;margin:4px 0 2px;padding:0;white-space:normal;display:block}
+  .wrap>section.hero>.me-actions{width:100%;max-width:900px;margin:8px auto 7px;gap:15px}
+  .wrap>section.hero>.me-actions>.btn{min-height:50px;padding:10px 12px;font-size:15px}
+  html[data-look=dense] .wrap>section.hero>.me-actions>.btn{min-height:45px;padding-block:7px}
+  #personal,#pack,#system{scroll-margin-top:calc(var(--headH,39px) + var(--desktopHeroH,220px) + 12px)}
   html:is([data-look=simple],[data-look=dense]) #desktopStickyProgress,html:is([data-look=simple],[data-look=dense]) #desktopStickyProgress .pb{background-image:none;box-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){#desktopStickyProgress .pb{transition:none}}
@@ -2844,15 +2848,22 @@ $('eqSpan').oninput=$('eqInput').oninput=drawEquity
 (()=>{
   const hero=document.querySelector('.wrap>section.hero');
   const meter=document.querySelector('#pack>.pack-meter');
-  if(!hero||!meter)return;
-  const parent=meter.parentNode, before=meter.nextSibling;
+  const caption=document.querySelector('.wrap>.hero-caption');
+  const actions=document.querySelector('#personal>.me-actions');
+  if(!hero||!meter||!caption||!actions)return;
+  const original=[meter,caption,actions].map(node=>({node,parent:node.parentNode,before:node.nextSibling}));
+  const restore=({node,parent,before})=>{if(node.parentNode!==parent)parent.insertBefore(node,before)};
   const slot=document.createElement('div');
   slot.id='desktopStickyProgress';slot.hidden=true;hero.appendChild(slot);
   const wide=window.matchMedia('(min-width:760px) and (hover:hover) and (pointer:fine)');
   const height=()=>{if(wide.matches){document.documentElement.style.setProperty('--desktopHeroH',Math.ceil(hero.getBoundingClientRect().height)+'px')}else{document.documentElement.style.removeProperty('--desktopHeroH')}};
   const layout=()=>{
-    if(wide.matches){slot.hidden=false;if(meter.parentNode!==slot)slot.appendChild(meter)}
-    else{if(meter.parentNode!==parent)parent.insertBefore(meter,before);slot.hidden=true}
+    if(wide.matches){
+      slot.hidden=false;
+      if(caption.parentNode!==hero)hero.insertBefore(caption,slot);
+      if(meter.parentNode!==slot)slot.appendChild(meter);
+      if(actions.parentNode!==hero)hero.appendChild(actions);
+    }else{original.forEach(restore);slot.hidden=true}
     height();
   };
   wide.addEventListener('change',layout);
