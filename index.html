@@ -1010,6 +1010,7 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
     <nav class="office-nav" aria-label="页面导航"><a href="#personal" data-i18n="navPersonal">个人统计</a><a href="#pack" data-i18n="navPack">当前包进度</a><a href="#system" data-i18n="navSystem">系统状态</a></nav>
     <div class="ctrls">
       <span id="topWeather" class="topWeather" hidden role="status" aria-live="polite"><span id="topWeatherIcon" aria-hidden="true"></span><span id="topWeatherTemp"></span><small id="topWeatherDemo" hidden></small></span>
+      <div class="resident-controls" role="group" aria-label="语言与界面设置">
       <div class="seg" id="langSeg">
         <button data-lang="auto" aria-label="自动语言 / Automatic language" title="自动 / Auto" class="on">A</button>
         <button data-lang="zh">中</button>
@@ -1021,6 +1022,7 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
         <button data-theme="dark" title="深色">☾</button>
         <button data-theme="paper" title="米黄护眼">▩</button>
         <button id="lookOpen" data-theme="custom" aria-haspopup="dialog" aria-controls="mColor" title="界面风格与底色">UI</button>
+      </div>
       </div>
     </div>
   </div>
@@ -3336,6 +3338,15 @@ html:is([data-season=jan1],[data-season=lantern],[data-season=valentine],[data-s
 html:is([data-season=jan1],[data-season=lantern],[data-season=valentine],[data-season=women],[data-season=labor],[data-season=dragonboat],[data-season=qixi],[data-season=national],[data-season=double9],[data-season=christmas]) .topbar{border-bottom-color:color-mix(in srgb,var(--season-color) 62%,var(--line))}
 html:is([data-season=jan1],[data-season=lantern],[data-season=valentine],[data-season=women],[data-season=labor],[data-season=dragonboat],[data-season=qixi],[data-season=national],[data-season=double9],[data-season=christmas]):is([data-weather=rain],[data-weather=snow],[data-weather=wind]) .wrap>section.hero{background-image:var(--weather-art),radial-gradient(ellipse at 10% 10%,color-mix(in srgb,var(--season-color) 10%,transparent),transparent 50%),radial-gradient(ellipse at 95% 10%,color-mix(in srgb,var(--season-color) 9%,transparent),transparent 45%);background-size:120px 120px,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat}
 .topbar :is(#topWeather,#langSeg,#themeSeg){background:var(--panel2);border:1px solid var(--line);border-radius:8px;box-shadow:inset 0 1px 3px #291e1112,0 1px var(--glint)}
+.topbar{--header-control-height:23px}
+.topbar .resident-controls{box-sizing:border-box;flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:var(--header-control-height);padding:1px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;box-shadow:inset 0 1px 3px #291e1112,0 1px var(--glint)}
+.topbar .resident-controls :is(#langSeg,#themeSeg){background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;gap:1px;flex:none;align-items:center}
+.topbar .resident-controls #langSeg{position:relative;padding-right:3px}
+.topbar .resident-controls #langSeg::after{content:"";position:absolute;top:3px;bottom:3px;right:0;width:1px;background:var(--line);pointer-events:none}
+.topbar #topWeather{height:var(--header-control-height);min-width:43px;box-sizing:border-box;align-self:center;padding-inline:4px;font-size:12px;line-height:1}
+.topbar #topWeatherIcon{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+@media(max-width:419px){.topbar #topWeather{font-size:11px;min-width:41px;padding-inline:3px}}
+@media(max-width:365px){.topbar{--header-control-height:21px}.topbar #topWeather{font-size:10px;min-width:37px;padding-inline:2px}}
 body{padding-bottom:0}
 #mutualFooter{position:relative;isolation:isolate;min-height:clamp(130px,59.5vw,238px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom));--footer-text-shift:0px}
 #mutualFooter p{position:relative;top:var(--footer-text-shift)}
