@@ -1009,8 +1009,8 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
     </div>
     <nav class="office-nav" aria-label="页面导航"><a href="#personal" data-i18n="navPersonal">个人统计</a><a href="#pack" data-i18n="navPack">当前包进度</a><a href="#system" data-i18n="navSystem">系统状态</a></nav>
     <div class="ctrls">
+      <div class="resident-controls" role="group" aria-label="天气、语言与界面设置">
       <span id="topWeather" class="topWeather" hidden role="status" aria-live="polite"><span id="topWeatherIcon" aria-hidden="true"></span><span id="topWeatherTemp"></span><small id="topWeatherDemo" hidden></small></span>
-      <div class="resident-controls" role="group" aria-label="语言与界面设置">
       <div class="seg" id="langSeg">
         <button data-lang="auto" aria-label="自动语言 / Automatic language" title="自动 / Auto" class="on">A</button>
         <button data-lang="zh">中</button>
@@ -3347,6 +3347,9 @@ html:is([data-season=jan1],[data-season=lantern],[data-season=valentine],[data-s
 .topbar #topWeatherIcon{display:inline-flex;align-items:center;justify-content:center;line-height:1}
 @media(max-width:419px){.topbar #topWeather{font-size:11px;min-width:41px;padding-inline:3px}}
 @media(max-width:365px){.topbar{--header-control-height:21px}.topbar #topWeather{font-size:10px;min-width:37px;padding-inline:2px}}
+.topbar .resident-controls #topWeather{height:calc(var(--header-control-height) - 4px);background:transparent;border:0;border-radius:0;box-shadow:none;position:relative;padding-inline:3px 5px;min-width:0}
+.topbar .resident-controls #topWeather::after{content:"";position:absolute;right:0;top:3px;bottom:3px;width:1px;background:var(--line);pointer-events:none}
+@media(max-width:365px){.topbar .resident-controls #topWeather{padding-inline:2px 4px}}
 body{padding-bottom:0}
 #mutualFooter{position:relative;isolation:isolate;min-height:clamp(130px,59.5vw,238px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom));--footer-text-shift:0px}
 #mutualFooter p{position:relative;top:var(--footer-text-shift)}
