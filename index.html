@@ -3433,4 +3433,20 @@ body{padding-bottom:0}
  document.fonts?.ready.then(schedule);schedule();
 })();
 </script>
+
+<!-- Mobile-only seasonal scenery behind content; retains existing readability and weather layers. -->
+<style id="mobile-full-scene-preview">
+@media(max-width:680px){
+  html[data-season]:not([data-season=off]) body{isolation:isolate}
+  html[data-season]:not([data-season=off]) body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    --full-scene-art:var(--term-art,var(--season-art,none));
+    background-image:var(--season-sky,none),var(--full-scene-art),var(--season-sky,none),var(--full-scene-art);
+    background-size:104vw auto,104vw auto,112vw auto,112vw auto;
+    background-position:right -12vw top 18%,right -12vw top 18%,left -15vw bottom 12%,left -15vw bottom 12%;
+    background-repeat:no-repeat;opacity:.22;
+  }
+  html[data-theme=dark][data-season]:not([data-season=off]) body::before{opacity:.25}
+}
+</style>
 </body></html>
