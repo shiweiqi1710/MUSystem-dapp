@@ -1027,7 +1027,6 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
   </section>
   <p class="sub hero-caption" data-i18n="heroSub">基于传奇算法 MMM 的工作，由伟大的俄罗斯数学家 Sergey Mavro 创建</p>
 
-  <p id="weatherAttribution" hidden style="font-size:11px;line-height:1.4;color:var(--muted);text-align:center;overflow-wrap:anywhere;margin:0 0 6px"></p>
 
   <!-- ===== 个人数据 ===== -->
   <section class="card" id="personal">
@@ -1255,6 +1254,7 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
   <p class="mutualWish"><span aria-hidden="true">❤️</span> <span data-i18n="mutualWish">今天帮助别人，明天也愿有人向你伸出援手。</span></p>
   <p data-i18n="mutualChoice">互助出于自愿，量力而行。</p>
   <p data-i18n="foot1">Mutual Uniting System · 互助联合系统</p>
+  <p id="weatherAttribution" hidden style="font-size:11px;line-height:1.5;color:var(--muted);text-align:center;overflow-wrap:anywhere;margin:6px 0 0"></p>
 </footer>
 </div>
 
@@ -1583,7 +1583,19 @@ function paintHeaderWeather(){
  const actual=ambienceMode==='auto'&&weatherConsent&&weatherStatus==='done'&&Number.isFinite(liveTemperature);
  const example=ambienceMode==='demo'&&weatherMode!=='off';
  el.hidden=!actual&&!example;
- const source=document.getElementById('weatherAttribution');if(source){source.hidden=!actual;source.textContent=actual?['QWeather · 和风天气',...liveWeatherAttributions].join(' · '):'';}
+ const source=document.getElementById('weatherAttribution');
+ if(source){
+  source.hidden=!actual;source.replaceChildren();
+  if(actual){
+   source.append(document.createTextNode(english?'Weather: QWeather':'天气来源：和风天气'));
+   for(const attribution of liveWeatherAttributions){
+    source.append(document.createTextNode(' · '));
+    if(attribution==='https://developer.qweather.com/attribution.html'){
+     const link=document.createElement('a');link.href=attribution;link.target='_blank';link.rel='noopener noreferrer';link.textContent=english?'Data source':'数据来源';link.title=attribution;source.append(link);
+    }else{source.append(document.createTextNode(attribution));}
+   }
+  }
+ }
  if(el.hidden)return;
  const temp=actual?liveTemperature:({rain:16,snow:-8,wind:12})[weatherMode];
  if(!Number.isFinite(temp)){el.hidden=true;return}
@@ -3293,7 +3305,7 @@ body{padding-bottom:0}
 #mutualFooter::after{content:"";position:absolute;display:block;inset:6px 6px 0;width:auto;height:auto;margin:0;z-index:-1;background:var(--text);opacity:.065;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20208%20192%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22black%22%3E%3Cpath%20d%3D%22M0%200H48L63%2016H0ZM145%2016L160%200H208V16Z%22%2F%3E%3Cpath%20d%3D%22M0%2025H72L88%2041H0ZM120%2041L136%2025H208V41Z%22%2F%3E%3Cpath%20d%3D%22M0%2050H97L104%2057L111%2050H208V66H0Z%22%2F%3E%3Cpath%20d%3D%22M0%2075H48V91H0ZM60%2075H148L132%2091H76ZM160%2075H208V91H160Z%22%2F%3E%3Cpath%20d%3D%22M0%20100H48V116H0ZM86%20100H122L104%20117ZM160%20100H208V116H160Z%22%2F%3E%3Cpath%20d%3D%22M0%20125H48V141H0ZM160%20125H208V141H160Z%22%2F%3E%3Cpath%20d%3D%22M0%20150H48V166H0ZM160%20150H208V166H160Z%22%2F%3E%3Cpath%20d%3D%22M0%20176H48V192H0ZM160%20176H208V192H160Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/min(72vw, 280px) 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20208%20192%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22black%22%3E%3Cpath%20d%3D%22M0%200H48L63%2016H0ZM145%2016L160%200H208V16Z%22%2F%3E%3Cpath%20d%3D%22M0%2025H72L88%2041H0ZM120%2041L136%2025H208V41Z%22%2F%3E%3Cpath%20d%3D%22M0%2050H97L104%2057L111%2050H208V66H0Z%22%2F%3E%3Cpath%20d%3D%22M0%2075H48V91H0ZM60%2075H148L132%2091H76ZM160%2075H208V91H160Z%22%2F%3E%3Cpath%20d%3D%22M0%20100H48V116H0ZM86%20100H122L104%20117ZM160%20100H208V116H160Z%22%2F%3E%3Cpath%20d%3D%22M0%20125H48V141H0ZM160%20125H208V141H160Z%22%2F%3E%3Cpath%20d%3D%22M0%20150H48V166H0ZM160%20150H208V166H160Z%22%2F%3E%3Cpath%20d%3D%22M0%20176H48V192H0ZM160%20176H208V192H160Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/min(72vw, 280px) 100% no-repeat;pointer-events:none}
 
 /* Last mobile screen: keep the cycle card readable and the footer at page end. */
-@media(max-width:680px){#mutualFooter{min-height:var(--footer-fit,clamp(130px,59.5vw,238px))}}
+@media(max-width:680px){#mutualFooter{min-height:var(--footer-fit,clamp(130px,62vw,250px))}#mutualFooter::after{left:2px;right:2px;bottom:7px;-webkit-mask-size:100% 100%;mask-size:100% 100%}}
 </style>
 <script>
 (()=>{
@@ -3306,7 +3318,7 @@ body{padding-bottom:0}
   const viewport=window.visualViewport, height=viewport?viewport.height:window.innerHeight;
   const header=Math.max(topbar.getBoundingClientRect().height,(parseFloat(getComputedStyle(hero).top)||0)+hero.getBoundingClientRect().height);
   const distance=footer.getBoundingClientRect().top-restart.getBoundingClientRect().top;
-  const maximum=Math.max(130,Math.min(238,window.innerWidth*.595));
+  const maximum=Math.max(130,Math.min(250,window.innerWidth*.62));
   const fitted=Math.max(130,Math.min(maximum,Math.floor(height-header-distance-8)));
   const value=fitted+'px'; if(footer.style.getPropertyValue('--footer-fit')!==value)footer.style.setProperty('--footer-fit',value);
  }
