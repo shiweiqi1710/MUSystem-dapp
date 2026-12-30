@@ -637,6 +637,10 @@ html:has(#book[open]){overflow:hidden}
 .pack-sep{border-top:1px dashed var(--inset-dash);margin:18px 0}
 .contract-addr{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
 .contract-addr a{color:var(--accent);text-decoration:none;font-weight:600}
+.loop-address-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px}
+#weatherAttribution{font-size:11.5px;line-height:1.6;color:var(--muted);text-align:right;overflow-wrap:anywhere;margin:8px 0 0 auto;max-width:100%}
+#weatherAttribution a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+#weatherAttribution[hidden]{display:none}
 #system .kvr{display:flex;align-items:center;gap:6px 8px;padding:9px 0}
 #system .kvr .k{flex:0 1 auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text);min-width:0;order:1}
 #system .kvr .v{flex:1;display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;font-size:13px;max-width:100%;overflow-wrap:anywhere;order:3}
@@ -1196,7 +1200,10 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
       </div>
       <div class="loop-state rs-action"><span class="loop-label" data-i18n="restartLabel">重启状态</span><div class="rs-action"><span class="rs-live"><span id="loopState" data-lamp="grey">—</span><b id="packTimer" hidden></b></span><button class="paperBtn rs-help" type="button" aria-haspopup="dialog" aria-controls="restartInfo"></button></div></div><div class="rs-times" id="rsTimes" hidden><div><span data-i18n="startLabel"></span><b id="rsStart"></b></div><div><span data-i18n="endLabel"></span><b id="rsEnd"></b></div><div><span data-i18n="elapsedLabel"></span><b id="rsElapsed"></b></div></div>
       <div class="loop-note" data-i18n="loopNote">进度条表示余额与 DSP 的比值。等待期须超过 14 天，时间届满不会自动重启。成功存款可取消等待。</div>
+      <div class="loop-address-row">
       <div class="contract-addr"><span data-i18n="note2">合约地址：</span><a id="scanLink" href="#" target="_blank" rel="noopener">0x9bDF…9364</a></div>
+        <p id="weatherAttribution" hidden aria-label="天气数据来源"></p>
+      </div>
     </div>
   </div>
   </section>
@@ -1254,7 +1261,6 @@ body.noChain #pack>:not(.pack-meta),body.noChain #system,body.noChain #restart,b
   <p class="mutualWish"><span aria-hidden="true">❤️</span> <span data-i18n="mutualWish">今天帮助别人，明天也愿有人向你伸出援手。</span></p>
   <p data-i18n="mutualChoice">互助出于自愿，量力而行。</p>
   <p data-i18n="foot1">Mutual Uniting System · 互助联合系统</p>
-  <p id="weatherAttribution" hidden style="font-size:11px;line-height:1.5;color:var(--muted);text-align:center;overflow-wrap:anywhere;margin:6px 0 0"></p>
 </footer>
 </div>
 
@@ -1587,12 +1593,11 @@ function paintHeaderWeather(){
  if(source){
   source.hidden=!actual;source.replaceChildren();
   if(actual){
-   source.append(document.createTextNode(english?'Weather: QWeather':'天气来源：和风天气'));
+   const providerUrl='https://developer.qweather.com/attribution.html';
+   const label=document.createElement('a');label.href=providerUrl;label.target='_blank';label.rel='noopener noreferrer';label.textContent='和风天气';label.title='天气数据来源';label.setAttribute('aria-label','和风天气：天气数据来源');source.append(label);
    for(const attribution of liveWeatherAttributions){
-    source.append(document.createTextNode(' · '));
-    if(attribution==='https://developer.qweather.com/attribution.html'){
-     const link=document.createElement('a');link.href=attribution;link.target='_blank';link.rel='noopener noreferrer';link.textContent=english?'Data source':'数据来源';link.title=attribution;source.append(link);
-    }else{source.append(document.createTextNode(attribution));}
+    if(attribution===providerUrl)continue;
+    source.append(document.createTextNode(' · '+attribution));
    }
   }
  }
