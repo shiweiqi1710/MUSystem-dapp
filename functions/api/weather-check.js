@@ -31,7 +31,7 @@ export async function onRequest({request,env}) {
   if(supplied.length>256||!await equal(supplied,env.QW_TEST_ACCESS))return json({error:"预览口令不正确"},403);
   // Use only the provider's dedicated hostname and one fixed public sample. Reject URL overrides.
   const host=env.QW_API_HOST.trim().toLowerCase().replace(/^https:\/\//,"").replace(/\/$/,"");
-  if(!/^[a-z0-9-]+\.qweatherapi\.com$/.test(host))return json({error:"API Host 格式不正确"},503);
+  if(!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+qweatherapi\.com$/.test(host))return json({error:"API Host 格式不正确"},503);
   let jwt;try{jwt=await token(env)}catch{return json({error:"JWT 签名配置无效"},503)}
   try{
     const res=await fetch("https://"+host+"/weather/v1/current/39.92/116.41?lang=zh",{headers:{Authorization:"Bearer "+jwt},redirect:"error",signal:AbortSignal.timeout(6500)});
