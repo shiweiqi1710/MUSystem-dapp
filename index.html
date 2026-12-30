@@ -3256,7 +3256,7 @@ html[data-theme=dark] .brand-cluster>.brand-logo{filter:brightness(1.35)}
 .topNotice[hidden]{display:none!important}
 .topNotice{box-sizing:border-box;display:inline-flex;align-items:center;gap:3px;height:23px;transform:translateY(4px);min-width:0;flex:0 1 auto;max-width:80px;padding:0;color:var(--accent);border:0;background:transparent;border-radius:0;box-shadow:none;cursor:pointer}
 .topNotice svg{flex:0 0 auto;display:block;width:19px;height:19px}
-.noticeMarquee{display:flex;align-items:center;height:100%;overflow:hidden;width:48px;min-width:22px;white-space:nowrap;text-align:start;color:var(--text);font:600 12px/1.2 Arial,sans-serif}
+.noticeMarquee{display:flex;align-items:center;height:100%;overflow:hidden;border-radius:8px;-webkit-mask-image:-webkit-linear-gradient(left,transparent,#000 4px,#000 calc(100% - 4px),transparent);mask-image:linear-gradient(to right,transparent,#000 4px,#000 calc(100% - 4px),transparent);width:48px;min-width:22px;white-space:nowrap;text-align:start;color:var(--text);font:600 12px/1.2 Arial,sans-serif}
 #noticeTicker{display:inline-block;flex:0 0 auto;white-space:nowrap;padding-inline-start:var(--notice-window,48px);animation:noticeScroll var(--notice-duration,14s) linear infinite}
 @keyframes noticeScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(hover:hover) and (pointer:fine){.topNotice:hover #noticeTicker,.topNotice:focus-visible #noticeTicker{animation-play-state:paused}}
