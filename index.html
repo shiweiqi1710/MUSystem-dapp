@@ -3384,7 +3384,7 @@ body{padding-bottom:0}
   current=read();
   if(!current){btn.hidden=true;if(panel.open)panel.close();if(important.open)important.close();return}
   btn.hidden=false;
-  el('noticeTicker').textContent='示例：'+current.text;
+  el('noticeTicker').textContent=current.text.startsWith('示例：')?current.text:'示例：'+current.text;
   el('noticeFull').textContent=current.text;
   el('noticeImportantText').textContent=current.text;
   el('noticeDefaultSpeaker').hidden=current.icon!=='speaker';
