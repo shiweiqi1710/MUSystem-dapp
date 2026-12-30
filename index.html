@@ -3255,9 +3255,9 @@ html[data-weather=wind] .wrap>section.hero{animation-name:weather-wind-hero}
 html[data-theme=dark] .brand-cluster>.brand-logo{filter:brightness(1.35)}
 .topNotice[hidden]{display:none!important}
 .topNotice{box-sizing:border-box;display:inline-flex;align-items:center;gap:3px;height:23px;transform:translateY(4px);min-width:0;flex:0 1 auto;max-width:80px;padding:0;color:var(--accent);border:0;background:transparent;border-radius:0;box-shadow:none;cursor:pointer}
-.topNotice svg{flex:0 0 auto;display:block;width:18px;height:18px}
-.noticeMarquee{display:block;overflow:hidden;width:48px;min-width:22px;white-space:nowrap;text-align:start;color:var(--text);font:600 11px/1.3 Arial,sans-serif}
-#noticeTicker{display:inline-block;white-space:nowrap;padding-inline-start:var(--notice-window,48px);animation:noticeScroll var(--notice-duration,14s) linear infinite}
+.topNotice svg{flex:0 0 auto;display:block;width:19px;height:19px}
+.noticeMarquee{display:flex;align-items:center;height:100%;overflow:hidden;width:48px;min-width:22px;white-space:nowrap;text-align:start;color:var(--text);font:600 12px/1.2 Arial,sans-serif}
+#noticeTicker{display:inline-block;flex:0 0 auto;white-space:nowrap;padding-inline-start:var(--notice-window,48px);animation:noticeScroll var(--notice-duration,14s) linear infinite}
 @keyframes noticeScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(hover:hover) and (pointer:fine){.topNotice:hover #noticeTicker,.topNotice:focus-visible #noticeTicker{animation-play-state:paused}}
 .topNotice:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
@@ -3269,8 +3269,9 @@ html[data-theme=dark] .brand-cluster>.brand-logo{filter:brightness(1.35)}
 .noticePreviewLabel{font-size:11px;color:var(--muted);margin:0}
 #noticeDemoChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:5px 0 10px}
 @media(max-width:799px){.brand-cluster{justify-self:stretch;width:100%}.topNotice{flex:1 1 0;max-width:none;min-width:0}.noticeMarquee{flex:1 1 0;width:auto;min-width:0}.topbar-in>.ctrls{flex-wrap:nowrap;min-width:max-content}}
-@media(max-width:419px){.brand-cluster{gap:3px}.topNotice{padding:0;gap:2px}.noticeMarquee{font-size:10px}.topNotice svg{width:18px;height:18px}}
-@media(max-width:365px){.brand-cluster{gap:2px}.topNotice{height:21px;padding:0;gap:2px}.topNotice svg{width:16px;height:16px}}
+@media(max-width:540px){.topbar-in{column-gap:3px}}
+@media(max-width:419px){.brand-cluster{gap:3px}.topNotice{padding:0;gap:2px}}
+@media(max-width:365px){.brand-cluster{gap:2px}.topNotice{height:21px;padding:0;gap:2px}.noticeMarquee{font-size:11px}.topNotice svg{width:17px;height:17px}}
 @media(prefers-reduced-motion:reduce){#noticeTicker{animation:none;padding-inline-start:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <!-- All 24 solar term details remain a separate visual layer; no external network calls -->
