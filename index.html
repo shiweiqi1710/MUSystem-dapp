@@ -1035,6 +1035,7 @@ html[data-look=dense] .wrap>.hero-caption{padding-bottom:6px}
 #noticeImportantText{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 18px}
 #noticeImportantClose{display:block;width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:var(--panel2);color:var(--text);font-weight:600}
 #noticeImportantDemo .noticePreviewLabel{margin-top:8px}
+@media(max-width:799px){.topbar-in{grid-template-columns:minmax(0,1fr) auto}.brand-cluster{justify-self:stretch;max-width:100%;min-width:0}.topNotice{overflow:hidden;min-width:0;flex:0 1 auto}.noticeMarquee{flex:1 1 auto;min-width:10px}.topbar-in>.ctrls{flex-wrap:nowrap;min-width:max-content}}
 </style>
 
 <div class="wrap">
@@ -3256,9 +3257,9 @@ html[data-theme=dark] .brand-cluster>.brand-logo{filter:brightness(1.35)}
 .topNotice{box-sizing:border-box;display:inline-flex;align-items:center;gap:3px;height:23px;transform:translateY(4px);min-width:0;flex:0 1 auto;max-width:80px;padding:0;color:var(--accent);border:0;background:transparent;border-radius:0;box-shadow:none;cursor:pointer}
 .topNotice svg{flex:0 0 auto;display:block;width:18px;height:18px}
 .noticeMarquee{display:block;overflow:hidden;width:48px;min-width:22px;white-space:nowrap;text-align:start;color:var(--text);font:600 11px/1.3 Arial,sans-serif}
-#noticeTicker{display:inline-block;white-space:nowrap;padding-inline-start:48px;animation:noticeScroll 13s linear infinite}
+#noticeTicker{display:inline-block;white-space:nowrap;padding-inline-start:48px;animation:noticeScroll var(--notice-duration,7s) linear infinite}
 @keyframes noticeScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.topNotice:hover #noticeTicker,.topNotice:focus-visible #noticeTicker{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.topNotice:hover #noticeTicker,.topNotice:focus-visible #noticeTicker{animation-play-state:paused}}
 .topNotice:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 #topNoticePanel{position:fixed;inset:calc(var(--headH,39px) + 5px) auto auto max(8px,calc((100vw - 920px)/2 + 12px));box-sizing:border-box;margin:0;width:min(340px,calc(100vw - 16px));max-height:70dvh;overflow:auto;padding:13px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 28px #0003}
 .noticePanelHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -3380,6 +3381,7 @@ body{padding-bottom:0}
   if(!current||current.kind!=='important'||seen()===current.version||important.open||document.querySelector('dialog[open]'))return;
   shownVersion=current.version;important.showModal();
  }
+ function setPace(){const ticker=el('noticeTicker');if(!btn.hidden){const width=ticker.scrollWidth||90;ticker.style.setProperty('--notice-duration',Math.max(4,Math.min(120,width/40)).toFixed(1)+'s')}}
  function paint(){
   current=read();
   if(!current){btn.hidden=true;if(panel.open)panel.close();if(important.open)important.close();return}
@@ -3391,7 +3393,7 @@ body{padding-bottom:0}
   el('noticeIcon').hidden=current.icon==='speaker';el('noticeIcon').textContent=icons[current.icon];
   btn.setAttribute('aria-label','本机公告预览：'+current.text);
   if(important.open&&shownVersion!==current.version)important.close();
-  requestAnimationFrame(openImportant);
+  requestAnimationFrame(()=>{setPace();openImportant()});
  }
  btn.addEventListener('click',()=>{if(!current)return;panel.open?panel.close():panel.show()});
  el('noticePanelClose').addEventListener('click',()=>panel.close());
@@ -3403,6 +3405,7 @@ body{padding-bottom:0}
  document.querySelectorAll('dialog').forEach(d=>{if(d!==important)d.addEventListener('close',()=>requestAnimationFrame(openImportant))});
  window.addEventListener('storage',e=>{if(e.key===key)paint()});
  window.addEventListener('pageshow',paint);
+ window.addEventListener('resize',setPace,{passive:true});
  paint();
 })();
 </script>
