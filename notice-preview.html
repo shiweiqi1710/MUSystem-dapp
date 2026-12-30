@@ -17,6 +17,7 @@ button,a.action{border-radius:10px;border:1px solid var(--line);padding:10px 14p
 button.primary,a.primary{background:var(--accent);color:#fff;border-color:var(--accent)}@media(prefers-color-scheme:dark){button.primary,a.primary{color:#182119}}
 .status{min-height:1.5em;font-size:13px;color:var(--accent)}.preview{border-top:1px solid var(--line);margin-top:17px;padding-top:14px}
 .bar{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px;overflow:hidden;height:42px}.clip{display:block;overflow:hidden;white-space:nowrap;min-width:0;flex:1}.ticker{display:inline-block;padding-left:40%;animation:slide 13s linear infinite;color:var(--text);font-weight:500}@keyframes slide{to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.ticker{animation:none;padding-left:0}}
+#sampleSpeaker[hidden],#sampleMegaphone[hidden],#sampleIcon[hidden]{display:none!important}.bar svg{flex:0 0 auto;color:var(--accent)}
 .preview-sample{overflow-wrap:anywhere;white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}.count{text-align:right;font-size:12px;opacity:.8}
 </style></head>
 <body><main>
@@ -25,7 +26,7 @@ button.primary,a.primary{background:var(--accent);color:#fff;border-color:var(--
 <label for="message">公告内容</label>
 <textarea id="message" maxlength="400">示例：页面维护提示，本公告仅用于测试界面显示效果。</textarea><div class="count" id="count">0 / 400</div>
 <div class="row"><div><label for="kind">公告类型</label><select id="kind"><option value="normal">普通 · 顶栏滚动</option><option value="important">重要 · 首次弹窗</option></select></div><div><label for="icon">固定图标</label><select id="icon"><option value="speaker">小扬声器</option><option value="megaphone">📢 喇叭</option><option value="heart">❤️ 爱心</option><option value="clap">👏 鼓掌</option></select></div></div>
-<div class="preview"><strong>本机效果</strong><div class="bar"><span id="sampleIcon">🔈</span><div class="clip"><span class="ticker" id="sampleTicker"></span></div></div><div id="importantSample" class="preview-sample" hidden><b>重要公告 · 弹窗示意</b><p id="sampleFull"></p><button type="button" id="sampleDismiss">知道了</button></div></div>
+<div class="preview"><strong>本机效果</strong><div class="bar"><svg id="sampleSpeaker" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 9h4.5l5.7-4.8v15.6L6.5 15H2z"/><path d="M18.7 7.3a6.1 6.1 0 0 1 0 9.4" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round"/></svg><svg id="sampleMegaphone" aria-hidden="true" hidden viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 9h5l10-4v14L7 15H2zM7 15l2 5H6l-1.5-5z"/><path d="M20 8.5Q23.5 12 20 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="sampleIcon" hidden></span><div class="clip"><span class="ticker" id="sampleTicker"></span></div></div><div id="importantSample" class="preview-sample" hidden><b>重要公告 · 弹窗示意</b><p id="sampleFull"></p><button type="button" id="sampleDismiss">知道了</button></div></div>
 <div class="actions"><button class="primary" id="save" type="button">保存本机预览</button><a class="action" href="/">打开前端预览</a><button id="clear" type="button">撤回本机示例</button></div>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <p class="note">每次保存都会产生一条新的本机演示记录；重要公告同一条只自动弹一次，关闭弹窗不是同意或确认任何事项。</p>
@@ -37,7 +38,7 @@ button.primary,a.primary{background:var(--accent);color:#fff;border-color:var(--
  function refresh(){
   const msg=el('message').value.trim();
   el('count').textContent=el('message').value.length+' / 400';
-  el('sampleIcon').textContent=icons[el('icon').value]||icons.speaker;
+  const choice=el('icon').value;el('sampleSpeaker').toggleAttribute('hidden',choice!=='speaker');el('sampleMegaphone').toggleAttribute('hidden',choice!=='megaphone');el('sampleIcon').hidden=choice==='speaker'||choice==='megaphone';el('sampleIcon').textContent=el('sampleIcon').hidden?'':(icons[choice]||icons.speaker);
   el('sampleTicker').textContent=msg||'暂无公告';
   el('sampleFull').textContent=msg;
   el('importantSample').hidden=el('kind').value!=='important';
