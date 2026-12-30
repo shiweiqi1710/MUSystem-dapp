@@ -2069,10 +2069,23 @@ Object.assign(labels,{
  restartWhy:['合约进入重启等待后开始计时。等待期间，一笔成功的存款会取消这次计时。','The timer starts when the contract enters restart mode. A successful deposit cancels the current wait.'],
  restartHow:['超过 14 天后，还要有一笔符合条件的提款交易成功执行，才会进入新周期。到点不会自动重启，重启也不会补足资金。','After more than 14 days, a qualifying withdrawal must succeed to start a new cycle. A restart is not automatic and does not replenish funds.'],
  startLabel:['开始时间','Started'],endLabel:['满 14 天','14-day mark'],elapsedLabel:['已等待','Elapsed'],
- loopNote:['上方进度条显示合约余额与 DSP 的比值。时间均为北京时间。','The bar compares the balance with DSP. Times are UTC+8.'],
+ loopNote:['上方进度条显示合约余额与 DSP 的比值。重启起止时间按设备时区显示。','The bar compares the balance with DSP. Restart times use your device time zone.'],
  loopEta:['重启计时','Restart timer']
 })
-function chinaClock(seconds){return new Date((seconds+28800)*1000).toISOString().slice(0,19).replace('T',' ')}
+function deviceClockParts(seconds,timeZone){
+ const d=new Date(Number(seconds)*1000);if(!Number.isFinite(d.getTime()))return {clock:'—',zone:''};
+ const pad=n=>String(n).padStart(2,'0');let y,m,day,hour,minute,second;
+ try{
+  const options={year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',calendar:'gregory',numberingSystem:'latn'};
+  if(timeZone)options.timeZone=timeZone;
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',options).formatToParts(d).map(x=>[x.type,x.value]));
+  y=Number(p.year);m=Number(p.month);day=Number(p.day);hour=Number(p.hour);minute=Number(p.minute);second=Number(p.second);
+ }catch(e){y=d.getFullYear();m=d.getMonth()+1;day=d.getDate();hour=d.getHours();minute=d.getMinutes();second=d.getSeconds()}
+ const offset=Math.round((Date.UTC(y,m-1,day,hour,minute,second)-Math.floor(d.getTime()/1000)*1000)/60000);
+ const zone='UTC'+(offset>=0?'+':'-')+pad(Math.floor(Math.abs(offset)/60))+':'+pad(Math.abs(offset)%60);
+ return {clock:y+'-'+pad(m)+'-'+pad(day)+' '+pad(hour)+':'+pad(minute)+':'+pad(second),zone};
+}
+function deviceClock(seconds,includeZone=false,timeZone){const p=deviceClockParts(seconds,timeZone);return p.clock+(includeZone&&p.zone?' '+p.zone:'')}
 function waitSpan(s){
  const clock=[Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')
  return Math.floor(s/86400)+tr(' 天 ','d ')+clock
@@ -2085,7 +2098,7 @@ function restartState(active,start,time,delta){
  const left=end-now
  return {lamp:expired?'red':'yellow',status:expired?tr('等待重启确认','Awaiting restart confirmation'):left===0?tr('等待新区块核实','Awaiting a new block'):tr('重启倒计时','Restart countdown'),
  eta:expired?tr('已超过 14 天','Over 14 days'):tr('剩余 ','Left ')+waitSpan(left),
- from:chinaClock(start),until:chinaClock(end),elapsed:waitSpan(now-start)}
+ from:deviceClock(start,true),until:deviceClock(end,true),elapsed:waitSpan(now-start)}
 }
 function tickRestart(){
  const snapshot=view===fallback||view.snapshot
@@ -2106,7 +2119,7 @@ function tickRestart(){
   $(prefix+'Times').hidden=!state.from
   put(prefix+'Start',state.from||'—');put(prefix+'End',state.until||'—');put(prefix+'Elapsed',state.elapsed||'—')
  }
- put('restartSource',tr('北京时间 · 区块 ','UTC+8 · Block ')+Number(view.block))
+ put('restartSource',tr('设备时间','Device time')+' '+deviceClockParts(view.time).zone+tr(' · 区块 ',' · Block ')+Number(view.block))
 }
 
 Object.assign(labels,{
@@ -2123,7 +2136,7 @@ Object.assign(labels,{
  kHoldersD:['在 Etherscan 查看公开交易。','View public transactions on Etherscan.'],
  g6t:['初始存款返还金额','Initial deposit refunds'],g6d:['所有参与者的首次存款返还金额合计，减去后续提款中已抵扣的部分。','Initial refunds add to this figure. Some withdrawals reduce it.'],
  ratioTitle:['当前合约余额 ÷ DSP','Current contract balance ÷ DSP'],
- loopNote:['比值只用于比较余额和 DSP，不能据此判断个人能提多少。时间为北京时间。','This ratio does not determine individual withdrawals. Times are UTC+8.']
+ loopNote:['比值只用于比较余额和 DSP，不能据此判断个人能提多少。重启起止时间按设备时区显示。','This ratio does not determine individual withdrawals. Restart times use your device time zone.']
 })
 const publicRows=[
  ['k_bal','kBal2','合约地址在该区块持有的 ETH。个人能提取多少还受账户记录和结算规则限制。','ETH held at this block. Individual payouts also depend on account records and settlement rules.'],
@@ -2189,7 +2202,7 @@ function paintFirstAid(){
  const start=Number(account.data?.u[12]||0n)*1000,now=Date.now(),offset=28800000
  const valid=start>0&&start<=now
  const days=valid?Math.floor((now+offset)/86400000)-Math.floor((start+offset)/86400000):0
- const stamp=valid?new Date(start+offset).toISOString().slice(0,19).replace('T',' '):''
+ const stamp=valid?deviceClock(start/1000,true):''
  put('u_firstAid',stamp?stamp.slice(0,10):'—')
  $('u_firstAid').title=stamp
  put('u_daysTogether',valid?days+tr(' 天',days===1?' day':' days'):'—')
@@ -2685,7 +2698,7 @@ const helpText=[
  ['首笔记账基数的 70% 减去合约已抵扣的差额。这个数可能包含已即时返还的部分，不能直接当成还能提取的 ETH。','70% of the first credit less disparity offsets. This may include funds already returned. It is not a payout amount.'],
  ['以合约查询值显示，不代表现在能取出的 ETH。','A contract estimate. Actual ETH available may be lower.'],
  ['MUS 是合约内部记账单位，包含已记入的奖励。它与 ETH 不能等量兑换。','MUS is an accounting unit that includes credited rewards. It is not interchangeable with ETH at par.'],
- ['合约为当前地址记录的首次存款时间，按北京时间显示。','First deposit recorded for this address, shown in Beijing time (UTC+8).'],
+ ['合约为当前地址记录的首次存款时间，按设备本地时区显示。','First deposit recorded for this address, shown in your device time zone.'],
  ['按北京时间计算，从首次提供援助到今天相隔的自然日数，首日为 0 天。与连续参与包数无关。','Calendar days since the recorded first deposit in Beijing time (UTC+8), starting at zero. Independent of the pack streak.']
 ]
 const paperIcon='<svg aria-hidden="true" width="16" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 2h8l4 4v12H3zM11 2v5h4M6 10h6M6 14h4"/></svg>'
@@ -2784,12 +2797,13 @@ function liveBook(k,rows){
   return
  }
  if(!rows)return put('bookNote',tr('正在读取链上记录…','Loading events…'))
- put('bookNote',rows.length?tr('已查到 '+rows.length+' 笔 · UTC 时间 · 事件记账金额可能与实际转账不同。','Found '+rows.length+' events · UTC · Credits can differ from transfers.'):tr('当前地址没有此类记录。','No matching records for this address.'))
+ put('bookNote',rows.length?tr('已查到 '+rows.length+' 笔 · 设备本地时间 · 事件记账金额可能与实际转账不同。','Found '+rows.length+' events · Device time · Credits can differ from transfers.'):tr('当前地址没有此类记录。','No matching records for this address.'))
  for(const r of rows){
   const v=r.v,pack=v[dep?7:4],b=document.createElement('button')
-  const meta=r.when+' UTC · '+tr('第 '+pack+' 包','Pack '+pack)
+  const eventSeconds=Date.parse(r.when.replace(' ','T')+'Z')/1000;
+  const localStamp=deviceClock(eventSeconds),meta=deviceClock(eventSeconds,true)+' · UTC '+r.when+' · '+tr('第 '+pack+' 包','Pack '+pack)
   b.className='logBtn flowRow';b.setAttribute('aria-haspopup','dialog')
-  b.innerHTML='<strong>'+tr('第 '+pack+' 包','Pack '+pack)+'</strong><b>'+fmtLog(v[k==='reward'?6:0],k,true)+'</b><small>'+r.owner.slice(0,6)+'…'+r.owner.slice(-4)+'</small><time datetime="'+r.when.replace(' ','T')+'Z">'+r.when+'</time>'+paperIcon
+  b.innerHTML='<strong>'+tr('第 '+pack+' 包','Pack '+pack)+'</strong><b>'+fmtLog(v[k==='reward'?6:0],k,true)+'</b><small>'+r.owner.slice(0,6)+'…'+r.owner.slice(-4)+'</small><time datetime="'+r.when.replace(' ','T')+'Z">'+localStamp+'</time>'+paperIcon
   b.onclick=()=>{
    if(account.addr.toLowerCase()!==r.owner||!account.data)return
    $('entry').dataset.owner=r.owner
