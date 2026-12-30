@@ -60,9 +60,9 @@ export async function onRequest({request,env}) {
  }catch{return json({error:"weather unavailable"},503)}
  try{
   const res=await fetch("https://"+host+"/weather/v1/current/"+lat+"/"+lon+"?lang="+lang,{headers:{Authorization:"Bearer "+jwt},redirect:"error",signal:AbortSignal.timeout(6500)});
-  if(!res.ok)return json({error:"weather unavailable"},502);
+  if(!res.ok)return json({error:"weather unavailable",providerStatus:res.status},502);
   const d=await res.json(),temp=d.temperature?.value,wind=d.wind?.speed?.value;
-  if(!Number.isFinite(temp)||d.temperature.unit!=="°C")return json({error:"weather unavailable"},502);
+  if(!Number.isFinite(temp)||d.temperature.unit!=="°C")return json({error:"weather unavailable",reason:"provider_response_format"},502);
   return json({source:"QWeather",current:{weather_code:mapCondition(d.condition?.code),wind_speed_10m:Number.isFinite(wind)&&d.wind.speed.unit==="m/s"?wind*3.6:0,temperature_2m:temp},condition:typeof d.condition?.text==="string"?d.condition.text:"",validTime:d.validTime,attributions:Array.isArray(d.metadata?.attributions)?d.metadata.attributions.filter(v=>typeof v==="string"):[]});
- }catch{return json({error:"weather unavailable"},502)}
+ }catch{return json({error:"weather unavailable",reason:"provider_connection"},502)}
 }
