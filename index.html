@@ -1011,7 +1011,7 @@ html[data-look=dense] .wrap>.hero-caption{padding-block:4px 2px}
     <nav class="office-nav" aria-label="页面导航"><a href="#personal" data-i18n="navPersonal">个人统计</a><a href="#pack" data-i18n="navPack">当前包进度</a><a href="#system" data-i18n="navSystem">系统状态</a></nav>
     <div class="ctrls">
       <div class="resident-controls" role="group" aria-label="天气、语言与界面设置">
-      <span id="topWeather" class="topWeather" hidden role="status" aria-live="polite"><span id="topWeatherIcon" aria-hidden="true"></span><span id="topWeatherTemp"></span><small id="topWeatherDemo" hidden></small></span>
+      <span id="topWeather" class="topWeather" hidden role="status" aria-live="polite"><span id="topWeatherIcon" aria-hidden="true"></span><span id="topWeatherTemp"></span><small id="topWeatherDemo" hidden></small><button id="topWeatherRetry" type="button" hidden aria-label="重新读取天气" title="重新读取天气">☁ ↻</button></span>
       <div class="seg" id="langSeg">
         <button data-lang="auto" aria-label="自动语言 / Automatic language" title="自动 / Auto" class="on">A</button>
         <button data-lang="zh">中</button>
@@ -1672,7 +1672,14 @@ function paintHeaderWeather(){
  const english=document.documentElement.lang.toLowerCase().startsWith('en');
  const actual=ambienceMode==='auto'&&weatherConsent&&weatherStatus==='done'&&Number.isFinite(liveTemperature);
  const example=ambienceMode==='demo'&&weatherMode!=='off';
- el.hidden=!actual&&!example;
+ const retry=ambienceMode==='auto'&&weatherConsent&&!actual;
+ const retryButton=document.getElementById('topWeatherRetry');
+ el.hidden=!actual&&!example&&!retry;
+ retryButton.hidden=!retry;
+ retryButton.disabled=['waiting','reading'].includes(weatherStatus);
+ const retryLabel=weatherStatus==='denied'||weatherStatus==='needs'?(english?'Allow location again':'重新授权天气定位'):(english?'Retry weather':'重新读取天气');
+ retryButton.textContent=retryButton.disabled?'☁ …':'☁ ↻';retryButton.title=retryLabel;retryButton.setAttribute('aria-label',retryLabel);
+ document.getElementById('topWeatherIcon').hidden=retry;document.getElementById('topWeatherTemp').hidden=retry;
  const source=document.getElementById('weatherAttribution');
  if(source){
   source.hidden=!actual;source.replaceChildren();
@@ -1686,6 +1693,7 @@ function paintHeaderWeather(){
   }
  }
  if(el.hidden)return;
+ if(retry){document.getElementById('topWeatherDemo').hidden=true;el.title=retryLabel;el.setAttribute('aria-label',retryLabel);return}
  const temp=actual?liveTemperature:({rain:16,snow:-8,wind:12})[weatherMode];
  if(!Number.isFinite(temp)){el.hidden=true;return}
  const display=Math.round(temp)+'°C';
@@ -1702,6 +1710,7 @@ function weatherInfo(){
  if(text)text.textContent=(labels[weatherStatus]||labels.idle)[document.documentElement.lang.toLowerCase().startsWith('en')?1:0];
  if(button)button.hidden=ambienceMode!=='auto'||(beforeLook&&beforeLook.ambienceMode!=='auto')||['reading','waiting','done'].includes(weatherStatus);
  if(revoke)revoke.hidden=!weatherConsent||ambienceMode!=='auto';
+ paintHeaderWeather();
 }
 function weatherAppearance(code,wind){
  if([71,73,75,77,85,86].includes(code))return 'snow';
@@ -1869,6 +1878,7 @@ document.querySelectorAll('#weatherChoices button').forEach(b=>b.onclick=()=>{am
 document.querySelectorAll('#ambienceChoices button').forEach(b=>b.onclick=()=>{ambienceMode=b.dataset.ambience;applyTheme();paintSwatches()})
 document.querySelectorAll('#motionChoices button').forEach(b=>b.onclick=()=>{motionMode=b.dataset.motion;applyTheme();paintSwatches()})
 document.getElementById('weatherPermit').onclick=()=>{if(ambienceMode==='auto')askWeatherConsent()};
+document.getElementById('topWeatherRetry').onclick=()=>{if(ambienceMode==='auto'&&weatherConsent)requestDeviceWeather(true)};
 document.getElementById('weatherRevoke').onclick=()=>{stopLocationWeather();paintSwatches()};
 const weatherConsentDialog=document.getElementById('weatherConsentDialog');
 function rejectWeatherConsent(){weatherConsentDialog.close();stopLocationWeather()}
@@ -3313,7 +3323,8 @@ html[data-weather=wind] .wrap>section.hero{animation-name:weather-wind-hero}
 </style>
 <!-- Weather status in the available gap before language controls -->
 <style id="top-weather-status">
-.topWeather[hidden],.topWeather small[hidden]{display:none!important}
+.topWeather[hidden],.topWeather small[hidden],.topWeather [hidden]{display:none!important}
+#topWeatherRetry{font:inherit;color:var(--accent);border:0;background:transparent;padding:0 2px;line-height:1;white-space:nowrap;cursor:pointer}#topWeatherRetry:disabled{cursor:default;opacity:.75}#topWeatherRetry:focus-visible{outline:1px solid var(--accent);outline-offset:1px;border-radius:4px}
 .topWeather{display:inline-flex;align-items:center;justify-content:center;align-self:center;box-sizing:border-box;gap:3px;flex:0 0 auto;height:23px;color:var(--text);white-space:nowrap;font:650 12px/1 Arial,sans-serif;padding:0 5px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);box-shadow:inset 0 1px 3px #291e1112,0 1px var(--glint)}
 #topWeatherIcon{font:600 14px/1 Arial,sans-serif;color:var(--accent)}
 #topWeatherDemo{font:500 8px/1 Arial,sans-serif;color:var(--muted)}
